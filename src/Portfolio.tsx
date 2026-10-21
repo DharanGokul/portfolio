@@ -577,34 +577,11 @@ export default function Portfolio() {
     }
   };
 
-  const downloadCVSummary = () => {
-    const dossier = `DHARAN GOKUL R — WEB DESIGNER · UX/UI DESIGNER · FRONT-END DEVELOPER
-Location: Coimbatore, TN | Email: dharangokulcse143@gmail.com | Phone: +91 96889 44771
-LinkedIn: linkedin.com/in/dharangokul | Portfolio: dharangokuldesigner.netlify.app
-
-SUMMARY
-Web Designer, UX/UI Designer, and Front-End Developer with 5+ years of sole-designer ownership across AI, fintech, and enterprise platforms, shipping 15+ end-to-end products — from user research and Figma prototyping through production HTML/CSS/JS. Increased average time-on-page by 60+ seconds across 10 websites and reduced handoff revision cycles by ~40%.
-
-EXPERIENCE
-- Web Designer (Sole Designer) @ Integra Global Solutions (Mar 2024 – Present)
-  Integra Balance AI SaaS dashboard (-20% initial load time, 3 workflow bottlenecks solved pre-launch, 0 layout bugs across 4 browsers) & IAMS responsive Bootstrap 5 rebuild (12+ failures fixed).
-- Web Designer & Front-End Developer @ App Innovation Technologies (Sep 2021 – Feb 2024)
-  +60s session duration across 10 client websites, mentored 2 junior designers, shipped 15+ builds with 0 missed deadlines (MADISON, ICS, ExhaleLending, Premiumsafetydocs, Rigroutes).
-
-2026 PROJECTS
-- DG Design System (2026): 15-component open-source Figma + HTML/CSS/Tailwind library on GitHub.
-- Paisa Expense Tracker (2026): 8-screen UPI-native personal finance mobile UI & tap-through prototype.
-- Notion Onboarding Redesign (2026): Full UX heuristic teardown & 3-screen redesign on Behance.`;
-
-    const blob = new Blob([dossier], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Dharan_Gokul_R_Portfolio_Dossier.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-    triggerToast('Downloaded Resume Dossier (.TXT)');
+  const openResumePDF = () => {
+    window.open('/assets/Dharan_Gokul_Designer.pdf', '_blank', 'noopener,noreferrer');
+    triggerToast('Opening Dharan Gokul Resume (PDF)...');
   };
+  const downloadCVSummary = openResumePDF;
 
   return (
     <div className="antialiased selection:bg-[#ff3e1d] selection:text-[#f4f0ea] bg-[#0c0b09] text-[#f4f0ea] min-h-screen relative font-sans transition-colors duration-700">
@@ -687,12 +664,16 @@ EXPERIENCE
                 <span className="font-bold text-[#d4ff33]">{shaderMode}</span>
               </button>
 
-              <button
-                onClick={downloadCVSummary}
+              <a
+                href="/assets/Dharan_Gokul_Designer.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 hover:border-[#d4ff33] hover:text-[#d4ff33] font-mono text-[11px] transition-all"
+                title="View Resume (PDF)"
               >
-                <span>Resume</span>
-              </button>
+                <span>Resume (PDF)</span>
+                <span className="text-[10px] opacity-70">↗</span>
+              </a>
 
               <a
                 href="#contact"
@@ -745,9 +726,16 @@ EXPERIENCE
               <button onClick={cycleShaderSculpture} className="px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono text-xs flex items-center gap-2">
                 <span>Switch 3D Mode</span>
               </button>
-              <button onClick={downloadCVSummary} className="px-4 py-2.5 rounded-full bg-[#d4ff33] text-[#0c0b09] font-mono text-xs font-bold flex items-center gap-2">
-                <span>Download Resume (.TXT)</span>
-              </button>
+              <a
+                href="/assets/Dharan_Gokul_Designer.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-full bg-[#d4ff33] text-[#0c0b09] font-mono text-xs font-bold flex items-center gap-2"
+              >
+                <span>View Resume (PDF)</span>
+                <span>↗</span>
+              </a>
             </div>
             <div className="font-mono text-xs text-stone-400">
               dharangokulcse143@gmail.com · +91 96889 44771 · Coimbatore, TN
@@ -1207,9 +1195,15 @@ EXPERIENCE
                   From leading agency design teams and shipping 15+ client builds with zero missed deadlines, to serving as the Sole Product &amp; Front-End Designer for an AI bookkeeping SaaS platform.
                 </p>
                 <div className="pt-2">
-                  <button onClick={downloadCVSummary} className="px-6 py-3.5 rounded-full bg-[#ff3e1d] text-[#f4f0ea] font-display font-bold text-xs uppercase tracking-wider hover:bg-[#d4ff33] hover:text-[#0c0b09] transition-all inline-flex items-center gap-2">
-                    <span>Download Full Resume Dossier (.TXT)</span>
-                  </button>
+                  <a
+                    href="/assets/Dharan_Gokul_Designer.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3.5 rounded-full bg-[#ff3e1d] text-[#f4f0ea] font-display font-bold text-xs uppercase tracking-wider hover:bg-[#d4ff33] hover:text-[#0c0b09] transition-all inline-flex items-center gap-2"
+                  >
+                    <span>Download Full Resume (PDF)</span>
+                    <span className="text-sm">↗</span>
+                  </a>
                 </div>
               </div>
             </div>

@@ -17,7 +17,7 @@ A modern, high-craft 3D interactive portfolio for **Dharan Gokul R** (Web Design
 - **AI UX & Usability Lab:** Interactive inspection of 3 critical bottlenecks diagnosed and resolved pre-launch with before/after comparisons.
 - **Craft & Code Workbench:** 3-stage slider visualizing the design-to-code workflow from UX research to tokenized production components.
 - **Dynamic Theme Shift:** Automatic transition to Alabaster theme upon scrolling into the project Archive.
-- **Resume Dossier Download:** One-click instant generation and download of Dharan's complete professional summary.
+- **Resume Dossier (PDF):** Instant one-click access and download of Dharan's complete designer resume PDF (`Dharan_Gokul_Designer.pdf`).
 - **Direct Telemetry Contact:** Integrated message dispatch with automatic mailto fallback.
 
 ## Quick Start
