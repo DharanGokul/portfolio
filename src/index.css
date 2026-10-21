@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #0c0b09;
+    color: #f4f0ea;
+    overflow-x: hidden;
+    transition: background-color 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0c0b09;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(244, 240, 234, 0.2);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff3e1d;
+  }
+}
+
+/* Header dynamic morph */
+.header-scrolled .header-shell {
+  background-color: rgba(12, 11, 9, 0.92) !important;
+  border-color: rgba(244, 240, 234, 0.22) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Theme Alabaster Mode on Scroll into Archive */
+body.theme-alabaster {
+  background-color: #f4f0ea !important;
+  color: #0c0b09 !important;
+}
+
+body.theme-alabaster #webgl-canvas {
+  opacity: 0.12 !important;
+}
+
+body.theme-alabaster .header-shell {
+  background-color: rgba(244, 240, 234, 0.92) !important;
+  border-color: rgba(12, 11, 9, 0.15) !important;
+  color: #0c0b09 !important;
+}
+
+body.theme-alabaster .header-shell a,
+body.theme-alabaster .header-shell button,
+body.theme-alabaster .header-shell span {
+  color: inherit;
+}
+
+/* Infinite Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

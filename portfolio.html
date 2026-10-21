@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHARAN GOKUL R — Creative Technologist, UX/UI & Front-End Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontshare CDN: Clash Display & Cabinet Grotesk -->
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Cormorant Garamond, DM Sans, Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Clash Display"', '"Cabinet Grotesk"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0c0b09',
+                        alabaster: '#f4f0ea',
+                        vermilion: '#ff3e1d',
+                        lime: '#d4ff33',
+                        sand: '#e2d9c8',
+                        charcoal: '#171512'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #0c0b09;
+            --text-primary: #f4f0ea;
+            --accent-vermilion: #ff3e1d;
+            --accent-lime: #d4ff33;
+            --border-subtle: rgba(244, 240, 234, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        input, textarea, select {
+            cursor: text !important;
+        }
+
+        @media (max-width: 1024px) {
+            * {
+                cursor: auto !important;
+            }
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Editorial Light Mode State */
+        body.theme-alabaster {
+            background-color: #f4f0ea;
+            color: #0c0b09;
+            --border-subtle: rgba(12, 11, 9, 0.15);
+        }
+
+        /* Adaptive Floating Header Architecture */
+        #main-header .header-shell {
+            background: rgba(12, 11, 9, 0.78);
+            border: 1px solid rgba(244, 240, 234, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #main-header.header-scrolled .header-shell {
+            background: rgba(12, 11, 9, 0.92);
+            border-color: rgba(244, 240, 234, 0.22);
+        }
+
+        body.theme-alabaster #main-header .header-shell {
+            background: rgba(244, 240, 234, 0.88);
+            border-color: rgba(12, 11, 9, 0.16);
+            box-shadow: 0 18px 40px rgba(12, 11, 9, 0.1);
+            color: #0c0b09;
+        }
+
+        body.theme-alabaster #main-header .nav-pill-group {
+            background: rgba(12, 11, 9, 0.06);
+            border-color: rgba(12, 11, 9, 0.12);
+        }
+
+        body.theme-alabaster #main-header .nav-link-item {
+            color: rgba(12, 11, 9, 0.72);
+        }
+
+        body.theme-alabaster #main-header .nav-link-item.active-nav {
+            color: #f4f0ea;
+        }
+
+        /* Balanced Display Headline Clamping */
+        .hero-display-title {
+            font-size: clamp(2.65rem, 6.8vw, 6.75rem);
+            line-height: 0.96;
+            letter-spacing: -0.03em;
+        }
+
+        /* Tactile Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.055;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed WebGL Canvas */
+        #webgl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        body.theme-alabaster #webgl-canvas {
+            opacity: 0.22;
+        }
+
+        /* Custom Magnetic Dual Cursor */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background-color: #ff3e1d;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+        }
+
+        #cursor-dot.cursor-hidden {
+            opacity: 0 !important;
+            transform: translate(-50%, -50%) scale(0) !important;
+        }
+
+        #cursor-pill {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 44px;
+            height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(244, 240, 234, 0.35);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0c0b09;
+            background: rgba(255, 62, 29, 0);
+            opacity: 0;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+            will-change: transform;
+        }
+
+        #cursor-pill.active-pill {
+            background: #d4ff33;
+            border-color: #d4ff33;
+            color: #0c0b09;
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 10px 30px rgba(212, 255, 51, 0.35);
+        }
+
+        /* Floating Archive Motion Image Follower */
+        #archive-hover-preview {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 340px;
+            height: 230px;
+            pointer-events: none;
+            z-index: 80;
+            opacity: 0;
+            transform: translate(0, 0) scale(0.8) rotate(-3deg);
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            border-radius: 16px;
+            border: 2px solid #0c0b09;
+            box-shadow: 0 28px 60px rgba(12, 11, 9, 0.45);
+            will-change: transform, left, top;
+        }
+
+        #archive-hover-preview.visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1) rotate(1.5deg);
+        }
+
+        @media (max-width: 1024px) {
+            #cursor-dot, #cursor-pill, #archive-hover-preview {
+                display: none !important;
+            }
+        }
+
+        /* Editorial Borders & Brutalist Grid Lines */
+        .editorial-border {
+            border-color: var(--border-subtle);
+        }
+
+        /* Liquid Distortion Motion Image Cards */
+        .motion-image-container {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .motion-image-container img.liquid-target {
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+            will-change: transform, filter;
+        }
+
+        .motion-image-container:hover img.liquid-target {
+            transform: scale(1.08) rotate(-0.8deg);
+            filter: contrast(1.08) saturate(1.15);
+        }
+
+        /* Rotating Circular Badge */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 18s linear infinite;
+        }
+
+        /* Live Waveform Bars Animation */
+        @keyframes eqBar {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            animation: eqBar 1.1s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        /* Scanline & Motion Shimmer over project cards */
+        @keyframes scanlineMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(500%); }
+        }
+        .motion-scanline {
+            animation: scanlineMove 4.5s linear infinite;
+        }
+
+        /* Marquee Keyframes */
+        @keyframes marqueeSlide {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeSlide 26s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0b09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff3e1d;
+            border-radius: 3px;
+        }
+
+        /* Editorial Stroke Text */
+        .stroke-text {
+            -webkit-text-stroke: 1.5px rgba(244, 240, 234, 0.35);
+            color: transparent;
+        }
+        body.theme-alabaster .stroke-text {
+            -webkit-text-stroke: 1.5px rgba(12, 11, 9, 0.35);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-vermilion selection:text-alabaster">
+
+    <!-- Film Grain Tactile Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Preloader Split Curtain -->
+    <div id="preloader" class="fixed inset-0 z-[200] bg-obsidian flex flex-col justify-between p-6 sm:p-12 border-b-2 border-vermilion transition-transform duration-700 ease-in-out">
+        <div class="flex items-center justify-between font-mono text-xs tracking-widest text-sand/70">
+            <span>DHARAN GOKUL R — PORTFOLIO EDITION '26</span>
+            <span>COIMBATORE, IN [11.0168° N, 76.9558° E]</span>
+        </div>
+        <div class="my-auto">
+            <div class="overflow-hidden">
+                <p class="font-serif italic text-2xl sm:text-4xl text-vermilion mb-2">Sole Designer &amp; Front-End Architect</p>
+            </div>
+            <h1 class="font-display font-extrabold text-4xl sm:text-7xl lg:text-8xl tracking-tighter uppercase text-alabaster leading-none">
+                WHERE FIGMA MEETS <span class="font-serif italic font-normal text-lime">Living</span> CODE.
+            </h1>
+        </div>
+        <div class="flex items-end justify-between border-t border-white/15 pt-6">
+            <div class="font-mono text-xs text-sand/60 space-y-1">
+                <div>INITIALIZING WEBGL LIQUID SHADER...</div>
+                <div>LOADING 15+ END-TO-END SHIPPED CASE STUDIES</div>
+            </div>
+            <div id="preloader-counter" class="font-display font-extrabold text-6xl sm:text-8xl text-vermilion leading-none">
+                00%
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Magnetic Cursor Elements -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-pill"><span id="cursor-pill-text"></span></div>
+
+    <!-- Floating Archive Motion Image Preview -->
+    <div id="archive-hover-preview" class="bg-obsidian">
+        <img id="archive-preview-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80" alt="Project Motion Preview" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex flex-col justify-end p-4">
+            <span id="archive-preview-tag" class="font-mono text-[10px] uppercase tracking-widest text-lime">LIVE TELEMETRY</span>
+            <span id="archive-preview-title" class="font-display font-bold text-lg text-alabaster">Integra Balance AI</span>
+        </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[150] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Fixed Three.js Liquid Metal Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- ================= SLEEK FLOATING ARCHITECTURAL PILL HEADER ================= -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8 pointer-events-none transition-all duration-500">
+        <div class="max-w-[1540px] mx-auto">
+            <div class="header-shell pointer-events-auto rounded-2xl sm:rounded-full backdrop-blur-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+                
+                <!-- Left: Monogram Crest (DG/R) + Status & Live IST Badge -->
+                <div class="flex items-center gap-3">
+                    <a href="#hero" onclick="setActiveNav('hero')" class="flex items-center gap-3 group" data-cursor="HOME">
+                        <div class="w-10 h-10 rounded-full bg-vermilion text-alabaster flex items-center justify-center font-display font-bold text-xs tracking-tighter group-hover:bg-lime group-hover:text-obsidian transition-all duration-300 shadow-md shrink-0">
+                            DG/R
+                        </div>
+                        <div class="leading-tight">
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-semibold text-sm sm:text-base tracking-tight">Dharan Gokul R</span>
+                                <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-lime/15 border border-lime/40 font-mono text-[10px] text-lime">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span>
+                                    AVAILABLE
+                                </span>
+                            </div>
+                            <div class="font-mono text-[10px] opacity-65 flex items-center gap-1.5">
+                                <span>COIMBATORE, IN</span>
+                                <span>·</span>
+                                <span id="live-ist-clock">IST 20:07:00</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Center: Floating Segmented Pill Navigation with Sliding Active Pill -->
+                <nav aria-label="Primary Navigation" class="nav-pill-group hidden lg:flex items-center relative p-1 rounded-full bg-white/[0.05] border border-white/10">
+                    <div id="nav-active-indicator" class="absolute top-1 bottom-1 left-1 rounded-full bg-vermilion transition-all duration-300 ease-out pointer-events-none shadow-sm opacity-0"></div>
+                    
+                    <a href="#exhibition" data-section="exhibition" onclick="setActiveNav('exhibition')" class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium tracking-wide text-alabaster/80 hover:text-alabaster transition-colors" data-cursor="WORK">
+                        Work <span class="font-mono text-[10px] opacity-75">(06)</span>
+                    </a>
+                    <a href="#ai-problem-solving" data-section="ai-problem-solving" onclick="setActiveNav('ai-problem-solving')" class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium tracking-wide text-alabaster/80 hover:text-alabaster transition-colors flex items-center gap-1.5" data-cursor="AI & UX LAB">
+                        <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
+                        <span>AI &amp; Problem Solving</span>
+                    </a>
+                    <a href="#workbench" data-section="workbench" onclick="setActiveNav('workbench')" class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium tracking-wide text-alabaster/80 hover:text-alabaster transition-colors" data-cursor="WORKBENCH">
+                        Craft &amp; Code
+                    </a>
+                    <a href="#archive" data-section="archive" onclick="setActiveNav('archive')" class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium tracking-wide text-alabaster/80 hover:text-alabaster transition-colors" data-cursor="ARCHIVE">
+                        Archive
+                    </a>
+                    <a href="#chronicle" data-section="chronicle" onclick="setActiveNav('chronicle')" class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium tracking-wide text-alabaster/80 hover:text-alabaster transition-colors" data-cursor="EXPERIENCE">
+                        Experience
+                    </a>
+                    <a href="#contact" data-section="contact" onclick="setActiveNav('contact')" class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full font-sans text-xs font-medium tracking-wide text-alabaster/80 hover:text-alabaster transition-colors" data-cursor="CONTACT">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Right: 3D Sculpture Switcher Pill + High-Contrast CTA + Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="cycleShaderSculpture()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-vermilion/20 border border-white/15 hover:border-vermilion font-mono text-[11px] transition-all" data-cursor="MORPH 3D" title="Switch Real-Time 3D WebGL Geometry">
+                        <i class="ph-bold ph-cube text-vermilion text-sm"></i>
+                        <span class="opacity-70">3D:</span>
+                        <span id="shader-mode-label" class="font-bold text-lime">LIQUID</span>
+                    </button>
+
+                    <button onclick="downloadCVSummary()" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 hover:border-lime hover:text-lime font-mono text-[11px] transition-all" data-cursor="CV .TXT">
+                        <i class="ph-bold ph-file-text"></i>
+                        <span>Resume</span>
+                    </button>
+
+                    <a href="#contact" onclick="setActiveNav('contact')" class="px-4 sm:px-5 py-2 rounded-full bg-vermilion text-alabaster font-display font-semibold text-xs uppercase tracking-wider hover:bg-lime hover:text-obsidian transition-all flex items-center gap-1.5 shadow-md" data-cursor="LET'S TALK">
+                        <span>Let's Talk</span>
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-vermilion transition-colors" aria-label="Toggle Navigation Menu">
+                        <i id="mobile-menu-icon" class="ph-bold ph-list text-lg"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Screen Kinetic Mobile Menu Overlay -->
+    <div id="mobile-nav-overlay" class="fixed inset-0 z-40 bg-obsidian/95 backdrop-blur-2xl hidden flex-col justify-between pt-28 pb-10 px-6 text-alabaster">
+        <div class="space-y-2 border-b border-white/10 pb-6">
+            <div class="font-mono text-[11px] text-lime uppercase tracking-widest">// NAVIGATION DIRECTORY</div>
+            <div class="flex flex-col space-y-3 pt-2">
+                <a href="#exhibition" onclick="toggleMobileMenu(); setActiveNav('exhibition')" class="font-display font-bold text-3xl sm:text-4xl tracking-tight hover:text-vermilion transition-colors flex items-center justify-between">
+                    <span>01. Selected Work</span>
+                    <span class="font-mono text-xs text-sand/60">(06)</span>
+                </a>
+                <a href="#ai-problem-solving" onclick="toggleMobileMenu(); setActiveNav('ai-problem-solving')" class="font-display font-bold text-3xl sm:text-4xl tracking-tight hover:text-vermilion transition-colors flex items-center justify-between">
+                    <span>02. AI &amp; Problem Solving</span>
+                    <span class="font-mono text-xs text-lime">3 Bottlenecks Fixed</span>
+                </a>
+                <a href="#workbench" onclick="toggleMobileMenu(); setActiveNav('workbench')" class="font-display font-bold text-3xl sm:text-4xl tracking-tight hover:text-vermilion transition-colors flex items-center justify-between">
+                    <span>03. Craft &amp; Code</span>
+                    <span class="font-serif italic text-xl text-lime">Zero Handoff</span>
+                </a>
+                <a href="#archive" onclick="toggleMobileMenu(); setActiveNav('archive')" class="font-display font-bold text-3xl sm:text-4xl tracking-tight hover:text-vermilion transition-colors flex items-center justify-between">
+                    <span>04. Client Archive</span>
+                    <span class="font-mono text-xs text-sand/60">15+ Ships</span>
+                </a>
+                <a href="#chronicle" onclick="toggleMobileMenu(); setActiveNav('chronicle')" class="font-display font-bold text-3xl sm:text-4xl tracking-tight hover:text-vermilion transition-colors flex items-center justify-between">
+                    <span>05. Experience</span>
+                    <span class="font-mono text-xs text-sand/60">5+ Yrs</span>
+                </a>
+                <a href="#contact" onclick="toggleMobileMenu(); setActiveNav('contact')" class="font-display font-bold text-3xl sm:text-4xl tracking-tight hover:text-vermilion transition-colors flex items-center justify-between">
+                    <span>06. Contact &amp; Hire</span>
+                    <i class="ph-bold ph-arrow-up-right text-vermilion"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="cycleShaderSculpture()" class="px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono text-xs flex items-center gap-2">
+                    <i class="ph-bold ph-cube text-vermilion"></i>
+                    <span>Switch 3D Mode</span>
+                </button>
+                <button onclick="downloadCVSummary()" class="px-4 py-2.5 rounded-full bg-lime text-obsidian font-mono text-xs font-bold flex items-center gap-2">
+                    <i class="ph-bold ph-download-simple"></i>
+                    <span>Download Resume (.TXT)</span>
+                </button>
+            </div>
+            <div class="font-mono text-xs text-sand/60">
+                dharangokulcse143@gmail.com · +91 96889 44771 · Coimbatore, TN
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT WRAPPER ================= -->
+    <main class="relative z-10">
+
+        <!-- 1. ASYMMETRIC EDITORIAL HERO SECTION -->
+        <section id="hero" class="min-h-screen pt-28 sm:pt-32 pb-16 px-4 sm:px-8 flex flex-col justify-between max-w-[1600px] mx-auto relative">
+            
+            <!-- Top Editorial Kicker Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 border-b editorial-border pb-6">
+                <div class="lg:col-span-5 font-mono text-xs uppercase tracking-widest space-y-1 opacity-80">
+                    <div class="text-vermilion font-bold">// FOLIO EDITION '26 — 5+ YEARS OWNERSHIP</div>
+                    <div>WEB DESIGNER · UX/UI ARCHITECT · FRONT-END DEVELOPER</div>
+                </div>
+                <div class="lg:col-span-4 font-sans text-sm sm:text-base opacity-85 leading-relaxed">
+                    Sole-designer ownership across <span class="text-vermilion font-semibold">AI, Fintech &amp; Enterprise SaaS</span>. Shipping 15+ end-to-end products from user research &amp; Figma systems directly to production <code class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded text-lime">HTML5/CSS3/Tailwind/JS</code>.
+                </div>
+                <div class="lg:col-span-3 flex lg:justify-end">
+                    <button onclick="openShowreelModal()" class="group flex items-center gap-3 p-1.5 pr-4 rounded-full bg-charcoal border border-white/15 hover:border-lime transition-all" data-cursor="PLAY REEL">
+                        <div class="w-12 h-8 rounded-full overflow-hidden relative bg-obsidian">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300&q=80" alt="Showreel" class="w-full h-full object-cover group-hover:scale-125 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-obsidian/40 flex items-center justify-center">
+                                <i class="ph-fill ph-play text-lime text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-lime block">MOTION SHOWREEL '26</span>
+                            <span class="font-display font-semibold text-xs text-alabaster">Interactive Reel (01:15)</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Oversized Headline + Rotating Badge -->
+            <div class="my-auto py-10 lg:py-14 relative">
+                <div class="hidden lg:flex items-center justify-center absolute right-8 top-4 w-36 h-36 pointer-events-none">
+                    <svg viewBox="0 0 160 160" class="w-full h-full animate-spin-slow">
+                        <defs>
+                            <path id="circlePath" d="M 80, 80 m -62, 0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" />
+                        </defs>
+                        <text fill="#d4ff33" font-family="Space Mono" font-size="10" font-weight="700" letter-spacing="2.2">
+                            <textPath href="#circlePath">
+                                SOLE DESIGNER · FRONT-END ENGINEER · ZERO HANDOFF ·
+                            </textPath>
+                        </text>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="ph-bold ph-sparkle text-2xl text-vermilion"></i>
+                    </div>
+                </div>
+
+                <h1 class="font-display font-bold hero-display-title uppercase tracking-tight">
+                    <span class="block">ARCHITECTING <span class="font-serif italic font-semibold text-vermilion lowercase tracking-normal text-[1.08em]">living</span></span>
+                    <span class="block pl-[2vw] sm:pl-[6vw]">DIGITAL <span class="stroke-text">SYSTEMS</span></span>
+                    <span class="block text-[5.8vw] sm:text-[4.6vw] lg:text-[3.8vw] mt-3 font-normal font-serif italic text-sand leading-tight">
+                        Where <span class="text-lime not-italic font-display font-bold uppercase tracking-tight">Figma Craft</span> Ships as Production Code.
+                    </span>
+                </h1>
+
+                <!-- Floating Motion Cards inside Hero -->
+                <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                    <div class="lg:col-span-5 motion-image-container rounded-2xl border border-white/15 bg-charcoal/80 p-3 group" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openProjectLightbox('integra')" data-cursor="VIEW CASE">
+                        <div class="relative h-52 sm:h-60 rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85" alt="Integra Balance AI Motion Artwork" class="liquid-target w-full h-full object-cover">
+                            <div class="motion-scanline absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-vermilion/25 to-transparent pointer-events-none"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent p-4 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 font-mono text-[10px] text-lime flex items-center gap-1.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-lime animate-ping"></span>
+                                        FEATURED SHIP · 2024–PRESENT
+                                    </span>
+                                    <div class="flex items-end gap-0.5 h-4 px-2 py-0.5 rounded bg-obsidian/70">
+                                        <span class="w-0.5 h-full bg-vermilion eq-bar" style="animation-delay:0s"></span>
+                                        <span class="w-0.5 h-full bg-lime eq-bar" style="animation-delay:0.2s"></span>
+                                        <span class="w-0.5 h-full bg-vermilion eq-bar" style="animation-delay:0.4s"></span>
+                                        <span class="w-0.5 h-full bg-lime eq-bar" style="animation-delay:0.1s"></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="font-mono text-[11px] text-sand/80">SOLE DESIGNER &amp; FRONT-END ENGINEER</div>
+                                    <div class="font-display font-bold text-xl text-alabaster flex items-center justify-between">
+                                        <span>Integra Balance AI SaaS</span>
+                                        <i class="ph-bold ph-arrow-up-right text-vermilion group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-4 sm:p-5 rounded-2xl border editorial-border bg-obsidian/60 backdrop-blur-md">
+                            <div class="font-mono text-[10px] text-vermilion uppercase tracking-widest">01 / OUTPUT</div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl mt-1">15+</div>
+                            <div class="font-mono text-[11px] opacity-70 mt-1">End-to-End Products</div>
+                        </div>
+                        <div class="p-4 sm:p-5 rounded-2xl border editorial-border bg-obsidian/60 backdrop-blur-md">
+                            <div class="font-mono text-[10px] text-lime uppercase tracking-widest">02 / ENGAGEMENT</div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl mt-1">+60s</div>
+                            <div class="font-mono text-[11px] opacity-70 mt-1">Avg Time-on-Page (10 Sites)</div>
+                        </div>
+                        <div class="p-4 sm:p-5 rounded-2xl border editorial-border bg-obsidian/60 backdrop-blur-md">
+                            <div class="font-mono text-[10px] text-vermilion uppercase tracking-widest">03 / VELOCITY</div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl mt-1">~40%</div>
+                            <div class="font-mono text-[11px] opacity-70 mt-1">Fewer Handoff Cycles</div>
+                        </div>
+                        <div class="p-4 sm:p-5 rounded-2xl border editorial-border bg-obsidian/60 backdrop-blur-md">
+                            <div class="font-mono text-[10px] text-lime uppercase tracking-widest">04 / QUALITY</div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl mt-1">0 Bugs</div>
+                            <div class="font-mono text-[11px] opacity-70 mt-1">WCAG &amp; 4-Browser QA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 2. VELOCITY-REACTIVE KINETIC MARQUEE RIBBON -->
+        <section class="py-6 border-y-2 border-obsidian bg-vermilion text-obsidian overflow-hidden relative z-20">
+            <div id="velocity-marquee" class="marquee-track flex items-center gap-10 font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight">
+                <span>SOLE DESIGNER OWNERSHIP</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>FIGMA AUTO-LAYOUT &amp; DESIGN SYSTEMS</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>PRODUCTION HTML5 · CSS3 · TAILWIND · REACT</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>ZERO HANDOFF FRICTION</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>WCAG ACCESSIBILITY &amp; LIGHTHOUSE 98+</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>SOLE DESIGNER OWNERSHIP</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>FIGMA AUTO-LAYOUT &amp; DESIGN SYSTEMS</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>PRODUCTION HTML5 · CSS3 · TAILWIND · REACT</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+                <span>ZERO HANDOFF FRICTION</span>
+                <span class="font-serif italic font-normal text-3xl sm:text-5xl">×</span>
+            </div>
+        </section>
+
+        <!-- 3. HORIZONTAL SCROLL EXHIBITION ("SELECTED WORKS 2021—2026") -->
+        <section id="exhibition" class="relative overflow-hidden">
+            <div id="horizontal-pin-wrap" class="min-h-screen flex flex-col justify-center py-20">
+                
+                <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <div class="font-mono text-xs text-vermilion uppercase tracking-widest mb-1">// CURATED EXHIBITION (01 — 06)</div>
+                        <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">
+                            SELECTED <span class="font-serif italic font-normal text-lime lowercase">Motion</span> WORKS
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs opacity-70 hidden sm:inline">SCROLL OR SCRUB GALLERY</span>
+                        <button onclick="nudgeHorizontalGallery(-1)" class="w-11 h-11 rounded-full border editorial-border flex items-center justify-center hover:bg-vermilion hover:border-vermilion transition-colors" aria-label="Previous project" data-cursor="PREV">
+                            <i class="ph-bold ph-arrow-left"></i>
+                        </button>
+                        <button onclick="nudgeHorizontalGallery(1)" class="w-11 h-11 rounded-full border editorial-border flex items-center justify-center hover:bg-vermilion hover:border-vermilion transition-colors" aria-label="Next project" data-cursor="NEXT">
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="horizontal-scroll-container" class="overflow-x-auto px-4 sm:px-8 pb-6 scroll-smooth">
+                    <div id="horizontal-cards-track" class="flex gap-8 w-max pb-4"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3.5 DEDICATED "AI UX & PROBLEM-SOLVING LAB" SECTION -->
+        <section id="ai-problem-solving" class="py-28 px-4 sm:px-8 max-w-[1600px] mx-auto relative border-t editorial-border">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-vermilion/15 border border-vermilion/40 font-mono text-xs text-vermilion">
+                        <i class="ph-bold ph-brain"></i>
+                        <span>HUMAN-IN-THE-LOOP AI UX · USABILITY DIAGNOSTICS · LEGACY UI RESCUE</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.94]">
+                        AI PRODUCT <span class="font-serif italic font-normal text-lime lowercase">Intelligence</span> &amp; PROBLEM SOLVING.
+                    </h2>
+                </div>
+                <div class="lg:col-span-5 text-sand/85 text-sm sm:text-base leading-relaxed space-y-3">
+                    <p>
+                        Great design isn't decoration—it is <strong class="text-alabaster">measurable friction removal</strong>. As the Sole Designer on <strong class="text-lime">Integra Balance AI</strong> (an AI &amp; RPA bookkeeping SaaS), I ran structured usability testing sessions with accounting firm auditors, diagnosed <strong class="text-vermilion">3 critical pre-launch workflow bottlenecks</strong>, and engineered the production fixes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-20">
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="font-mono text-xs uppercase tracking-widest text-sand/60 mb-1">
+                        // USABILITY TESTING LAB: SELECT A DIAGNOSED BOTTLENECK (01—03)
+                    </div>
+
+                    <button onclick="selectBottleneckCase(1)" id="bn-tab-1" class="bn-tab-btn text-left p-5 sm:p-6 rounded-2xl border-2 border-vermilion bg-charcoal/95 transition-all group relative overflow-hidden" data-cursor="BOTTLENECK 01">
+                        <div class="flex items-center justify-between font-mono text-xs mb-2">
+                            <span class="text-vermilion font-bold">BOTTLENECK 01 // AI EXPLAINABILITY</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-lime/20 text-lime text-[10px]">RESOLVED PRE-LAUNCH</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-alabaster">Black-Box AI Distrust in Tax Categorization</h3>
+                        <p class="text-xs sm:text-sm text-sand/75 mt-2 leading-relaxed">
+                            Accountants hesitated to bulk-approve AI-categorized ledger rows because they couldn't see <em>why</em> the RPA engine selected a specific GL tax code.
+                        </p>
+                    </button>
+
+                    <button onclick="selectBottleneckCase(2)" id="bn-tab-2" class="bn-tab-btn text-left p-5 sm:p-6 rounded-2xl border border-white/15 bg-charcoal/50 hover:border-white/35 transition-all group relative overflow-hidden" data-cursor="BOTTLENECK 02">
+                        <div class="flex items-center justify-between font-mono text-xs mb-2">
+                            <span class="text-sand/70 font-bold">BOTTLENECK 02 // WORKFLOW VELOCITY</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-sand/80 text-[10px]">6 CLICKS → 1 CLICK</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-alabaster">Multi-Modal Bank Reconciliation Fatigue</h3>
+                        <p class="text-xs sm:text-sm text-sand/75 mt-2 leading-relaxed">
+                            Reconciling mismatched bank feeds against OCR invoices required 6 modal hops and manual CSV cross-referencing per exception.
+                        </p>
+                    </button>
+
+                    <button onclick="selectBottleneckCase(3)" id="bn-tab-3" class="bn-tab-btn text-left p-5 sm:p-6 rounded-2xl border border-white/15 bg-charcoal/50 hover:border-white/35 transition-all group relative overflow-hidden" data-cursor="BOTTLENECK 03">
+                        <div class="flex items-center justify-between font-mono text-xs mb-2">
+                            <span class="text-sand/70 font-bold">BOTTLENECK 03 // FRONT-END ARCHITECTURE</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-sand/80 text-[10px]">-20% INITIAL LOAD</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-alabaster">DOM Freeze on 10,000+ AI Ledger Rows &amp; Legacy UI</h3>
+                        <p class="text-xs sm:text-sm text-sand/75 mt-2 leading-relaxed">
+                            Heavy RPA data payloads stalled initial page hydration, while legacy enterprise tools (IAMS &amp; MADISON) suffered 20+ responsive breakpoint failures.
+                        </p>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="h-full rounded-3xl border-2 border-white/15 bg-charcoal/90 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl">
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+                            <div>
+                                <div id="bn-stage-kicker" class="font-mono text-[11px] text-lime uppercase tracking-widest">
+                                    CASE 01 // INTEGRA BALANCE AI — EXPLAINABLE AI LEDGER UI
+                                </div>
+                                <h4 id="bn-stage-title" class="font-display font-bold text-xl sm:text-2xl text-alabaster mt-0.5">
+                                    Inline Confidence Pill &amp; OCR Provenance Drawer
+                                </h4>
+                            </div>
+
+                            <div class="inline-flex items-center p-1 rounded-full bg-obsidian border border-white/15">
+                                <button onclick="toggleBottleneckView('before')" id="bn-view-before" class="px-3.5 py-1.5 rounded-full font-mono text-xs transition-all text-sand/70 hover:text-alabaster" data-cursor="BEFORE UX">
+                                    ✗ Before (Friction)
+                                </button>
+                                <button onclick="toggleBottleneckView('after')" id="bn-view-after" class="px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-all bg-lime text-obsidian shadow" data-cursor="AFTER UX">
+                                    ✓ After (AI UX Fix)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="bn-interactive-viewport" class="my-auto py-6"></div>
+
+                        <div class="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                            <div class="p-3 rounded-xl bg-obsidian/70 border border-white/10">
+                                <span class="text-[10px] text-sand/60 block">RESEARCH METHOD</span>
+                                <span id="bn-meta-method" class="text-alabaster font-bold">Moderated Usability Testing</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian/70 border border-white/10">
+                                <span class="text-[10px] text-sand/60 block">ENGINEERING STACK</span>
+                                <span id="bn-meta-stack" class="text-lime font-bold">Figma + HTML5 / Bootstrap 5 / JS</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian/70 border border-white/10">
+                                <span class="text-[10px] text-sand/60 block">MEASURED OUTCOME</span>
+                                <span id="bn-meta-outcome" class="text-vermilion font-bold">Zero Post-Launch Regressions</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="rounded-3xl border editorial-border bg-obsidian/80 p-6 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b editorial-border">
+                    <div>
+                        <div class="font-mono text-xs text-lime uppercase tracking-widest mb-1">// AI-AUGMENTED PRODUCT WORKFLOW</div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight">
+                            HOW I LEVERAGE <span class="font-serif italic font-normal text-vermilion lowercase">Generative AI</span> TO SHIP 40% FASTER
+                        </h3>
+                    </div>
+                    <div class="font-mono text-xs text-sand/70">
+                        COMBINING HUMAN UX JUDGMENT WITH AI VELOCITY
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+                    <div class="p-6 rounded-2xl bg-charcoal/70 border border-white/10 hover:border-vermilion transition-colors flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs text-vermilion font-bold">01 // SYNTHESIS &amp; DISCOVERY</span>
+                                <i class="ph-bold ph-magnifying-glass text-xl text-vermilion"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-alabaster">AI-Assisted UX Research &amp; Edge-Case Mapping</h4>
+                            <p class="text-xs sm:text-sm text-sand/80 leading-relaxed">
+                                Accelerating user interview transcript clustering, stress-testing accounting &amp; fintech user personas, and uncovering edge-case failure states before drawing a single wireframe.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-sand/90">Affinity Clustering</span>
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-sand/90">Persona Stress-Tests</span>
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-lime">Heuristic Audits</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-charcoal/70 border border-white/10 hover:border-lime transition-colors flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs text-lime font-bold">02 // SYSTEMS &amp; REAL-DATA UX</span>
+                                <i class="ph-bold ph-bounding-box text-xl text-lime"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-alabaster">Realistic Financial Datasets &amp; Microcopy</h4>
+                            <p class="text-xs sm:text-sm text-sand/80 leading-relaxed">
+                                Eliminating "Lorem Ipsum" in Figma prototypes by generating realistic Indian UPI, GST, and bank reconciliation datasets—exposing table overflow and truncation bugs early.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-sand/90">Zero Lorem Ipsum</span>
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-sand/90">Figma Token Naming</span>
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-vermilion">UX Error Microcopy</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-charcoal/70 border border-white/10 hover:border-vermilion transition-colors flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs text-vermilion font-bold">03 // CODE &amp; QA AUTOMATION</span>
+                                <i class="ph-bold ph-terminal-window text-xl text-vermilion"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-alabaster">Front-End Scaffolding &amp; WCAG / Breakpoint QA</h4>
+                            <p class="text-xs sm:text-sm text-sand/80 leading-relaxed">
+                                Pairing AI-assisted JS/Tailwind scaffolding with rigorous manual engineering to resolve 12+ responsive failures in IAMS, 8+ in MADISON, and maintain WCAG accessibility parity.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-sand/90">WCAG AA Audits</span>
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-sand/90">Lazy-Load Optimization</span>
+                            <span class="px-2.5 py-1 rounded bg-obsidian text-lime">-40% Handoff Cycles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 4. INTERACTIVE "DESIGN ↔ CODE" TACTILE WORKBENCH -->
+        <section id="workbench" class="py-28 px-4 sm:px-8 max-w-[1600px] mx-auto relative border-t editorial-border">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="font-mono text-xs text-lime uppercase tracking-widest">// THE HYBRID SUPERPOWER</div>
+                    <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight leading-[0.95]">
+                        ZERO HANDOFF <span class="font-serif italic font-normal text-vermilion lowercase">Friction</span> WORKBENCH.
+                    </h2>
+                    <p class="text-sand/80 text-base leading-relaxed">
+                        Most teams lose 40% of their velocity translating static Figma mockups into broken front-end code. Because I own the <strong class="text-alabaster">entire pipeline from UX research to production HTML/CSS/Tailwind/JS</strong>, what I design in Figma is what ships to production.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="font-mono text-xs uppercase tracking-wider text-sand/60">SELECT PIPELINE STAGE OR DRAG DIAL:</div>
+                        <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-charcoal border border-white/10">
+                            <button onclick="setWorkbenchStage(1, true)" id="wb-btn-1" class="wb-stage-btn py-3 px-3 rounded-xl font-mono text-xs font-semibold transition-all text-left">
+                                <span class="block text-[10px] opacity-60">STAGE 01</span>
+                                <span>UX Blueprint</span>
+                            </button>
+                            <button onclick="setWorkbenchStage(2, true)" id="wb-btn-2" class="wb-stage-btn py-3 px-3 rounded-xl font-mono text-xs font-semibold transition-all text-left bg-vermilion text-alabaster">
+                                <span class="block text-[10px] opacity-80">STAGE 02</span>
+                                <span>Figma Tokens</span>
+                            </button>
+                            <button onclick="setWorkbenchStage(3, true)" id="wb-btn-3" class="wb-stage-btn py-3 px-3 rounded-xl font-mono text-xs font-semibold transition-all text-left">
+                                <span class="block text-[10px] opacity-60">STAGE 03</span>
+                                <span>Live Code</span>
+                            </button>
+                        </div>
+
+                        <div class="pt-3">
+                            <div class="flex justify-between font-mono text-[11px] text-sand/70 mb-1.5">
+                                <span>WIREFRAME RESEARCH</span>
+                                <span>FIGMA AUTO-LAYOUT</span>
+                                <span>PRODUCTION DOM</span>
+                            </div>
+                            <input id="workbench-slider" type="range" min="1" max="100" value="55" oninput="scrubWorkbench(this.value)" class="w-full accent-vermilion h-2 bg-charcoal rounded-lg cursor-pointer" aria-label="Morph between UX Wireframe, Figma Spec, and Production Code">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t editorial-border">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl text-lime">-40% Cycles</div>
+                            <div class="font-mono text-xs text-sand/70">Eliminated design-to-dev revision loops at Integra Global.</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl text-vermilion">15 Components</div>
+                            <div class="font-mono text-xs text-sand/70">Open-source DG Design System (2026) in Figma + Tailwind.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl border-2 border-white/15 bg-charcoal/90 p-6 sm:p-10 relative overflow-hidden shadow-2xl min-h-[460px] flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-vermilion"></span>
+                                <span class="w-3 h-3 rounded-full bg-lime"></span>
+                                <span id="wb-file-label" class="font-mono text-xs text-sand ml-2">Integra_Reconcile_Card.fig → .tsx</span>
+                            </div>
+                            <span id="wb-badge-status" class="px-3 py-1 rounded-full font-mono text-[11px] bg-vermilion/20 text-vermilion border border-vermilion/40">
+                                FIGMA REDLINE &amp; AUTO-LAYOUT SPEC
+                            </span>
+                        </div>
+
+                        <div id="workbench-stage-content" class="my-auto py-6"></div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-sand/70">
+                            <span id="wb-footer-meta">Spacing: 24px ($space-6) · Contrast: AAA (14.2:1)</span>
+                            <button onclick="copyWorkbenchCode()" class="text-lime hover:underline flex items-center gap-1" data-cursor="COPY CODE">
+                                <i class="ph ph-code"></i> Copy Production Component Markup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. EDITORIAL HOVER-IMAGE ARCHIVE -->
+        <section id="archive" class="py-28 px-4 sm:px-8 max-w-[1600px] mx-auto relative">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 border-b editorial-border pb-8 gap-6">
+                <div>
+                    <div class="font-mono text-xs text-vermilion uppercase tracking-widest mb-2">// COMPLETE CLIENT &amp; PRODUCT INDEX</div>
+                    <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">
+                        SHIPPED <span class="font-serif italic font-normal text-vermilion lowercase">Archive</span> &amp; IMPACT
+                    </h2>
+                </div>
+                <p class="font-mono text-xs uppercase tracking-wider opacity-75 max-w-sm">
+                    HOVER OVER ANY ARCHIVE ROW TO LAUNCH MOTION TELEMETRY PREVIEW · CLICK TO INSPECT FULL CASE STUDY
+                </p>
+            </div>
+
+            <div id="archive-list" class="divide-y editorial-border border-b editorial-border"></div>
+        </section>
+
+        <!-- 6. SWISS EDITORIAL CAREER CHRONICLE & CREDENTIALS -->
+        <section id="chronicle" class="py-28 px-4 sm:px-8 max-w-[1600px] mx-auto relative border-t editorial-border">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <div class="lg:col-span-4">
+                    <div class="lg:sticky lg:top-28 space-y-6">
+                        <div class="font-mono text-xs text-vermilion uppercase tracking-widest">// CAREER CHRONICLE</div>
+                        <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-none">
+                            5+ YEARS OF <span class="font-serif italic font-normal text-lime lowercase">End-to-End</span> OWNERSHIP.
+                        </h2>
+                        <p class="text-sm opacity-80 leading-relaxed">
+                            From leading agency design teams and shipping 15+ client builds with zero missed deadlines, to serving as the Sole Product &amp; Front-End Designer for an AI bookkeeping SaaS platform.
+                        </p>
+                        <div class="pt-2">
+                            <button onclick="downloadCVSummary()" class="px-6 py-3.5 rounded-full bg-vermilion text-alabaster font-display font-bold text-xs uppercase tracking-wider hover:bg-lime hover:text-obsidian transition-all inline-flex items-center gap-2" data-cursor="DOWNLOAD">
+                                <i class="ph-bold ph-download-simple"></i>
+                                <span>Download Full Resume Dossier (.TXT)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-12">
+                    
+                    <div class="p-6 sm:p-10 rounded-3xl border editorial-border bg-charcoal/40 backdrop-blur-md space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b editorial-border pb-4">
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-vermilion text-alabaster font-semibold">MAR 2024 — PRESENT</span>
+                            <span class="font-mono text-xs opacity-70">COIMBATORE, TN · SOLE DESIGNER</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-4xl">Integra Global Solutions</h3>
+                            <p class="font-serif italic text-xl sm:text-2xl text-vermilion mt-1">Web Designer (Sole Designer) — AI &amp; RPA Bookkeeping SaaS</p>
+                        </div>
+                        <ul class="space-y-3 text-sm sm:text-base opacity-90 leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-xs text-lime mt-1">01/</span>
+                                <span><strong>Sole End-to-End Ownership:</strong> Applied design thinking from user research, personas, and wireframes through Figma component libraries, usability testing, and production front-end code with zero handoff dependency.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-xs text-lime mt-1">02/</span>
+                                <span><strong>~20% Faster Initial Load &amp; ~40% Fewer Revisions:</strong> Engineered front-end screens using HTML5, CSS3 (Bootstrap 5), and JavaScript with lazy loading; eliminated traditional designer-to-dev handoff friction.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-xs text-lime mt-1">03/</span>
+                                <span><strong>Usability Testing &amp; Legacy IAMS Rebuild:</strong> Resolved 3 critical accounting workflow bottlenecks pre-launch and rebuilt the legacy IAMS interface in Bootstrap 5, fixing 12+ cross-device responsiveness failures.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 sm:p-10 rounded-3xl border editorial-border bg-charcoal/40 backdrop-blur-md space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b editorial-border pb-4">
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-lime text-obsidian font-semibold">SEP 2021 — FEB 2024</span>
+                            <span class="font-mono text-xs opacity-70">COIMBATORE, TN · DESIGN LEAD &amp; FRONT-END</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-4xl">App Innovation Technologies</h3>
+                            <p class="font-serif italic text-xl sm:text-2xl text-lime mt-1">Web Designer &amp; Front-End Developer — Digital Product Agency</p>
+                        </div>
+                        <ul class="space-y-3 text-sm sm:text-base opacity-90 leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-xs text-vermilion mt-1">01/</span>
+                                <span><strong>+60s Session Duration Across 10 Websites:</strong> Conducted A/B testing, image optimization, and render-blocking script audits measured via Google Analytics before/after cohorts.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-xs text-vermilion mt-1">02/</span>
+                                <span><strong>Mentored 2 Junior Designers &amp; 100% On-Time Delivery:</strong> Led weekly design critiques, built a shared Figma component library, and shipped 15+ custom WordPress/HTML builds (Elementor Pro, Divi, WP Bakery, WooCommerce + Stripe/PayPal) with zero missed deadlines across 2.5 years.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-3xl border editorial-border bg-charcoal/40">
+                            <div class="font-mono text-xs text-vermilion uppercase mb-2">// EDUCATION · GRADUATED 2020</div>
+                            <h4 class="font-display font-bold text-xl">B.E., Computer Science &amp; Engineering</h4>
+                            <p class="text-sm opacity-75 mt-1">Velalar College of Engineering and Technology, Erode, Tamil Nadu</p>
+                        </div>
+                        <div class="p-6 rounded-3xl border editorial-border bg-charcoal/40">
+                            <div class="font-mono text-xs text-lime uppercase mb-2">// INDUSTRY CERTIFICATIONS</div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="ph-fill ph-seal-check text-vermilion"></i>
+                                    <span><strong>Google:</strong> Foundations of User Experience (UX) Design</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="ph-fill ph-seal-check text-lime"></i>
+                                    <span><strong>ETS Academy:</strong> Certified Web Designer</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FOOTER & DIRECT HIRE CONSOLE -->
+        <section id="contact" class="py-28 px-4 sm:px-8 max-w-[1600px] mx-auto relative border-t editorial-border">
+            <div class="rounded-[32px] bg-charcoal border-2 border-white/15 p-8 sm:p-16 relative overflow-hidden">
+                <div class="absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full bg-vermilion/20 blur-[120px] pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime/15 border border-lime/40 font-mono text-xs text-lime">
+                            <span class="w-2 h-2 rounded-full bg-lime animate-ping"></span>
+                            <span>OPEN FOR SENIOR PRODUCT DESIGN &amp; UI ENGINEERING ROLES</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-4xl sm:text-7xl uppercase tracking-tighter leading-[0.92] text-alabaster">
+                            READY TO SHIP <span class="font-serif italic font-normal text-vermilion lowercase">Without</span> FRICTION?
+                        </h2>
+                        <div class="flex flex-wrap gap-3 pt-4">
+                            <button onclick="copyEmailAddress()" class="px-6 py-4 rounded-full bg-alabaster text-obsidian font-mono text-xs sm:text-sm font-semibold hover:bg-lime transition-all flex items-center gap-2" data-cursor="COPY EMAIL">
+                                <i class="ph-bold ph-copy"></i>
+                                <span>dharangokulcse143@gmail.com</span>
+                            </button>
+                            <a href="tel:+919688944771" class="px-6 py-4 rounded-full border border-white/20 text-alabaster font-mono text-xs sm:text-sm hover:border-vermilion hover:text-vermilion transition-all flex items-center gap-2" data-cursor="CALL NOW">
+                                <i class="ph-bold ph-phone"></i>
+                                <span>+91 96889 44771</span>
+                            </a>
+                            <a href="https://linkedin.com/in/dharangokul" target="_blank" rel="noopener noreferrer" class="px-5 py-4 rounded-full border border-white/20 text-alabaster font-mono text-xs sm:text-sm hover:border-lime hover:text-lime transition-all" data-cursor="LINKEDIN">
+                                LinkedIn ↗
+                            </a>
+                            <a href="https://dharangokuldesigner.netlify.app" target="_blank" rel="noopener noreferrer" class="px-5 py-4 rounded-full border border-white/20 text-alabaster font-mono text-xs sm:text-sm hover:border-lime hover:text-lime transition-all" data-cursor="NETLIFY">
+                                Live Netlify ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <form onsubmit="submitEditorialInquiry(event)" class="p-6 sm:p-8 rounded-2xl bg-obsidian/90 border border-white/15 space-y-4">
+                            <div class="font-mono text-xs text-vermilion uppercase tracking-widest">// DIRECT DISPATCH CONSOLE</div>
+                            <div>
+                                <label class="block font-mono text-[11px] text-sand/70 mb-1" for="hire-name">YOUR NAME &amp; ORGANIZATION</label>
+                                <input id="hire-name" type="text" required placeholder="e.g. Ananya Rao — VP Product" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-alabaster text-sm focus:outline-none focus:border-vermilion">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] text-sand/70 mb-1" for="hire-email">WORK EMAIL</label>
+                                <input id="hire-email" type="email" required placeholder="ananya@company.com" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-alabaster text-sm focus:outline-none focus:border-vermilion">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] text-sand/70 mb-1" for="hire-msg">ROLE OR PROJECT BRIEF</label>
+                                <textarea id="hire-msg" rows="3" required placeholder="Looking for a Senior UX/UI Designer & Front-End Engineer..." class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-alabaster text-sm focus:outline-none focus:border-vermilion"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-xl bg-vermilion text-alabaster font-display font-extrabold text-sm uppercase tracking-wider hover:bg-lime hover:text-obsidian transition-all flex items-center justify-center gap-2" data-cursor="TRANSMIT">
+                                <span>Transmit Direct Message</span>
+                                <i class="ph-bold ph-paper-plane-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs opacity-60">
+                <div>© 2026 DHARAN GOKUL R · BESPOKE KINETIC WEBGL EDITION</div>
+                <div>DESIGNED &amp; ENGINEERED WITH THREE.JS, GSAP SCROLLTRIGGER &amp; SVG SHADERS</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= CASE STUDY & SHOWREEL LIGHTBOX MODAL ================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[180] hidden items-center justify-center p-4 sm:p-8 bg-obsidian/90 backdrop-blur-xl" onclick="handleLightboxBackdropClick(event)">
+        <div class="max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-3xl bg-charcoal border-2 border-white/20 p-6 sm:p-10 relative text-alabaster shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="sticky top-2 float-right w-11 h-11 rounded-full bg-vermilion text-alabaster flex items-center justify-center hover:bg-lime hover:text-obsidian transition-colors z-20" aria-label="Close modal">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <div id="lightbox-content"></div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ENGINE ================= -->
+    <script>
+        /* ------------------------------------------------------------------
+         * 1. CURATED MOTION PROJECTS & ARCHIVE DATASET
+         * ------------------------------------------------------------------ */
+        const EXHIBITION_PROJECTS = [
+            {
+                id: 'integra',
+                num: '01',
+                title: 'INTEGRA BALANCE AI',
+                subtitle: 'AI & RPA Bookkeeping SaaS Dashboard',
+                role: 'Sole Designer & Front-End Engineer',
+                year: '2024—2026',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+                telemetryTag: 'LAZY LOAD: -20% INIT TIME · 0 REGRESSIONS',
+                metrics: ['~20% Faster Load', '3 UX Bottlenecks Fixed', '4 Browsers Verified'],
+                description: 'Designed the entire AI bookkeeping and automated bank reconciliation platform from scratch in Figma and coded the production front-end in HTML5, CSS3 (Bootstrap 5), and JS with zero handoff friction.',
+                challenge: 'Accounting firms struggled with high-density reconciliation tables and slow page hydration, while traditional design-to-dev handoffs caused endless UI discrepancies.',
+                execution: 'Conducted usability testing with accountants to eliminate 3 critical workflow bottlenecks pre-launch, created a modular Figma component system, and directly engineered the responsive front-end.'
+            },
+            {
+                id: 'paisa',
+                num: '02',
+                title: 'PAISA EXPENSE TRACKER',
+                subtitle: 'UPI-Native Personal Finance App for India',
+                role: 'Product Designer (Mobile-First UX/UI)',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=85',
+                telemetryTag: '8 MOBILE SCREENS · UPI MICRO-FLOWS',
+                metrics: ['8 Core Screens', 'Full Component Library', 'Tap-Through Prototype'],
+                description: 'High-craft mobile-first Figma UI/UX architecture tailored for high-frequency Indian UPI transactions, instant merchant tagging, and real-time budget velocity rings.',
+                challenge: 'Indian users execute dozens of daily UPI micro-payments that generic Western finance apps fail to categorize effortlessly.',
+                execution: 'Built an 8-screen mobile system in Figma with smart auto-categorization gestures, dark/high-contrast legibility, and an interactive tap-through prototype.'
+            },
+            {
+                id: 'dg-system',
+                num: '03',
+                title: 'DG DESIGN SYSTEM',
+                subtitle: 'Open-Source Figma + Tailwind Component Library',
+                role: 'Design Systems Architect',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85',
+                telemetryTag: '15 COMPONENTS · GITHUB OPEN SOURCE',
+                metrics: ['15 Accessible Components', 'Figma Variants + Auto-Layout', 'HTML/Tailwind Shipped'],
+                description: 'Open-source design system uniting multi-variant Figma Auto-Layout components 1:1 with semantic HTML, CSS, and Tailwind CSS code published on GitHub.',
+                challenge: 'Designers and front-end developers frequently waste hours reconciling naming mismatches between Figma tokens and CSS utility classes.',
+                execution: 'Engineered 15 foundational components with strict token parity, WCAG keyboard focus states, and full developer usage documentation.'
+            },
+            {
+                id: 'notion-redesign',
+                num: '04',
+                title: 'NOTION ONBOARDING',
+                subtitle: 'Heuristic UX Teardown & Activation Redesign',
+                role: 'UX Researcher & Product Designer',
+                year: '2026',
+                image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85',
+                telemetryTag: 'HEURISTIC AUDIT · BEHANCE CASE STUDY',
+                metrics: ['10-Point Heuristic Audit', '3 Onboarding Flows Rebuilt', 'Annotated Rationale'],
+                description: 'In-depth UX teardown documenting cognitive overload during first-time workspace creation, paired with 3 redesigned progressive-disclosure onboarding screens.',
+                challenge: 'New users face blank-canvas paralysis when presented with too many database and template primitives simultaneously.',
+                execution: 'Mapped user pain points against Nielsen heuristics and redesigned the 3 core activation screens in Figma with clear annotated rationale.'
+            },
+            {
+                id: 'madison-iams',
+                num: '05',
+                title: 'MADISON & IAMS REBUILDS',
+                subtitle: 'Fintech Capital Platform & Legacy Enterprise UI',
+                role: 'Lead UI/UX & Front-End Engineer',
+                year: '2023—2025',
+                image: 'https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=85',
+                telemetryTag: '20+ BREAKPOINTS FIXED · 0 POST-LAUNCH BUGS',
+                metrics: ['8+ MADISON Fixes', '12+ IAMS Breakpoints', '0 Post-Launch Errors'],
+                description: 'Full UI redesign of the MADISON capital raising platform and ground-up Bootstrap 5 responsive rebuild of the legacy IAMS enterprise application.',
+                challenge: 'Severe layout breakage across tablet and mobile viewports caused investor drop-off and recurring support tickets.',
+                execution: 'Audited every viewport breakpoint, rebuilt the grid architecture in Bootstrap 5, and shipped with zero reported UI regressions post-launch.'
+            },
+            {
+                id: 'ics-enterprise',
+                num: '06',
+                title: 'ICS, RIGROUTES & EXHALE',
+                subtitle: 'Role-Based Enterprise Suites & <2.5s E-Commerce',
+                role: 'Web Designer & Front-End Developer',
+                year: '2021—2024',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+                telemetryTag: 'LIGHTHOUSE <2.5S · 50+ TICKET-FREE TXNS',
+                metrics: ['3 Role Flows (ICS)', '<2.5s Mobile Load', '50+ Stripe Orders (0 Tickets)'],
+                description: 'Delivered role-based dashboards (Admin, Staff, User) for ICS, dual marketing + web app UIs for Rigroutes, ExhaleLending (<2.5s load), and Premiumsafetydocs WooCommerce + Stripe.',
+                challenge: 'Delivering multi-role enterprise portals and high-converting e-commerce checkouts under tight agency deadlines.',
+                execution: 'Shipped 15+ builds on schedule across 2.5 years with 0 missed deadlines and +60s average time-on-page across 10 client websites.'
+            }
+        ];
+
+        /* ------------------------------------------------------------------
+         * 2. RENDER HORIZONTAL EXHIBITION & HOVER ARCHIVE
+         * ------------------------------------------------------------------ */
+        function renderExhibitionAndArchive() {
+            const track = document.getElementById('horizontal-cards-track');
+            if (track) {
+                track.innerHTML = EXHIBITION_PROJECTS.map(p => `
+                    <article onclick="openProjectLightbox('${p.id}')" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" data-cursor="INSPECT ${p.num}"
+                        class="motion-image-container w-[85vw] sm:w-[500px] lg:w-[580px] shrink-0 rounded-3xl border editorial-border bg-charcoal/90 p-5 sm:p-7 flex flex-col justify-between group cursor-pointer">
+                        
+                        <div class="flex items-center justify-between gap-2 mb-4 font-mono text-xs">
+                            <span class="text-vermilion font-bold">${p.num} // ${p.year}</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sand/80">${p.role}</span>
+                        </div>
+
+                        <div class="relative h-60 sm:h-72 rounded-2xl overflow-hidden bg-obsidian mb-6">
+                            <img src="${p.image}" alt="${p.title}" class="liquid-target w-full h-full object-cover">
+                            <div class="motion-scanline absolute inset-x-0 h-20 bg-gradient-to-b from-transparent via-lime/20 to-transparent pointer-events-none"></div>
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/20 to-transparent p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 font-mono text-[10px] text-lime tracking-wider">
+                                        ● ${p.telemetryTag}
+                                    </span>
+                                    <span class="w-10 h-10 rounded-full bg-vermilion text-alabaster flex items-center justify-center group-hover:bg-lime group-hover:text-obsidian transition-colors">
+                                        <i class="ph-bold ph-arrow-up-right text-lg"></i>
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${p.metrics.map(m => `
+                                        <span class="px-2.5 py-1 rounded-md bg-obsidian/85 border border-white/15 font-mono text-[11px] text-alabaster">
+                                            ✓ ${m}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-alabaster group-hover:text-vermilion transition-colors">${p.title}</h3>
+                            <p class="font-serif italic text-lg sm:text-xl text-sand/80 mt-0.5">${p.subtitle}</p>
+                            <p class="text-xs sm:text-sm text-sand/70 mt-3 line-clamp-2 leading-relaxed">${p.description}</p>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            const archiveList = document.getElementById('archive-list');
+            if (archiveList) {
+                archiveList.innerHTML = EXHIBITION_PROJECTS.map(p => `
+                    <div onclick="openProjectLightbox('${p.id}')"
+                         onmouseenter="showArchivePreview('${p.image}', '${p.title}', '${p.telemetryTag}')"
+                         onmouseleave="hideArchivePreview()"
+                         data-cursor="OPEN CASE"
+                         class="py-6 sm:py-8 px-3 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-vermilion hover:text-alabaster transition-all duration-300 cursor-pointer group rounded-xl">
+                        <div class="lg:col-span-1 font-mono text-xs opacity-60 group-hover:opacity-100">${p.num}/</div>
+                        <div class="lg:col-span-4 font-display font-extrabold text-2xl sm:text-3xl tracking-tight">${p.title}</div>
+                        <div class="lg:col-span-3 font-serif italic text-lg sm:text-xl opacity-80 group-hover:opacity-100">${p.subtitle}</div>
+                        <div class="lg:col-span-3 font-mono text-xs opacity-75 group-hover:opacity-100">${p.metrics[0]} · ${p.metrics[1]}</div>
+                        <div class="lg:col-span-1 flex lg:justify-end">
+                            <i class="ph-bold ph-arrow-up-right text-2xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        /* ------------------------------------------------------------------
+         * 3. INTERACTIVE DESIGN ↔ CODE WORKBENCH ENGINE
+         * ------------------------------------------------------------------ */
+        function setWorkbenchStage(stage, updateSliderInput = false) {
+            const btns = [1, 2, 3];
+            btns.forEach(n => {
+                const el = document.getElementById(`wb-btn-${n}`);
+                if (!el) return;
+                if (n === stage) {
+                    el.className = 'wb-stage-btn py-3 px-3 rounded-xl font-mono text-xs font-semibold transition-all text-left bg-vermilion text-alabaster';
+                } else {
+                    el.className = 'wb-stage-btn py-3 px-3 rounded-xl font-mono text-xs font-semibold transition-all text-left text-sand/70 hover:text-alabaster';
+                }
+            });
+
+            const container = document.getElementById('workbench-stage-content');
+            const badge = document.getElementById('wb-badge-status');
+            const meta = document.getElementById('wb-footer-meta');
+            const slider = document.getElementById('workbench-slider');
+
+            if (updateSliderInput && slider) {
+                if (stage === 1) slider.value = 15;
+                else if (stage === 2) slider.value = 55;
+                else slider.value = 95;
+            }
+
+            if (!container || !badge || !meta) return;
+
+            if (stage === 1) {
+                badge.textContent = 'STAGE 01 // UX RESEARCH & LO-FI WIREFRAME';
+                badge.className = 'px-3 py-1 rounded-full font-mono text-[11px] bg-white/10 text-sand border border-white/20';
+                meta.textContent = 'Persona: Accounting Firm Auditor · 3 Workflow Bottlenecks Identified';
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl border-2 border-dashed border-sand/40 bg-obsidian/60 space-y-4 font-mono text-sand">
+                        <div class="flex justify-between text-xs text-sand/60">
+                            <span>[WIREFRAME_BLOCK: AI_BANK_RECONCILE]</span>
+                            <span>USABILITY SESSION #03</span>
+                        </div>
+                        <div class="h-8 w-2/3 bg-white/10 rounded animate-pulse"></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="h-20 border border-dashed border-sand/30 rounded-xl p-3 flex flex-col justify-between">
+                                <span class="text-[10px] text-vermilion">BOTTLENECK #1 FIXED</span>
+                                <span class="text-xs">1-Click Batch Match</span>
+                            </div>
+                            <div class="h-20 border border-dashed border-sand/30 rounded-xl p-3 flex flex-col justify-between">
+                                <span class="text-[10px] text-lime">BOTTLENECK #2 FIXED</span>
+                                <span class="text-xs">Inline Exception Flag</span>
+                            </div>
+                            <div class="h-20 border border-dashed border-sand/30 rounded-xl p-3 flex flex-col justify-between">
+                                <span class="text-[10px] text-vermilion">BOTTLENECK #3 FIXED</span>
+                                <span class="text-xs">Keyboard Shortcut Nav</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (stage === 2) {
+                badge.textContent = 'STAGE 02 // FIGMA AUTO-LAYOUT & REDLINE TOKENS';
+                badge.className = 'px-3 py-1 rounded-full font-mono text-[11px] bg-vermilion/20 text-vermilion border border-vermilion/40';
+                meta.textContent = 'Auto-Layout: Horizontal · Gap: 16px · Token: $surface-obsidian-elevated';
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl border-2 border-vermilion bg-obsidian/90 relative space-y-5">
+                        <span class="absolute -top-3 left-4 px-2 py-0.5 bg-vermilion text-alabaster font-mono text-[10px] font-bold">
+                            ❖ Component / AI-Reconcile-Card · Padding: 24px
+                        </span>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-mono text-[11px] text-vermilion">$text-accent-vermilion</span>
+                                <h4 class="font-display font-bold text-xl text-alabaster">Automated Ledger Categorisation</h4>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-lime/20 text-lime border border-lime/40 font-mono text-xs">99.4% Confidence</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+                            <div class="p-3 rounded-xl bg-white/5 border border-vermilion/40">
+                                <div class="text-[10px] text-sand/60">MATCHED TXNS</div>
+                                <div class="text-lg font-bold text-alabaster mt-1">1,428</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-vermilion/40">
+                                <div class="text-[10px] text-sand/60">LOAD DELTA</div>
+                                <div class="text-lg font-bold text-lime mt-1">-20.4%</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-vermilion/40">
+                                <div class="text-[10px] text-sand/60">WCAG SCORE</div>
+                                <div class="text-lg font-bold text-alabaster mt-1">AA Pass</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                badge.textContent = 'STAGE 03 // PRODUCTION HTML5 / TAILWIND / JS ENGINE';
+                badge.className = 'px-3 py-1 rounded-full font-mono text-[11px] bg-lime/20 text-lime border border-lime/40';
+                meta.textContent = 'Lighthouse Performance: 98 · Cross-Browser: Chrome, Safari, FF, Edge';
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <pre class="p-4 rounded-2xl bg-obsidian border border-lime/30 font-mono text-xs text-sand overflow-x-auto leading-relaxed"><code><span class="text-vermilion">&lt;article</span> <span class="text-lime">class=</span>"dg-card lazy-hydrate" <span class="text-lime">aria-label=</span>"Integra AI Reconcile"<span class="text-vermilion">&gt;</span>
+  <span class="text-vermilion">&lt;header</span> <span class="text-lime">class=</span>"flex justify-between items-center gap-4"<span class="text-vermilion">&gt;</span>
+    <span class="text-vermilion">&lt;h4</span> <span class="text-lime">class=</span>"font-display text-xl"<span class="text-vermilion">&gt;</span>Batch #842 Ready<span class="text-vermilion">&lt;/h4&gt;</span>
+    <span class="text-vermilion">&lt;button</span> <span class="text-lime">onclick=</span>"commitLedgerBatch()" <span class="text-lime">class=</span>"dg-btn-lime"<span class="text-vermilion">&gt;</span>Approve 142 Txns<span class="text-vermilion">&lt;/button&gt;</span>
+  <span class="text-vermilion">&lt;/header&gt;</span>
+<span class="text-vermilion">&lt;/article&gt;</span></code></pre>
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-vermilion/20 via-charcoal to-lime/20 border border-lime/40 flex items-center justify-between">
+                            <div>
+                                <div class="font-display font-bold text-base text-alabaster">Live Rendered Production Component</div>
+                                <div class="font-mono text-xs text-sand/80">Zero handoff drift · Interactive state ready</div>
+                            </div>
+                            <button onclick="showToast('Batch #842 Reconciled! 0 Layout Bugs across 4 Browsers.')" class="px-4 py-2.5 rounded-xl bg-lime text-obsidian font-mono text-xs font-bold hover:bg-vermilion hover:text-alabaster transition-colors">
+                                Approve 142 Txns →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function scrubWorkbench(val) {
+            const v = parseInt(val, 10);
+            if (v < 34) setWorkbenchStage(1, false);
+            else if (v < 68) setWorkbenchStage(2, false);
+            else setWorkbenchStage(3, false);
+        }
+
+        function copyWorkbenchCode() {
+            const code = `<article class="dg-card lazy-hydrate" aria-label="Integra AI Reconcile">\n  <header class="flex justify-between items-center gap-4">\n    <h4 class="font-display text-xl">Batch #842 Ready</h4>\n    <button class="dg-btn-lime">Approve 142 Txns</button>\n  </header>\n</article>`;
+            copyToClipboard(code).then(() => {
+                showToast('Copied Production Component Markup!');
+            });
+        }
+
+        /* ------------------------------------------------------------------
+         * 3B. INTERACTIVE AI UX & PROBLEM-SOLVING LAB ENGINE
+         * ------------------------------------------------------------------ */
+        let currentBottleneckId = 1;
+        let currentBottleneckView = 'after';
+
+        const BOTTLENECK_DATA = {
+            1: {
+                kicker: 'CASE 01 // INTEGRA BALANCE AI — EXPLAINABLE AI LEDGER UI',
+                title: 'Inline Confidence Pill & OCR Provenance Drawer',
+                method: 'Moderated Usability Testing (Accountants)',
+                stack: 'Figma Auto-Layout + HTML5 / Bootstrap 5 / JS',
+                outcome: '100% Auditor Trust · 3x Faster Batch Approval',
+                beforeHTML: `
+                    <div class="p-5 rounded-2xl bg-obsidian/90 border border-vermilion/50 space-y-4 font-mono text-xs">
+                        <div class="flex items-center justify-between text-vermilion">
+                            <span>⚠ PRE-TEST FRICTION: OPAQUE "BLACK-BOX" AI TABLE</span>
+                            <span>USER HESITATION: HIGH</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-charcoal border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="text-alabaster font-bold">TXN #9041 — AWS CLOUD SERVICES INDIA</div>
+                                <div class="text-sand/60 text-[11px]">Amount: ₹48,200.00 · AI Category: [6120 - IT Infrastructure]</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded bg-white/5 text-sand/60">Why 6120? (No Context)</span>
+                                <button onclick="showToast('Auditor Pain Point: User opened 3 separate tabs to verify receipt manually.')" class="px-3 py-1.5 rounded bg-vermilion/20 text-vermilion border border-vermilion/40">
+                                    Manual Check Required
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-sand/75 font-sans text-xs leading-relaxed">
+                            <strong class="text-vermilion">Diagnosis:</strong> During usability testing, accountants refused to click "Approve All" because the AI gave zero visibility into OCR receipt line items or historical rule confidence.
+                        </p>
+                    </div>
+                `,
+                afterHTML: `
+                    <div class="p-5 rounded-2xl bg-obsidian/95 border-2 border-lime/60 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                            <span class="text-lime font-bold">✓ DHARAN'S UX SOLUTION: EXPLAINABLE AI CONFIDENCE HUD</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-lime/15 text-lime border border-lime/30">99.2% AI MATCH</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-charcoal border border-lime/30 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-display font-bold text-base text-alabaster">AWS Cloud Services India Pvt Ltd</div>
+                                    <div class="font-mono text-[11px] text-sand/70">₹48,200.00 · Auto-Mapped → <span class="text-lime font-bold">GL 6120 (Cloud &amp; Hosting)</span></div>
+                                </div>
+                                <button onclick="showToast('Approved! Explainable AI drawer reduced verification time by 65%.')" class="px-4 py-2 rounded-xl bg-lime text-obsidian font-mono text-xs font-bold hover:bg-vermilion hover:text-alabaster transition-colors">
+                                    1-Click Approve ↵
+                                </button>
+                            </div>
+                            <div class="p-3 rounded-lg bg-obsidian/80 border border-white/10 font-mono text-[11px] grid grid-cols-1 sm:grid-cols-3 gap-2 text-sand/85">
+                                <div><span class="text-lime">● OCR Source:</span> INV-2026-884 (GST Verified)</div>
+                                <div><span class="text-lime">● Past History:</span> 42/42 Identical Vendor Matches</div>
+                                <div><span class="text-lime">● Anomaly Risk:</span> 0.0% Variance</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            2: {
+                kicker: 'CASE 02 // INTEGRA BALANCE AI — SMART BANK RECONCILIATION',
+                title: 'Split-Pane Fuzzy Match Workbench (6 Steps → 1 Click)',
+                method: 'Task-Completion Time & Click-Path Audit',
+                stack: 'Interactive Figma Prototype + Vanilla JS DOM Events',
+                outcome: 'Eliminated 5 Modal Hops per Exception',
+                beforeHTML: `
+                    <div class="p-5 rounded-2xl bg-obsidian/90 border border-vermilion/50 space-y-4 font-mono text-xs">
+                        <div class="flex items-center justify-between text-vermilion">
+                            <span>⚠ PRE-TEST FRICTION: 6-STEP MODAL LABYRINTH</span>
+                            <span>AVG TIME: 84s / ROW</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-3 rounded-lg bg-charcoal border border-white/10 text-sand/70">1. Open Bank Row</div>
+                            <div class="p-3 rounded-lg bg-charcoal border border-white/10 text-sand/70">2. Launch Search Modal</div>
+                            <div class="p-3 rounded-lg bg-charcoal border border-white/10 text-sand/70">3. Filter Date Range</div>
+                            <div class="p-3 rounded-lg bg-charcoal border border-white/10 text-sand/70">4. Compare Tax Split</div>
+                            <div class="p-3 rounded-lg bg-charcoal border border-white/10 text-sand/70">5. Confirm Popup</div>
+                            <div class="p-3 rounded-lg bg-vermilion/20 border border-vermilion/40 text-vermilion">6. Reload Table</div>
+                        </div>
+                        <p class="text-sand/75 font-sans text-xs leading-relaxed">
+                            <strong class="text-vermilion">Diagnosis:</strong> Users lost their scroll context every time a reconciliation modal opened, causing severe cognitive fatigue during month-end closing.
+                        </p>
+                    </div>
+                `,
+                afterHTML: `
+                    <div class="p-5 rounded-2xl bg-obsidian/95 border-2 border-lime/60 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                            <span class="text-lime font-bold">✓ DHARAN'S UX SOLUTION: INLINE SPLIT-PANE AUTO-RECONCILE</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-lime/15 text-lime">AVG TIME: 9s / ROW</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                            <div class="p-3.5 rounded-xl bg-charcoal border border-white/15">
+                                <div class="text-[10px] text-sand/60">BANK FEED STATEMENT</div>
+                                <div class="font-bold text-alabaster mt-1">HDFC NEFT · ₹1,18,000</div>
+                                <div class="text-[11px] text-lime mt-1">Date: 14 Oct · Ref: #HDFC9921</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-charcoal border border-lime/40">
+                                <div class="text-[10px] text-lime">AI SUGGESTED SPLIT (2 INVOICES)</div>
+                                <div class="font-bold text-alabaster mt-1">INV #401 (₹1,00,000) + GST (₹18,000)</div>
+                                <button onclick="showToast('Reconciled in 1 click without leaving scroll position!')" class="mt-2 w-full py-1.5 rounded-lg bg-lime text-obsidian font-bold hover:bg-vermilion hover:text-alabaster transition-colors">
+                                    Merge &amp; Reconcile [Spacebar]
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            3: {
+                kicker: 'CASE 03 // FRONT-END PERFORMANCE & LEGACY UI RESCUE',
+                title: 'Lazy Hydration (-20% Load) & 20+ Breakpoint Fixes (IAMS / MADISON)',
+                method: 'Chrome Lighthouse & Cross-Browser Device Lab',
+                stack: 'HTML5 · Bootstrap 5 · Tailwind · Lazy Loading JS',
+                outcome: '-20% Initial Load · 0 Bugs Across 4 Browsers',
+                beforeHTML: `
+                    <div class="p-5 rounded-2xl bg-obsidian/90 border border-vermilion/50 space-y-4 font-mono text-xs">
+                        <div class="flex items-center justify-between text-vermilion">
+                            <span>⚠ LEGACY FRICTION: RENDER-BLOCKING DOM &amp; BROKEN GRIDS</span>
+                            <span>20+ UI FAILURES</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-charcoal border border-vermilion/30">
+                                <div class="text-vermilion font-bold">IAMS &amp; MADISON Legacy UIs</div>
+                                <div class="text-sand/70 text-[11px] mt-1">12+ responsiveness failures in IAMS &amp; 8+ critical mobile/tablet overflows in MADISON capital platform.</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-charcoal border border-vermilion/30">
+                                <div class="text-vermilion font-bold">Unoptimized Asset Payload</div>
+                                <div class="text-sand/70 text-[11px] mt-1">Eager-loading all dashboard widgets simultaneously spiked Time-to-Interactive on accounting laptops.</div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                afterHTML: `
+                    <div class="p-5 rounded-2xl bg-obsidian/95 border-2 border-lime/60 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                            <span class="text-lime font-bold">✓ DHARAN'S ENGINEERING FIX: LAZY LOADING + BOOTSTRAP 5 REBUILD</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-lime/15 text-lime">0 REGRESSIONS</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 font-mono text-xs">
+                            <div class="p-3 rounded-xl bg-charcoal border border-lime/30">
+                                <div class="text-[10px] text-sand/60">INTEGRA LOAD TIME</div>
+                                <div class="text-lg font-bold text-lime mt-0.5">-20.0%</div>
+                                <div class="text-[10px] text-sand/60">Lazy Asset Hydration</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-charcoal border border-lime/30">
+                                <div class="text-[10px] text-sand/60">IAMS + MADISON</div>
+                                <div class="text-lg font-bold text-alabaster mt-0.5">20+ Fixed</div>
+                                <div class="text-[10px] text-sand/60">Responsive Breakpoints</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-charcoal border border-lime/30">
+                                <div class="text-[10px] text-sand/60">CROSS-BROWSER QA</div>
+                                <div class="text-lg font-bold text-lime mt-0.5">4 / 4 Pass</div>
+                                <div class="text-[10px] text-sand/60">Chrome·Safari·FF·Edge</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function selectBottleneckCase(id) {
+            currentBottleneckId = id;
+            currentBottleneckView = 'after';
+
+            [1, 2, 3].forEach(n => {
+                const btn = document.getElementById(`bn-tab-${n}`);
+                if (!btn) return;
+                if (n === id) {
+                    btn.className = 'bn-tab-btn text-left p-5 sm:p-6 rounded-2xl border-2 border-vermilion bg-charcoal/95 transition-all group relative overflow-hidden';
+                } else {
+                    btn.className = 'bn-tab-btn text-left p-5 sm:p-6 rounded-2xl border border-white/15 bg-charcoal/50 hover:border-white/35 transition-all group relative overflow-hidden';
+                }
+            });
+
+            renderBottleneckSimulation();
+        }
+
+        function toggleBottleneckView(viewMode) {
+            currentBottleneckView = viewMode;
+            renderBottleneckSimulation();
+        }
+
+        function renderBottleneckSimulation() {
+            const item = BOTTLENECK_DATA[currentBottleneckId];
+            if (!item) return;
+
+            const kickerEl = document.getElementById('bn-stage-kicker');
+            const titleEl = document.getElementById('bn-stage-title');
+            const methodEl = document.getElementById('bn-meta-method');
+            const stackEl = document.getElementById('bn-meta-stack');
+            const outcomeEl = document.getElementById('bn-meta-outcome');
+
+            if (kickerEl) kickerEl.textContent = item.kicker;
+            if (titleEl) titleEl.textContent = item.title;
+            if (methodEl) methodEl.textContent = item.method;
+            if (stackEl) stackEl.textContent = item.stack;
+            if (outcomeEl) outcomeEl.textContent = item.outcome;
+
+            const beforeBtn = document.getElementById('bn-view-before');
+            const afterBtn = document.getElementById('bn-view-after');
+            const viewport = document.getElementById('bn-interactive-viewport');
+
+            if (viewport) {
+                if (currentBottleneckView === 'before') {
+                    if (beforeBtn) beforeBtn.className = 'px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-all bg-vermilion text-alabaster shadow';
+                    if (afterBtn) afterBtn.className = 'px-3.5 py-1.5 rounded-full font-mono text-xs transition-all text-sand/70 hover:text-alabaster';
+                    viewport.innerHTML = item.beforeHTML;
+                } else {
+                    if (afterBtn) afterBtn.className = 'px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-all bg-lime text-obsidian shadow';
+                    if (beforeBtn) beforeBtn.className = 'px-3.5 py-1.5 rounded-full font-mono text-xs transition-all text-sand/70 hover:text-alabaster';
+                    viewport.innerHTML = item.afterHTML;
+                }
+            }
+        }
+
+        /* ------------------------------------------------------------------
+         * 4. THREE.JS IRIDESCENT LIQUID METAL SCULPTURE & VERTEX SHADER
+         * ------------------------------------------------------------------ */
+        let scene, camera, renderer, sculptureMesh, orbitalShardsGroup;
+        let basePositions = null;
+        let clock = new THREE.Clock();
+        let mouseX = 0, mouseY = 0;
+        let currentGeometryIndex = 0;
+        let webGlAvailable = false;
+
+        function initLiquidWebGL() {
+            try {
+                const canvas = document.getElementById('webgl-canvas');
+                if (!canvas || typeof THREE === 'undefined') return;
+
+                scene = new THREE.Scene();
+
+                camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+                camera.position.z = 9.5;
+
+                renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                const ambientLight = new THREE.AmbientLight(0x221f1b, 1.4);
+                scene.add(ambientLight);
+
+                const vermilionLight = new THREE.PointLight(0xff3e1d, 4.5, 25);
+                vermilionLight.position.set(6, 5, 5);
+                scene.add(vermilionLight);
+
+                const limeLight = new THREE.PointLight(0xd4ff33, 3.2, 25);
+                limeLight.position.set(-6, -4, 4);
+                scene.add(limeLight);
+
+                const warmGoldLight = new THREE.DirectionalLight(0xf4f0ea, 1.8);
+                warmGoldLight.position.set(0, 8, -5);
+                scene.add(warmGoldLight);
+
+                buildSculptureGeometry(0);
+
+                orbitalShardsGroup = new THREE.Group();
+                const shardGeo = new THREE.OctahedronGeometry(0.18, 0);
+                const shardMat = new THREE.MeshStandardMaterial({
+                    color: 0xff3e1d,
+                    metalness: 0.9,
+                    roughness: 0.15
+                });
+
+                for (let i = 0; i < 28; i++) {
+                    const shard = new THREE.Mesh(shardGeo, shardMat);
+                    const angle = (i / 28) * Math.PI * 2;
+                    const radius = 3.6 + Math.random() * 2.4;
+                    shard.position.set(
+                        Math.cos(angle) * radius,
+                        (Math.random() - 0.5) * 5,
+                        Math.sin(angle) * radius
+                    );
+                    shard.scale.setScalar(0.5 + Math.random() * 1.1);
+                    orbitalShardsGroup.add(shard);
+                }
+                scene.add(orbitalShardsGroup);
+                webGlAvailable = true;
+            } catch (e) {
+                console.warn('WebGL initialization skipped:', e);
+                webGlAvailable = false;
+            }
+        }
+
+        function buildSculptureGeometry(index) {
+            if (!scene || typeof THREE === 'undefined') return;
+
+            if (sculptureMesh) {
+                scene.remove(sculptureMesh);
+                if (sculptureMesh.geometry) sculptureMesh.geometry.dispose();
+                if (sculptureMesh.material) sculptureMesh.material.dispose();
+            }
+
+            let geo;
+            const label = document.getElementById('shader-mode-label');
+            if (index === 0) {
+                geo = new THREE.TorusKnotGeometry(1.75, 0.52, 140, 24, 2, 3);
+                if (label) label.textContent = 'LIQUID';
+            } else if (index === 1) {
+                geo = new THREE.IcosahedronGeometry(2.25, 24);
+                if (label) label.textContent = 'SPHERE';
+            } else {
+                geo = new THREE.TorusGeometry(2.0, 0.65, 48, 120);
+                if (label) label.textContent = 'TORUS';
+            }
+
+            const posAttr = geo.attributes.position;
+            basePositions = new Float32Array(posAttr.array.length);
+            basePositions.set(posAttr.array);
+
+            const mat = new THREE.MeshPhysicalMaterial({
+                color: 0x1a1815,
+                metalness: 0.92,
+                roughness: 0.14,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.08,
+                reflectivity: 1.0
+            });
+
+            sculptureMesh = new THREE.Mesh(geo, mat);
+            sculptureMesh.position.x = window.innerWidth > 1024 ? 2.2 : 0;
+            scene.add(sculptureMesh);
+        }
+
+        function cycleShaderSculpture() {
+            if (!webGlAvailable) {
+                showToast('WebGL 3D engine is active');
+                return;
+            }
+            currentGeometryIndex = (currentGeometryIndex + 1) % 3;
+            buildSculptureGeometry(currentGeometryIndex);
+            showToast('Switched WebGL 3D Sculpture Geometry');
+        }
+
+        function animateWebGL() {
+            if (!webGlAvailable || !renderer || !scene || !camera) return;
+            requestAnimationFrame(animateWebGL);
+            const elapsed = clock.getElapsedTime();
+
+            if (sculptureMesh && basePositions) {
+                const posAttr = sculptureMesh.geometry.attributes.position;
+                const arr = posAttr.array;
+
+                for (let i = 0; i < arr.length; i += 3) {
+                    const bx = basePositions[i];
+                    const by = basePositions[i + 1];
+                    const bz = basePositions[i + 2];
+
+                    const wave = 0.14 * Math.sin(bx * 2.2 + elapsed * 2.1) * Math.cos(by * 2.2 + elapsed * 1.7);
+                    arr[i] = bx + bx * wave;
+                    arr[i + 1] = by + by * wave;
+                    arr[i + 2] = bz + bz * wave;
+                }
+                posAttr.needsUpdate = true;
+                sculptureMesh.geometry.computeVertexNormals();
+
+                sculptureMesh.rotation.y = elapsed * 0.22 + mouseX * 0.55;
+                sculptureMesh.rotation.x = elapsed * 0.14 + mouseY * 0.4;
+            }
+
+            if (orbitalShardsGroup) {
+                orbitalShardsGroup.rotation.y = -elapsed * 0.12 + mouseX * 0.25;
+                orbitalShardsGroup.rotation.z = Math.sin(elapsed * 0.3) * 0.15;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        /* ------------------------------------------------------------------
+         * 5. SCROLL CHOREOGRAPHY, MARQUEE VELOCITY & THEME MORPHING
+         * ------------------------------------------------------------------ */
+        function initScrollChoreography() {
+            try {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    ScrollTrigger.create({
+                        trigger: '#archive',
+                        start: 'top 55%',
+                        end: 'bottom 35%',
+                        onEnter: () => document.body.classList.add('theme-alabaster'),
+                        onLeave: () => document.body.classList.remove('theme-alabaster'),
+                        onEnterBack: () => document.body.classList.add('theme-alabaster'),
+                        onLeaveBack: () => document.body.classList.remove('theme-alabaster')
+                    });
+                }
+            } catch (err) {
+                console.warn('ScrollTrigger fallback:', err);
+            }
+
+            let lastScrollTop = 0;
+            const headerEl = document.getElementById('main-header');
+            const trackedSections = ['exhibition', 'ai-problem-solving', 'workbench', 'archive', 'chronicle', 'contact'];
+
+            window.addEventListener('scroll', () => {
+                const st = window.pageYOffset || document.documentElement.scrollTop;
+                const velocity = Math.max(-18, Math.min(18, (st - lastScrollTop) * 0.25));
+                lastScrollTop = st;
+
+                if (headerEl) {
+                    if (st > 40) headerEl.classList.add('header-scrolled');
+                    else headerEl.classList.remove('header-scrolled');
+                }
+
+                let currentSection = '';
+                const isBottom = (window.innerHeight + window.pageYOffset) >= (document.documentElement.scrollHeight - 100);
+                
+                if (isBottom) {
+                    currentSection = 'contact';
+                } else if (st < 300) {
+                    currentSection = '';
+                } else {
+                    for (const secId of trackedSections) {
+                        const el = document.getElementById(secId);
+                        if (el) {
+                            const rect = el.getBoundingClientRect();
+                            if (rect.top <= 240 && rect.bottom >= 150) {
+                                currentSection = secId;
+                                break;
+                            }
+                        }
+                    }
+                }
+                updateNavPillIndicator(currentSection);
+
+                const marquee = document.getElementById('velocity-marquee');
+                if (marquee && typeof gsap !== 'undefined') {
+                    gsap.to(marquee, { skewX: velocity, duration: 0.35, ease: 'power2.out' });
+                }
+
+                if (sculptureMesh && window.innerWidth > 1024) {
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = maxScroll > 0 ? st / maxScroll : 0;
+                    sculptureMesh.position.x = 2.2 + Math.cos(progress * Math.PI * 2) * 0.8;
+                }
+            }, { passive: true });
+        }
+
+        /* ------------------------------------------------------------------
+         * 5B. FLOATING HEADER PILL INDICATOR & MOBILE MENU CONTROLLER
+         * ------------------------------------------------------------------ */
+        let currentActiveSection = null;
+
+        function setActiveNav(sectionId) {
+            currentActiveSection = sectionId;
+            if (sectionId === 'hero') {
+                updateNavPillIndicator(null);
+            } else {
+                updateNavPillIndicator(sectionId);
+            }
+        }
+
+        function updateNavPillIndicator(sectionId) {
+            const indicator = document.getElementById('nav-active-indicator');
+            const links = document.querySelectorAll('.nav-link-item');
+            if (!indicator) return;
+
+            if (!sectionId) {
+                indicator.style.width = '0px';
+                indicator.style.opacity = '0';
+                links.forEach(l => l.classList.remove('active-nav', 'text-alabaster', 'font-semibold'));
+                return;
+            }
+
+            const activeLink = document.querySelector(`.nav-link-item[data-section="${sectionId}"]`);
+            if (activeLink) {
+                links.forEach(l => l.classList.remove('active-nav', 'text-alabaster', 'font-semibold'));
+                activeLink.classList.add('active-nav', 'text-alabaster', 'font-semibold');
+                indicator.style.opacity = '1';
+                indicator.style.width = `${activeLink.offsetWidth}px`;
+                indicator.style.transform = `translateX(${activeLink.offsetLeft - 4}px)`;
+            }
+        }
+
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobile-nav-overlay');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!overlay) return;
+
+            const isHidden = overlay.classList.contains('hidden');
+            if (isHidden) {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                if (icon) icon.className = 'ph-bold ph-x text-lg text-vermilion';
+            } else {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                document.body.style.overflow = '';
+                if (icon) icon.className = 'ph-bold ph-list text-lg';
+            }
+        }
+
+        function nudgeHorizontalGallery(dir) {
+            const container = document.getElementById('horizontal-scroll-container');
+            if (container) {
+                container.scrollBy({ left: dir * 420, behavior: 'smooth' });
+            }
+        }
+
+        /* ------------------------------------------------------------------
+         * 6. SMOOTH CURSOR, ARCHIVE FOLLOWER, 3D CARD TILT & MODALS
+         * ------------------------------------------------------------------ */
+        let mouseClientX = 0, mouseClientY = 0;
+        let pillX = 0, pillY = 0;
+        let previewX = 0, previewY = 0;
+        let isCursorInitialized = false;
+
+        function initCursorAndClock() {
+            const dot = document.getElementById('cursor-dot');
+            const pill = document.getElementById('cursor-pill');
+            const pillText = document.getElementById('cursor-pill-text');
+            const preview = document.getElementById('archive-hover-preview');
+
+            window.addEventListener('mousemove', (e) => {
+                mouseClientX = e.clientX;
+                mouseClientY = e.clientY;
+
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+                if (!isCursorInitialized) {
+                    isCursorInitialized = true;
+                    pillX = e.clientX;
+                    pillY = e.clientY;
+                    previewX = e.clientX;
+                    previewY = e.clientY;
+                    if (dot) dot.style.opacity = '1';
+                    if (pill) pill.style.opacity = '1';
+                }
+
+                if (dot) {
+                    dot.style.left = `${e.clientX}px`;
+                    dot.style.top = `${e.clientY}px`;
+                }
+            }, { passive: true });
+
+            function renderFollowers() {
+                if (isCursorInitialized) {
+                    pillX += (mouseClientX - pillX) * 0.22;
+                    pillY += (mouseClientY - pillY) * 0.22;
+                    if (pill) {
+                        pill.style.left = `${pillX}px`;
+                        pill.style.top = `${pillY}px`;
+                    }
+
+                    if (preview && preview.classList.contains('visible')) {
+                        let targetX = mouseClientX + 28;
+                        let targetY = mouseClientY - 28;
+
+                        if (targetX + 360 > window.innerWidth) {
+                            targetX = mouseClientX - 368;
+                        }
+                        if (targetY + 240 > window.innerHeight) {
+                            targetY = window.innerHeight - 250;
+                        }
+                        if (targetY < 20) targetY = 20;
+
+                        previewX += (targetX - previewX) * 0.2;
+                        previewY += (targetY - previewY) * 0.2;
+
+                        preview.style.left = `${previewX}px`;
+                        preview.style.top = `${previewY}px`;
+                    }
+                }
+                requestAnimationFrame(renderFollowers);
+            }
+            requestAnimationFrame(renderFollowers);
+
+            document.addEventListener('mouseover', (e) => {
+                const target = e.target.closest('[data-cursor]');
+                if (target && pill && pillText) {
+                    pill.classList.add('active-pill');
+                    pillText.textContent = target.getAttribute('data-cursor');
+                    if (dot) dot.classList.add('cursor-hidden');
+                } else if (pill && pillText) {
+                    pill.classList.remove('active-pill');
+                    pillText.textContent = '';
+                    if (dot) dot.classList.remove('cursor-hidden');
+                }
+            });
+
+            const updateIST = () => {
+                const now = new Date();
+                const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+                const timeStr = new Intl.DateTimeFormat('en-GB', options).format(now);
+                const clockEl = document.getElementById('live-ist-clock');
+                if (clockEl) clockEl.textContent = `IST ${timeStr}`;
+            };
+            updateIST();
+            setInterval(updateIST, 1000);
+        }
+
+        function showArchivePreview(imgUrl, title, tag) {
+            const preview = document.getElementById('archive-hover-preview');
+            const imgEl = document.getElementById('archive-preview-img');
+            const titleEl = document.getElementById('archive-preview-title');
+            const tagEl = document.getElementById('archive-preview-tag');
+            if (imgEl) imgEl.src = imgUrl;
+            if (titleEl) titleEl.textContent = title;
+            if (tagEl) tagEl.textContent = tag;
+            if (preview) preview.classList.add('visible');
+        }
+
+        function hideArchivePreview() {
+            const preview = document.getElementById('archive-hover-preview');
+            if (preview) preview.classList.remove('visible');
+        }
+
+        function tiltCard(e, cardEl) {
+            if (window.innerWidth <= 1024) return;
+            const rect = cardEl.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rotateY = ((x / rect.width) - 0.5) * 8;
+            const rotateX = ((y / rect.height) - 0.5) * -8;
+            cardEl.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+
+        function resetTilt(cardEl) {
+            cardEl.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        }
+
+        function openProjectLightbox(projectId) {
+            const p = EXHIBITION_PROJECTS.find(item => item.id === projectId);
+            if (!p) return;
+
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            if (!modal || !content) return;
+
+            content.innerHTML = `
+                <div class="space-y-6">
+                    <div class="font-mono text-xs text-vermilion uppercase tracking-widest">${p.num} // ${p.role} · ${p.year}</div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight">${p.title}</h2>
+                    <p class="font-serif italic text-2xl text-sand/80">${p.subtitle}</p>
+
+                    <div class="relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-white/15">
+                        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+                            ${p.metrics.map(m => `<span class="px-3 py-1.5 rounded-full bg-obsidian/90 border border-lime/40 font-mono text-xs text-lime">✓ ${m}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-obsidian/80 border border-white/10">
+                            <div class="font-mono text-xs text-vermilion uppercase mb-2">// THE FRICTION &amp; PROBLEM</div>
+                            <p class="text-sm text-sand/90 leading-relaxed">${p.challenge}</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-obsidian/80 border border-lime/30">
+                            <div class="font-mono text-xs text-lime uppercase mb-2">// DESIGN-TO-CODE EXECUTION</div>
+                            <p class="text-sm text-sand/90 leading-relaxed">${p.execution}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openShowreelModal() {
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            if (!modal || !content) return;
+
+            content.innerHTML = `
+                <div class="space-y-6">
+                    <div class="font-mono text-xs text-lime uppercase tracking-widest">// INTERACTIVE MOTION REEL — 2021 TO 2026</div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase">DESIGN-TO-CODE <span class="font-serif italic font-normal text-vermilion lowercase">Anthology</span></h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        ${EXHIBITION_PROJECTS.slice(0, 3).map(p => `
+                            <div onclick="openProjectLightbox('${p.id}')" class="rounded-2xl overflow-hidden border border-white/15 bg-obsidian cursor-pointer group">
+                                <div class="h-40 overflow-hidden">
+                                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                </div>
+                                <div class="p-4">
+                                    <div class="font-mono text-[10px] text-lime">${p.num} / ${p.year}</div>
+                                    <div class="font-display font-bold text-base mt-1">${p.title}</div>
+                                    <div class="font-mono text-xs text-sand/70 mt-1">${p.metrics[0]}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p class="text-sm text-sand/80 leading-relaxed">
+                        Click any featured production reel above to inspect the full UX research, Figma component architecture, and front-end engineering metrics.
+                    </p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            document.body.style.overflow = '';
+        }
+
+        function handleLightboxBackdropClick(e) {
+            if (e.target && e.target.id === 'lightbox-modal') {
+                closeLightbox();
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                const overlay = document.getElementById('mobile-nav-overlay');
+                if (overlay && !overlay.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+
+        /* ------------------------------------------------------------------
+         * 7. UTILITIES: PRELOADER, CLIPBOARD, TOAST, RESUME DOWNLOAD
+         * ------------------------------------------------------------------ */
+        function runPreloader() {
+            const counter = document.getElementById('preloader-counter');
+            const preloader = document.getElementById('preloader');
+            if (!preloader) return;
+
+            let progress = 0;
+            const startTime = performance.now();
+            const duration = 1200;
+
+            function updateProgress(now) {
+                const elapsed = now - startTime;
+                progress = Math.min(100, Math.floor((elapsed / duration) * 100));
+                if (counter) counter.textContent = `${String(progress).padStart(2, '0')}%`;
+
+                if (progress < 100) {
+                    requestAnimationFrame(updateProgress);
+                } else {
+                    setTimeout(() => {
+                        preloader.style.transform = 'translateY(-100%)';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                        }, 750);
+                    }, 150);
+                }
+            }
+            requestAnimationFrame(updateProgress);
+        }
+
+        function copyEmailAddress() {
+            copyToClipboard('dharangokulcse143@gmail.com').then(() => {
+                showToast('Copied: dharangokulcse143@gmail.com');
+            });
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve) => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                } catch (e) {
+                    console.warn(e);
+                }
+                document.body.removeChild(textarea);
+                resolve();
+            });
+        }
+
+        function showToast(msg) {
+            const stack = document.getElementById('toast-container');
+            if (!stack) return;
+            const el = document.createElement('div');
+            el.className = 'px-5 py-3 rounded-full bg-obsidian text-alabaster border-2 border-lime font-mono text-xs shadow-2xl flex items-center gap-2 transition-all duration-300';
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-lime"></span><span>${msg}</span>`;
+            stack.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(10px)';
+                setTimeout(() => el.remove(), 350);
+            }, 2600);
+        }
+
+        function submitEditorialInquiry(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById('hire-name');
+            const emailEl = document.getElementById('hire-email');
+            const msgEl = document.getElementById('hire-msg');
+            if (!nameEl || !emailEl || !msgEl) return;
+
+            const name = nameEl.value.trim();
+            const email = emailEl.value.trim();
+            const msg = msgEl.value.trim();
+
+            const subject = encodeURIComponent(`Portfolio Inquiry — from ${name}`);
+            const body = encodeURIComponent(`Hi Dharan,\n\nName: ${name}\nEmail: ${email}\n\n${msg}`);
+            window.location.href = `mailto:dharangokulcse143@gmail.com?subject=${subject}&body=${body}`;
+            showToast('Launching email client with your message...');
+        }
+
+        function downloadCVSummary() {
+            const dossier = `DHARAN GOKUL R — WEB DESIGNER · UX/UI DESIGNER · FRONT-END DEVELOPER
+Location: Coimbatore, TN | Email: dharangokulcse143@gmail.com | Phone: +91 96889 44771
+LinkedIn: linkedin.com/in/dharangokul | Portfolio: dharangokuldesigner.netlify.app
+
+SUMMARY
+Web Designer, UX/UI Designer, and Front-End Developer with 5+ years of sole-designer ownership across AI, fintech, and enterprise platforms, shipping 15+ end-to-end products — from user research and Figma prototyping through production HTML/CSS/JS. Increased average time-on-page by 60+ seconds across 10 websites and reduced handoff revision cycles by ~40%.
+
+EXPERIENCE
+- Web Designer (Sole Designer) @ Integra Global Solutions (Mar 2024 – Present)
+  Integra Balance AI SaaS dashboard (-20% initial load time, 3 workflow bottlenecks solved pre-launch, 0 layout bugs across 4 browsers) & IAMS responsive Bootstrap 5 rebuild (12+ failures fixed).
+- Web Designer & Front-End Developer @ App Innovation Technologies (Sep 2021 – Feb 2024)
+  +60s session duration across 10 client websites, mentored 2 junior designers, shipped 15+ builds with 0 missed deadlines (MADISON, ICS, ExhaleLending, Premiumsafetydocs, Rigroutes).
+
+2026 PROJECTS
+- DG Design System (2026): 15-component open-source Figma + HTML/CSS/Tailwind library on GitHub.
+- Paisa Expense Tracker (2026): 8-screen UPI-native personal finance mobile UI & tap-through prototype.
+- Notion Onboarding Redesign (2026): Full UX heuristic teardown & 3-screen redesign on Behance.`;
+
+            const blob = new Blob([dossier], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Dharan_Gokul_R_Portfolio_Dossier.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Downloaded Resume Dossier (.TXT)');
+        }
+
+        window.addEventListener('resize', () => {
+            if (camera && renderer) {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+            if (sculptureMesh) {
+                sculptureMesh.position.x = window.innerWidth > 1024 ? 2.2 : 0;
+            }
+            if (currentActiveSection) {
+                updateNavPillIndicator(currentActiveSection);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderExhibitionAndArchive();
+            selectBottleneckCase(1);
+            setWorkbenchStage(2, true);
+            initLiquidWebGL();
+            animateWebGL();
+            initScrollChoreography();
+            initCursorAndClock();
+            runPreloader();
+        });
+    </script>
+</body>
+</html>
