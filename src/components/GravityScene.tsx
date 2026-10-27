@@ -6,11 +6,14 @@ type Props = {
   started: boolean;
   // Normalised scroll progress (0 → ~3.4) written by the page on scroll.
   progressRef: React.MutableRefObject<number>;
+  // Smoothed scroll speed (px/frame) — drives the camera's cinematic roll and lens breathing.
+  velocityRef?: React.MutableRefObject<number>;
   onReady?: () => void;
 };
 
 type Role = 'pastel' | 'light' | 'medium' | 'deep' | 'glass';
 const ROLES: Role[] = ['pastel', 'light', 'medium', 'deep', 'glass'];
+const BASE_FOV = 38;
 
 const PALETTE_HEX: Record<string, Record<Role, string>> = {
   '#10b981': { pastel: '#ECFDF5', light: '#6EE7B7', medium: '#10B981', deep: '#047857', glass: '#34D399' },
@@ -50,7 +53,7 @@ type Ball = {
   shapeTarget: THREE.Vector3;
 };
 
-export default function GravityScene({ color, started, progressRef, onReady }: Props) {
+export default function GravityScene({ color, started, progressRef, velocityRef, onReady }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const startedRef = useRef(started);
@@ -74,7 +77,7 @@ export default function GravityScene({ color, started, progressRef, onReady }: P
     window.addEventListener('mouseup', onUp);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(BASE_FOV, container.clientWidth / container.clientHeight, 0.1, 100);
     camera.position.set(0, 0, 11);
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -101,7 +104,8 @@ export default function GravityScene({ color, started, progressRef, onReady }: P
     let viewportWidth = 10;
     let viewportHeight = 6;
     const updateFrustumBounds = () => {
-      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      // Physics bounds use the resting lens, not the momentary breathing FOV.
+      const fovRad = THREE.MathUtils.degToRad(BASE_FOV);
       viewportHeight = 2 * Math.tan(fovRad / 2) * camera.position.z;
       viewportWidth = viewportHeight * (container.clientWidth / container.clientHeight);
     };
@@ -194,7 +198,11 @@ export default function GravityScene({ color, started, progressRef, onReady }: P
         const pz = (Math.random() - 0.5) * 4;
         b.position.set(px, py, pz);
         b.meshGroup.position.copy(b.position);
-        if (withInwardVelocity) b.velocity.set(-px, -py, -pz).normalize().multiplyScalar(0.08 + Math.random() * 0.05);
+        if (withInwardVelocity)
+          b.velocity
+            .set(-px, -py, -pz)
+            .normalize()
+            .multiplyScalar(0.08 + Math.random() * 0.05);
         else b.velocity.set(0, 0, 0);
       }
     };
@@ -218,6 +226,8 @@ export default function GravityScene({ color, started, progressRef, onReady }: P
     let entranceStart = 0;
     let reportedReady = false;
     let frameId = 0;
+    let camRoll = 0;
+    let camFov = BASE_FOV;
 
     const diffVec = new THREE.Vector3();
     const collideDiff = new THREE.Vector3();
@@ -384,6 +394,18 @@ export default function GravityScene({ color, started, progressRef, onReady }: P
         b.meshGroup.position.copy(b.position);
       }
 
+      // Cinematic camera: slow roll across the page, banking into fast scrolls, lens breathing with speed.
+      const v = velocityRef?.current ?? 0;
+      const targetRoll = Math.sin(progress * 1.25) * 0.045 + Math.max(-0.05, Math.min(0.05, v * 0.0012));
+      camRoll += (targetRoll - camRoll) * 0.06;
+      camera.rotation.z = camRoll;
+      const targetFov = BASE_FOV + Math.min(5, Math.abs(v) * 0.12);
+      if (Math.abs(targetFov - camFov) > 0.01 || Math.abs(camFov - BASE_FOV) > 0.01) {
+        camFov += (targetFov - camFov) * 0.08;
+        camera.fov = camFov;
+        camera.updateProjectionMatrix();
+      }
+
       renderer.render(scene, camera);
       reportReady();
     };
@@ -408,7 +430,7 @@ export default function GravityScene({ color, started, progressRef, onReady }: P
       balls.forEach((b) => b.material.dispose());
       renderer.dispose();
     };
-  }, [color, progressRef]);
+  }, [color, progressRef, velocityRef]);
 
   return (
     <div ref={containerRef} className="fixed inset-0 z-0 pointer-events-none">

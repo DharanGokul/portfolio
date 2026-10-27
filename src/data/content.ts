@@ -14,8 +14,6 @@ export const PROFILE = {
   website: 'dharangokuldesigner.netlify.app',
   websiteHref: 'https://dharangokuldesigner.netlify.app',
   resumeHref: '/Dharan_Gokul_UIUX_Designer_Resume.pdf',
-  // Drop your own photo at public/dharan-portrait.jpg — a monogram shows until then.
-  photo: '/dharan-portrait.jpg',
   formspree: 'https://formspree.io/f/xblypqon',
 };
 
@@ -547,9 +545,3 @@ export const PALETTES = [
   { color: '#0EA5E9', name: 'Arctic Cyan & Crystal', desc: 'Pure optical glass & ice sky' },
 ];
 
-export const LOOKS = [
-  { id: 'cobalt', label: 'Cobalt Glow' },
-  { id: 'warm', label: 'Warm Gold' },
-  { id: 'mono', label: 'B&W Editorial' },
-  { id: 'original', label: 'Pure White' },
-];

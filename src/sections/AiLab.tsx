@@ -7,7 +7,7 @@ export default function AiLab() {
 
   return (
     <section id="ai-lab" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="glass-card p-5 sm:p-8 lg:p-12 space-y-8 reveal-item pointer-events-auto">
+      <div className="glass-card p-5 sm:p-8 lg:p-12 space-y-8 pointer-events-auto" data-cine>
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-slate-200/80 pb-6">
           <div>
             <span className="font-mono text-xs text-blue-600 font-bold uppercase tracking-widest block text-balance mb-2">{AI_LAB.eyebrow}</span>

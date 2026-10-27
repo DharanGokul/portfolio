@@ -1,12 +1,12 @@
-import { PROFILE, WHAT_I_DID } from '../data/content';
+import { WHAT_I_DID } from '../data/content';
 import { DARK_TONES, TONES } from '../data/tones';
-import Photo from '../components/Photo';
+import Monogram from '../components/Monogram';
 import Rich from '../components/Rich';
 
-export default function WhatIDid({ photo }: { photo: string }) {
+export default function WhatIDid() {
   return (
     <section id="what-i-did" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="glass-card p-5 sm:p-8 lg:p-12 pointer-events-auto reveal-item space-y-8 sm:space-y-10">
+      <div className="glass-card p-5 sm:p-8 lg:p-12 pointer-events-auto space-y-8 sm:space-y-10" data-cine>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200 pb-8">
           <div className="space-y-2 max-w-2xl">
             <span className="font-mono text-xs font-bold text-blue-700 uppercase tracking-widest block text-balance">{WHAT_I_DID.eyebrow}</span>
@@ -16,9 +16,7 @@ export default function WhatIDid({ photo }: { photo: string }) {
           </div>
 
           <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 shrink-0">
-            <div className="avatar-crop w-14 h-14 rounded-xl ring-2 ring-blue-600 shrink-0">
-              <Photo src={photo} alt={PROFILE.name} monogramClass="text-base" />
-            </div>
+            <Monogram className="w-14 h-14 rounded-xl ring-2 ring-blue-600" textClass="text-base" />
             <div className="text-xs font-sans-clean">
               <div className="font-black text-slate-950">{WHAT_I_DID.guarantee.title}</div>
               <div className="text-slate-600">{WHAT_I_DID.guarantee.body}</div>

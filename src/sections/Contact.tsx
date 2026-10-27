@@ -1,17 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { CONTACT, PROFILE } from '../data/content';
-import Photo from '../components/Photo';
+import Monogram from '../components/Monogram';
 import Rich from '../components/Rich';
 
 type Props = {
-  photo: string;
   message: string;
   onMessageChange: (msg: string) => void;
 };
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-export default function Contact({ photo, message, onMessageChange }: Props) {
+export default function Contact({ message, onMessageChange }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>('idle');
@@ -48,14 +47,15 @@ export default function Contact({ photo, message, onMessageChange }: Props) {
 
   return (
     <section id="contact" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="rounded-[2rem] sm:rounded-[2.5rem] bg-slate-950 text-white p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl reveal-item pointer-events-auto relative overflow-hidden">
+      <div
+        className="rounded-[2rem] sm:rounded-[2.5rem] bg-slate-950 text-white p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl pointer-events-auto relative overflow-hidden"
+        data-cine
+      >
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-600/25 blur-3xl pointer-events-none" />
 
         <div className="lg:col-span-6 space-y-5 relative z-10 min-w-0">
           <div className="flex items-center gap-4">
-            <div className="avatar-crop w-16 h-16 rounded-2xl ring-2 ring-blue-500 shrink-0">
-              <Photo src={photo} alt={PROFILE.name} monogramClass="text-lg" />
-            </div>
+            <Monogram className="w-16 h-16 rounded-2xl ring-2 ring-blue-500" textClass="text-lg" />
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-[10px] font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -112,8 +112,24 @@ export default function Contact({ photo, message, onMessageChange }: Props) {
               </div>
             </div>
 
-            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Name & Company" aria-label="Your name and company" className={input} />
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your.email@company.com" aria-label="Your email" className={input} />
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your Name & Company"
+              aria-label="Your name and company"
+              className={input}
+            />
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your.email@company.com"
+              aria-label="Your email"
+              className={input}
+            />
             <textarea
               rows={4}
               required

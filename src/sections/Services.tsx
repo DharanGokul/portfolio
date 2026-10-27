@@ -9,17 +9,19 @@ export default function Services({ onBook }: { onBook: (prefill: string) => void
 
   return (
     <section id="services-store" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="glass-card p-5 sm:p-8 lg:p-12 space-y-8 sm:space-y-10 reveal-item pointer-events-auto">
+      <div className="glass-card p-5 sm:p-8 lg:p-12 space-y-8 sm:space-y-10 pointer-events-auto" data-cine>
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 border-b border-slate-200 pb-6">
           <div className="space-y-2 max-w-2xl">
             <span className="font-mono text-xs text-blue-700 font-bold uppercase tracking-widest block text-balance">{STORE.eyebrow}</span>
             <h2 className="text-[28px] leading-tight sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight">
-              {STORE.title} <span className="text-blue-600">{STORE.accent}</span>{' '}
-              <span className="text-blue-600 whitespace-nowrap">{STORE.accentTail}</span>
+              {STORE.title} <span className="text-blue-600">{STORE.accent}</span> <span className="text-blue-600 whitespace-nowrap">{STORE.accentTail}</span>
             </h2>
           </div>
 
-          <div role="tablist" className="grid grid-cols-3 w-full sm:inline-flex sm:w-auto gap-1 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start">
+          <div
+            role="tablist"
+            className="grid grid-cols-3 w-full sm:inline-flex sm:w-auto gap-1 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start"
+          >
             {STORE.tabs.map((t) => (
               <button
                 key={t.id}
