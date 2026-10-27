@@ -17,6 +17,7 @@ src/
   data/tones.ts         colour class maps used by the content
   components/           GravityScene (Three.js), CinemaOverlay, Loader, Header, StudioDrawer, CaseModal, Monogram…
   sections/             Hero, WhatIDid, Projects, AiLab, Services, Experience, Contact
+  lib/sendForm.ts       delivers contact + résumé-gate submissions
 public/
   Dharan_Gokul_UIUX_Designer_Resume.pdf   served by the "CV ↓" buttons
 ```
@@ -32,7 +33,13 @@ To update text, edit `src/data/content.ts`; `**bold**` and `*italic*` markers ar
 - Theme drawer with four 3D sphere palettes
 - 6 project case studies in a modal: Integra Balance AI, IAMS, ICS, Rigroutes, MADISON & ExhaleLending, Sportizee
 - AI UX Lab before/after toggle, services/kits/mentorship tabs that prefill the contact form
-- Contact form via Formspree with a mailto fallback
+- Contact form and a résumé download gate (name, email, company, reason) — both emailed to Dharan; returning visitors download directly
+
+## Forms setup (one time)
+Forms are delivered by [FormSubmit](https://formsubmit.co) to the email in `src/data/content.ts` — no account needed.
+The **first** submission from the live site sends an activation email to that inbox: click **Activate Form**, and every later
+contact message and résumé request arrives as an email. To use Formspree instead, create a form there and add
+`VITE_FORM_ENDPOINT=https://formspree.io/f/<your-form-id>` to a `.env` file (and to your host's environment variables).
 
 ## Quick Start
 ```bash

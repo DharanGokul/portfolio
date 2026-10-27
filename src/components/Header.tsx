@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/content';
 import Monogram from './Monogram';
 
-type Props = { activeSection: string; onOpenStudio: () => void };
+type Props = { activeSection: string; onOpenStudio: () => void; onRequestResume: () => void };
 
-export default function Header({ activeSection, onOpenStudio }: Props) {
+export default function Header({ activeSection, onOpenStudio, onRequestResume }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const close = () => setMobileOpen(false);
 
@@ -52,15 +52,13 @@ export default function Header({ activeSection, onOpenStudio }: Props) {
             </svg>
             <span className="hidden sm:inline">Theme</span>
           </button>
-          <a
-            href={PROFILE.resumeHref}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={onRequestResume}
             className="hidden sm:inline-flex px-4 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200 text-slate-900 font-mono text-xs font-bold hover:border-blue-600 shadow-sm transition-all"
           >
             CV ↓
-          </a>
+          </button>
           <a
             href="#contact"
             className="hidden sm:flex px-5 py-2 rounded-full bg-blue-600 text-white font-bold text-xs hover:bg-slate-950 transition-colors shadow-md shadow-blue-600/25 items-center gap-1.5"
@@ -96,15 +94,17 @@ export default function Header({ activeSection, onOpenStudio }: Props) {
               <span>→</span>
             </a>
           ))}
-          <a
-            href={PROFILE.resumeHref}
-            download
-            onClick={close}
-            className="px-4 py-3 rounded-2xl hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between"
+          <button
+            type="button"
+            onClick={() => {
+              close();
+              onRequestResume();
+            }}
+            className="px-4 py-3 rounded-2xl hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between text-left"
           >
             <span>Download CV (PDF)</span>
             <span>↓</span>
-          </a>
+          </button>
           <a href="#contact" onClick={close} className="px-4 py-3 rounded-2xl bg-blue-600 text-white flex items-center justify-between">
             <span>07. Hire Me / Contact</span>
             <span>→</span>

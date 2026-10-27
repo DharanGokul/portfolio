@@ -7,14 +7,11 @@ export const PROFILE = {
   location: 'Coimbatore, Tamil Nadu',
   shortLocation: 'Coimbatore, IN',
   email: 'dharangokulcse143@gmail.com',
-  phone: '+91 96889 44771',
-  phoneHref: 'tel:+919688944771',
   linkedin: 'linkedin.com/in/dharangokul',
   linkedinHref: 'https://linkedin.com/in/dharangokul',
   website: 'dharangokuldesigner.netlify.app',
   websiteHref: 'https://dharangokuldesigner.netlify.app',
   resumeHref: '/Dharan_Gokul_UIUX_Designer_Resume.pdf',
-  formspree: 'https://formspree.io/f/xblypqon',
 };
 
 export const NAV_ITEMS = [

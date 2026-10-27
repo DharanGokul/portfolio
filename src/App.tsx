@@ -8,6 +8,7 @@ import Header from './components/Header';
 import StudioDrawer from './components/StudioDrawer';
 import CaseModal from './components/CaseModal';
 import Toast from './components/Toast';
+import ResumeGate, { downloadResume, isResumeUnlocked } from './components/ResumeGate';
 import Hero from './sections/Hero';
 import WhatIDid from './sections/WhatIDid';
 import Projects from './sections/Projects';
@@ -32,12 +33,13 @@ export default function App() {
   const [bgStage, setBgStage] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [toast, setToast] = useState({ text: '', visible: false });
 
   const progressRef = useRef(0);
   const toastTimer = useRef<number>();
-  const { lenisRef, velocityRef } = useCinematicScroll(started, drawerOpen || project !== null);
+  const { lenisRef, velocityRef } = useCinematicScroll(started, drawerOpen || project !== null || resumeOpen);
 
   const showToast = useCallback((text: string) => {
     setToast({ text, visible: true });
@@ -117,6 +119,17 @@ export default function App() {
   };
 
   const closeModal = useCallback(() => setProject(null), []);
+  const closeResume = useCallback(() => setResumeOpen(false), []);
+
+  // Visitors fill the short form once; after that the CV buttons download directly.
+  const requestResume = () => {
+    if (isResumeUnlocked()) {
+      downloadResume();
+      showToast('Downloading résumé…');
+    } else {
+      setResumeOpen(true);
+    }
+  };
 
   return (
     <>
@@ -136,8 +149,9 @@ export default function App() {
 
       <StudioDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} ballColor={ballColor} onSelectColor={selectColor} />
       <CaseModal project={project} onClose={closeModal} />
+      <ResumeGate open={resumeOpen} onClose={closeResume} />
 
-      <Header activeSection={activeSection} onOpenStudio={() => setDrawerOpen(true)} />
+      <Header activeSection={activeSection} onOpenStudio={() => setDrawerOpen(true)} onRequestResume={requestResume} />
 
       <main>
         <Hero onCopyEmail={copyEmail} />
@@ -145,7 +159,7 @@ export default function App() {
         <Projects onOpen={setProject} />
         <AiLab />
         <Services onBook={book} />
-        <Experience />
+        <Experience onRequestResume={requestResume} />
         <Contact message={message} onMessageChange={setMessage} />
       </main>
 

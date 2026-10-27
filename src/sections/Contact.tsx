@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CONTACT, PROFILE } from '../data/content';
 import Monogram from '../components/Monogram';
 import Rich from '../components/Rich';
+import { sendForm } from '../lib/sendForm';
 
 type Props = {
   message: string;
@@ -14,22 +15,19 @@ export default function Contact({ message, onMessageChange }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>('idle');
+  const [honey, setHoney] = useState('');
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    try {
-      const res = await fetch(PROFILE.formspree, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+    const result = await sendForm({ _subject: `Portfolio enquiry from ${name}`, form: 'Contact', name, email, message, _honey: honey });
+    if (result.ok) {
       setStatus('sent');
       setName('');
       setEmail('');
       onMessageChange('');
-    } catch {
+    } else {
+      console.warn('Contact form not delivered:', result.reason);
       setStatus('error');
     }
   };
@@ -38,7 +36,6 @@ export default function Contact({ message, onMessageChange }: Props) {
 
   const contacts = [
     { label: 'EMAIL:', text: PROFILE.email, href: `mailto:${PROFILE.email}` },
-    { label: 'PHONE:', text: PROFILE.phone, href: PROFILE.phoneHref },
     { label: 'LINKEDIN:', text: PROFILE.linkedin, href: PROFILE.linkedinHref, external: true },
     { label: 'WEBSITE:', text: PROFILE.website, href: PROFILE.websiteHref, external: true },
   ];
@@ -138,6 +135,17 @@ export default function Contact({ message, onMessageChange }: Props) {
               placeholder="Role details, interview slot, or project scope..."
               aria-label="Message"
               className={input}
+            />
+            {/* Honeypot: hidden from people, filled by bots */}
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
             />
             <button
               type="submit"

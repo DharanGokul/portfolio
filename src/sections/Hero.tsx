@@ -71,12 +71,6 @@ export default function Hero({ onCopyEmail }: Props) {
               >
                 <span className="truncate">✉ {PROFILE.email}</span>
               </button>
-              <a
-                href={PROFILE.phoneHref}
-                className="px-4 py-4 rounded-full bg-white hover:bg-blue-50 border border-slate-300 text-slate-900 font-mono text-xs font-bold transition-all shadow-sm text-center"
-              >
-                ☎ {PROFILE.phone}
-              </a>
             </div>
           </div>
 
