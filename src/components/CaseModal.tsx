@@ -22,7 +22,10 @@ export default function CaseModal({ project, onClose }: Props) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
     >
-      <div className="max-w-3xl w-full bg-white rounded-[2rem] border border-slate-200 shadow-2xl p-6 sm:p-10 space-y-6 max-h-[90vh] overflow-y-auto relative">
+      <div
+        data-lenis-prevent
+        className="max-w-3xl w-full bg-white rounded-[2rem] border border-slate-200 shadow-2xl p-6 sm:p-10 space-y-6 max-h-[90vh] overflow-y-auto relative"
+      >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <span className="font-mono text-xs font-bold text-blue-700 uppercase tracking-wider">{project.tag}</span>

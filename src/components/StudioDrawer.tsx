@@ -5,11 +5,9 @@ type Props = {
   onClose: () => void;
   ballColor: string;
   onSelectColor: (color: string) => void;
-  onUploadPhoto: () => void;
-  onResetPhoto: () => void;
 };
 
-export default function StudioDrawer({ open, onClose, ballColor, onSelectColor, onUploadPhoto, onResetPhoto }: Props) {
+export default function StudioDrawer({ open, onClose, ballColor, onSelectColor }: Props) {
   return (
     <>
       <div
@@ -17,6 +15,7 @@ export default function StudioDrawer({ open, onClose, ballColor, onSelectColor, 
         className={`fixed inset-0 bg-slate-950/35 backdrop-blur-sm z-50 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       />
       <aside
+        data-lenis-prevent
         aria-hidden={!open}
         className={`fixed top-0 right-0 bottom-0 w-full sm:w-[410px] bg-white/95 backdrop-blur-2xl border-l border-slate-200 z-50 p-7 flex flex-col justify-between transition-transform duration-500 ease-out overflow-y-auto ${
           open ? 'translate-x-0' : 'translate-x-full'
@@ -26,7 +25,7 @@ export default function StudioDrawer({ open, onClose, ballColor, onSelectColor, 
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-              <span className="font-display font-black text-xs uppercase tracking-[0.2em] text-slate-900">Color &amp; Photo Studio</span>
+              <span className="font-display font-black text-xs uppercase tracking-[0.2em] text-slate-900">3D Theme Studio</span>
             </div>
             <button
               type="button"
@@ -36,32 +35,6 @@ export default function StudioDrawer({ open, onClose, ballColor, onSelectColor, 
             >
               ✕
             </button>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-blue-700 font-bold">Your Studio Portrait Look</span>
-              <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-mono text-[9px] font-bold">AUTO-CROPPED</span>
-            </div>
-            <p className="text-xs text-slate-600 font-sans-clean leading-relaxed">
-              Your studio portrait is automatically framed and colour-graded to match the 3D scene. Uploaded photos are saved in this browser only.
-            </p>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={onUploadPhoto}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-slate-900 text-white font-mono text-xs font-bold transition-all"
-              >
-                Upload Another Photo ↑
-              </button>
-              <button
-                type="button"
-                onClick={onResetPhoto}
-                className="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-slate-600 font-mono text-[11px] font-semibold transition-all"
-              >
-                Reset Default
-              </button>
-            </div>
           </div>
 
           <div className="space-y-3">
