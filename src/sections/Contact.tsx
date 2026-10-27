@@ -1,0 +1,149 @@
+import { useState, type FormEvent } from 'react';
+import { CONTACT, PROFILE } from '../data/content';
+import Photo from '../components/Photo';
+import Rich from '../components/Rich';
+
+type Props = {
+  photo: string;
+  message: string;
+  onMessageChange: (msg: string) => void;
+};
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+export default function Contact({ photo, message, onMessageChange }: Props) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<Status>('idle');
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setStatus('sending');
+    try {
+      const res = await fetch(PROFILE.formspree, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus('sent');
+      setName('');
+      setEmail('');
+      onMessageChange('');
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name || 'a visitor'}`)}&body=${encodeURIComponent(message)}`;
+
+  const contacts = [
+    { label: 'EMAIL:', text: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { label: 'PHONE:', text: PROFILE.phone, href: PROFILE.phoneHref },
+    { label: 'LINKEDIN:', text: PROFILE.linkedin, href: PROFILE.linkedinHref, external: true },
+    { label: 'WEBSITE:', text: PROFILE.website, href: PROFILE.websiteHref, external: true },
+  ];
+
+  const input = 'w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-blue-600 outline-none font-sans-clean';
+
+  return (
+    <section id="contact" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
+      <div className="rounded-[2.5rem] bg-slate-950 text-white p-6 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl reveal-item pointer-events-auto relative overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-600/25 blur-3xl pointer-events-none" />
+
+        <div className="lg:col-span-6 space-y-5 relative z-10 min-w-0">
+          <div className="flex items-center gap-4">
+            <div className="avatar-crop w-16 h-16 rounded-2xl ring-2 ring-blue-500 shrink-0">
+              <Photo src={photo} alt={PROFILE.name} monogramClass="text-lg" />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-[10px] font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                <span>READY FOR IMMEDIATE IMPACT</span>
+              </div>
+              <div className="font-black text-xl text-white mt-1">{PROFILE.name}</div>
+            </div>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05]">
+            {CONTACT.title} <span className="text-sky-400">{CONTACT.accent}</span>
+          </h2>
+
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans-clean">
+            <Rich text={CONTACT.body} />
+          </p>
+
+          <div className="pt-2 space-y-2.5 font-mono text-xs text-slate-300">
+            {contacts.map((c) => (
+              <div key={c.label} className="flex items-center gap-3 min-w-0">
+                <span className="text-sky-400 font-bold w-20 shrink-0">{c.label}</span>
+                <a
+                  href={c.href}
+                  {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="text-white hover:text-sky-400 underline truncate"
+                >
+                  {c.text}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 relative z-10">
+          <form onSubmit={submit} className="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl space-y-4 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-xs text-blue-600 font-bold uppercase tracking-wider">// INTERVIEW / PROJECT INVITE</span>
+              <span className="font-mono text-[10px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-bold">Direct to Inbox</span>
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="font-mono text-[10px] text-slate-400 uppercase block">1-Click Recruiter Quick-Fill:</span>
+              <div className="flex flex-wrap gap-1.5">
+                {CONTACT.quickFill.map((q) => (
+                  <button
+                    key={q.label}
+                    type="button"
+                    onClick={() => onMessageChange(q.text)}
+                    className="px-3 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono text-[10px] font-bold text-slate-700 transition-colors"
+                  >
+                    {q.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Name & Company" aria-label="Your name and company" className={input} />
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your.email@company.com" aria-label="Your email" className={input} />
+            <textarea
+              rows={4}
+              required
+              value={message}
+              onChange={(e) => onMessageChange(e.target.value)}
+              placeholder="Role details, interview slot, or project scope..."
+              aria-label="Message"
+              className={input}
+            />
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className={`w-full py-4 rounded-xl text-white font-black text-xs uppercase tracking-wider transition-colors shadow-lg disabled:opacity-70 ${
+                status === 'sent' ? 'bg-emerald-600' : 'bg-blue-600 hover:bg-slate-900 shadow-blue-600/25'
+              }`}
+            >
+              {status === 'sending' ? 'Sending…' : status === 'sent' ? '✓ Sent Successfully' : 'Send Interview / Project Invite →'}
+            </button>
+            {status === 'error' && (
+              <p className="text-xs text-rose-700 font-sans-clean">
+                Couldn't send right now —{' '}
+                <a href={mailto} className="underline font-bold">
+                  email me directly instead
+                </a>
+                .
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

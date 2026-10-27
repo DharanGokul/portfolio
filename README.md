@@ -1,41 +1,41 @@
-# Dharan Gokul R — 3D Interactive Portfolio
+# Dharan Gokul R — Interactive Gravity Portfolio
 
-A modern, high-craft 3D interactive portfolio for **Dharan Gokul R** (Web Designer, UX/UI Designer & Front-End Developer).
+Portfolio of **Dharan Gokul R** — UI/UX Designer · Product Designer · Front-End Developer (Coimbatore, India).
 
 ## Tech Stack
-- **Framework:** React 18 with TypeScript
-- **Bundler:** Vite 5
-- **3D Graphics:** Three.js (WebGL interactive liquid metal sculpture, procedural noise vertex displacement, orbital octahedron shards)
-- **Styling:** Tailwind CSS with custom design tokens, Syne, Instrument Serif, JetBrains Mono, and Plus Jakarta Sans typography
-- **Interactions:** ScrollSpy, Theme morphing (Alabaster mode), Interactive Lightbox modals, Usability Testing workbench, and Formspree contact pipeline
+- **React 18 + TypeScript**, bundled with **Vite 5**
+- **Three.js** — physics-driven sphere field that clusters in the hero, drops with gravity, forms a heart in the AI Lab and flies past the camera near the end of the page; spheres react to the cursor
+- **Tailwind CSS** with Raleway, Space Grotesk, Inter and JetBrains Mono
+
+## Structure
+```
+src/
+  App.tsx               page state: scroll progress, scroll-spy, modal, drawer, photo, contact message
+  data/content.ts       ALL portfolio copy (profile, projects, experience, skills, services…)
+  data/tones.ts         colour class maps used by the content
+  components/           GravityScene (Three.js), Loader, Header, StudioDrawer, CaseModal, Toast…
+  sections/             Hero, WhatIDid, Projects, AiLab, Services, Experience, Contact
+public/
+  Dharan_Gokul_UIUX_Designer_Resume.pdf   served by the "CV ↓" buttons
+  dharan-portrait.jpg                     your photo (add this file — a "DG" monogram shows until then)
+```
+
+To update text, edit `src/data/content.ts`; `**bold**` and `*italic*` markers are supported.
 
 ## Features
-- **3D WebGL Hero:** Real-time animated 3D mesh with vertex deformation reacting to cursor movement and geometry switching (`LIQUID` Torus Knot, `SPHERE` Icosahedron, and `TORUS` Ring).
-- **Floating Architectural Pill Header:** Live IST clock (`Asia/Kolkata`), availability badge, section scroll tracking, and 3D mode toggle with toast feedback.
-- **Velocity Marquee:** Infinite kinetic ticker showcasing design systems, Figma craft, and zero-handoff production code.
-- **Curated Exhibition (8 Projects):** Integra Balance AI, IAMS Enterprise Platform, ICS Admin Portal, Rigroutes, ExhaleLending, Paisa Expense Tracker, DG Design System, and Notion Onboarding Redesign.
-- **AI UX & Usability Lab:** Interactive inspection of 3 critical bottlenecks diagnosed and resolved pre-launch with before/after comparisons.
-- **Craft & Code Workbench:** 3-stage slider visualizing the design-to-code workflow from UX research to tokenized production components.
-- **Dynamic Theme Shift:** Automatic transition to Alabaster theme upon scrolling into the project Archive.
-- **Resume Dossier (PDF):** Instant one-click access and download of Dharan's complete designer resume PDF (`Dharan_Gokul_Designer.pdf`).
-- **Direct Telemetry Contact:** Integrated message dispatch with automatic mailto fallback.
+- Pre-roll loader, floating pill header with scroll-spy, mobile menu, smooth anchor scrolling
+- Studio portrait with Close-Up / Half-Body crops and four colour-grading looks; visitors can swap the photo (saved in their browser)
+- Photo & Theme drawer with four 3D sphere palettes
+- 6 project case studies in a modal: Integra Balance AI, IAMS, ICS, Rigroutes, MADISON & ExhaleLending, Sportizee
+- AI UX Lab before/after toggle, services/kits/mentorship tabs that prefill the contact form
+- Contact form via Formspree with a mailto fallback
 
 ## Quick Start
-
-### 1. Development Server
-Run the local dev server:
 ```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### 2. Production Build
-Build for production:
-```bash
-npm run build
-```
-
-Preview production build:
-```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # type-check + production build
 npm run preview
 ```
+
+`portfolio.html` (with `assets/`) is the earlier standalone single-file version, kept for reference.
