@@ -31,7 +31,8 @@ export const NAV_ITEMS = [
 export const TRACKED_SECTIONS = [...NAV_ITEMS.map((n) => n.id), 'contact'];
 
 export const HERO = {
-  eyebrow: "01 // WHO AM I? — HELLO, I'M DHARAN GOKUL R",
+  eyebrow: '01 // WHO AM I?',
+  eyebrowTail: "— HELLO, I'M DHARAN GOKUL R",
   intro:
     "Based in **Coimbatore, Tamil Nadu** with a **B.E. in Computer Science** and **Google UX certification**, I've spent **5+ years** designing and building **SaaS, AI, fintech and enterprise products**. Today I'm the **sole designer on an AI-powered bookkeeping SaaS**, owning the full cycle from user research and Figma prototyping to production-ready front-end code — so there's no handoff gap to lose quality in.",
   pillars: [
@@ -339,11 +340,13 @@ export type StoreItem = {
 export const STORE = {
   eyebrow: '[ 05 // WORK WITH ME · FIXED-PRICE SPRINTS, CODED UI KITS & 1:1 MENTORSHIP ]',
   title: 'Book a UI Sprint, Grab a Coded Kit, or',
-  accent: 'Learn From Me 1-on-1',
+  accent: 'Learn From Me',
+  accentTail: '1-on-1',
   tabs: [
     {
       id: 'sprints',
       label: '⚡ Fixed-Price Sprints',
+      short: '⚡ Sprints',
       items: [
         {
           badge: '48-HOUR TURNAROUND',
@@ -379,6 +382,7 @@ export const STORE = {
     {
       id: 'kits',
       label: '📦 Figma + Code Kits',
+      short: '📦 Kits',
       items: [
         {
           badge: 'FIGMA + TAILWIND CODE',
@@ -413,6 +417,7 @@ export const STORE = {
     {
       id: 'mentorship',
       label: '🎓 1:1 Mentorship',
+      short: '🎓 Mentoring',
       items: [
         {
           badge: '1:1 SESSION · 30 MINS',

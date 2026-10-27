@@ -4,20 +4,20 @@ import ProjectImage from '../components/ProjectImage';
 
 export default function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
   return (
-    <section id="projects" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pointer-events-auto reveal-item">
+    <section id="projects" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
+      <div className="mb-8 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pointer-events-auto reveal-item">
         <div>
-          <div className="font-mono text-xs text-blue-700 uppercase tracking-widest font-bold mb-2">
+          <div className="font-mono text-xs text-blue-700 uppercase tracking-widest font-bold mb-2 text-balance">
             [ 03 // VISUAL PROOF OF WORK · CLICK ANY PROJECT FOR THE FULL STORY ]
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">{PROJECTS.length} Products I Designed &amp; Built</h2>
+          <h2 className="text-[28px] leading-tight sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight">{PROJECTS.length} Products I Designed &amp; Built</h2>
         </div>
         <div className="font-mono text-xs text-slate-700 bg-white px-4 py-2.5 rounded-full border border-slate-200 shadow-sm font-bold self-start md:self-auto">
           ✓ 15+ Products Shipped End-to-End
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pointer-events-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 pointer-events-auto">
         {PROJECTS.map((p, i) => (
           <article
             key={p.id}

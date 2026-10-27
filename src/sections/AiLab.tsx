@@ -6,18 +6,18 @@ export default function AiLab() {
   const [view, setView] = useState<'before' | 'after'>('after');
 
   return (
-    <section id="ai-lab" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="glass-card p-6 sm:p-12 space-y-8 reveal-item pointer-events-auto">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200/80 pb-6">
+    <section id="ai-lab" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
+      <div className="glass-card p-5 sm:p-8 lg:p-12 space-y-8 reveal-item pointer-events-auto">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-slate-200/80 pb-6">
           <div>
-            <span className="font-mono text-xs text-blue-600 font-bold uppercase tracking-widest block mb-2">{AI_LAB.eyebrow}</span>
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">{AI_LAB.title}</h2>
+            <span className="font-mono text-xs text-blue-600 font-bold uppercase tracking-widest block text-balance mb-2">{AI_LAB.eyebrow}</span>
+            <h2 className="text-[28px] leading-tight sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight">{AI_LAB.title}</h2>
             <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl font-sans-clean">
               <Rich text={AI_LAB.intro} />
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap p-1.5 rounded-3xl sm:rounded-full bg-slate-900 text-white shrink-0 self-start">
+          <div className="grid grid-cols-2 w-full sm:inline-flex sm:w-auto p-1.5 rounded-full bg-slate-900 text-white shrink-0 self-start">
             <button
               type="button"
               onClick={() => setView('before')}
@@ -26,7 +26,7 @@ export default function AiLab() {
                 view === 'before' ? 'bg-rose-500 text-white shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
-              ✗ Before (User Friction)
+              ✗ Before<span className="hidden sm:inline"> (User Friction)</span>
             </button>
             <button
               type="button"
@@ -36,14 +36,14 @@ export default function AiLab() {
                 view === 'after' ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
-              ✓ After (My UX + Code Fix)
+              ✓ After<span className="hidden sm:inline"> (My UX + Code Fix)</span>
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:max-lg:[&>*:last-child]:col-span-2">
           {AI_LAB.items.map((item) => (
-            <div key={item.tag} className="p-6 rounded-2xl bg-white/95 border border-slate-200/90 space-y-3 shadow-sm">
+            <div key={item.tag} className="p-5 sm:p-6 rounded-2xl bg-white/95 border border-slate-200/90 space-y-3 shadow-sm">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] text-blue-600 font-bold uppercase">{item.tag}</span>
                 <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />

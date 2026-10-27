@@ -47,8 +47,8 @@ export default function Contact({ photo, message, onMessageChange }: Props) {
   const input = 'w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-blue-600 outline-none font-sans-clean';
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
-      <div className="rounded-[2.5rem] bg-slate-950 text-white p-6 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl reveal-item pointer-events-auto relative overflow-hidden">
+    <section id="contact" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-7xl mx-auto relative z-10 pointer-events-none">
+      <div className="rounded-[2rem] sm:rounded-[2.5rem] bg-slate-950 text-white p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl reveal-item pointer-events-auto relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-600/25 blur-3xl pointer-events-none" />
 
         <div className="lg:col-span-6 space-y-5 relative z-10 min-w-0">
@@ -65,7 +65,7 @@ export default function Contact({ photo, message, onMessageChange }: Props) {
             </div>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05]">
+          <h2 className="text-[28px] leading-tight sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.05]">
             {CONTACT.title} <span className="text-sky-400">{CONTACT.accent}</span>
           </h2>
 
@@ -90,7 +90,7 @@ export default function Contact({ photo, message, onMessageChange }: Props) {
         </div>
 
         <div className="lg:col-span-6 relative z-10">
-          <form onSubmit={submit} className="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl space-y-4 shadow-xl">
+          <form onSubmit={submit} className="bg-white text-slate-900 p-5 sm:p-8 rounded-3xl space-y-4 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs text-blue-600 font-bold uppercase tracking-wider">// INTERVIEW / PROJECT INVITE</span>
               <span className="font-mono text-[10px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-bold">Direct to Inbox</span>

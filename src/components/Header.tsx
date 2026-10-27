@@ -67,7 +67,7 @@ export default function Header({ activeSection, photo, onOpenStudio }: Props) {
           </a>
           <a
             href="#contact"
-            className="px-5 py-2 rounded-full bg-blue-600 text-white font-bold text-xs hover:bg-slate-950 transition-colors shadow-md shadow-blue-600/25 flex items-center gap-1.5"
+            className="hidden sm:flex px-5 py-2 rounded-full bg-blue-600 text-white font-bold text-xs hover:bg-slate-950 transition-colors shadow-md shadow-blue-600/25 items-center gap-1.5"
           >
             <span>Hire Me</span>
             <span>→</span>
@@ -85,7 +85,7 @@ export default function Header({ activeSection, photo, onOpenStudio }: Props) {
       </div>
 
       {mobileOpen && (
-        <div className="xl:hidden pointer-events-auto flex mt-2 max-w-7xl mx-auto rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl p-4 flex-col gap-1.5 text-xs font-bold text-slate-800">
+        <div className="xl:hidden pointer-events-auto flex mt-2 max-w-7xl mx-auto max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl p-4 flex-col gap-1.5 text-xs font-bold text-slate-800">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
