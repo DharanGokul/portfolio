@@ -10,7 +10,7 @@ export default function Experience({ onRequestResume }: { onRequestResume: () =>
           <h2 className="heading text-5xl sm:text-7xl md:col-span-6">5+ years, two teams.</h2>
           <div className="md:col-span-3 md:text-right">
             <button type="button" onClick={onRequestResume} className="pill pill-dark">
-              Résumé (PDF)
+              Request résumé
             </button>
           </div>
         </div>

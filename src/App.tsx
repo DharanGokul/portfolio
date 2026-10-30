@@ -6,7 +6,7 @@ import Loader from './components/Loader';
 import Header from './components/Header';
 import CaseModal from './components/CaseModal';
 import Toast from './components/Toast';
-import ResumeGate, { downloadResume, isResumeUnlocked } from './components/ResumeGate';
+import ResumeRequest from './components/ResumeRequest';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Approach from './sections/Approach';
@@ -90,15 +90,8 @@ export default function App() {
   const closeModal = useCallback(() => setProject(null), []);
   const closeResume = useCallback(() => setResumeOpen(false), []);
 
-  // Visitors fill the short form once; after that the résumé buttons download directly.
-  const requestResume = () => {
-    if (isResumeUnlocked()) {
-      downloadResume();
-      showToast('Downloading résumé…');
-    } else {
-      setResumeOpen(true);
-    }
-  };
+  // The résumé is only ever sent by email: every button opens the request form.
+  const requestResume = () => setResumeOpen(true);
 
   return (
     <>
@@ -107,7 +100,7 @@ export default function App() {
       <Loader onDone={() => setStarted(true)} />
 
       <CaseModal project={project} onClose={closeModal} />
-      <ResumeGate open={resumeOpen} onClose={closeResume} />
+      <ResumeRequest open={resumeOpen} onClose={closeResume} />
 
       <Header activeSection={activeSection} onRequestResume={requestResume} />
 

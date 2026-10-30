@@ -42,7 +42,7 @@ export default function Header({ activeSection, onRequestResume }: Props) {
             onClick={onRequestResume}
             className="hidden sm:inline-flex label !text-[11.5px] px-4 py-2.5 rounded-full border border-ink/15 hover:border-ink transition-colors"
           >
-            Résumé ↓
+            Request résumé
           </button>
           <a href="#contact" className="pill pill-dark !py-3 !px-5 !text-[11px] hidden sm:inline-flex">
             Hire me
@@ -77,7 +77,7 @@ export default function Header({ activeSection, onRequestResume }: Props) {
                 }}
                 className="pill pill-light pill-outline"
               >
-                Résumé
+                Request résumé
               </button>
               <a href="#contact" onClick={close} className="pill pill-dark">
                 Hire me

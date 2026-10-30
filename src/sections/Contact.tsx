@@ -19,7 +19,15 @@ export default function Contact({ message, onMessageChange }: Props) {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    const result = await sendForm({ _subject: `Portfolio enquiry from ${name}`, form: 'Contact', name, email, message, _honey: honey });
+    const result = await sendForm({
+      _subject: `Portfolio enquiry from ${name}`,
+      _autoresponse: `Thanks for reaching out — I've received your message and will reply within a day. — ${PROFILE.name}`,
+      form: 'Contact',
+      name,
+      email,
+      message,
+      _honey: honey,
+    });
     if (result.ok) {
       setStatus('sent');
       setName('');

@@ -8,6 +8,7 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    color-scheme: light only;
   }
 
   body {
