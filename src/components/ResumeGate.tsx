@@ -72,7 +72,7 @@ export default function ResumeGate({ open, onClose }: Props) {
     setStatus('done');
   };
 
-  const input = 'w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:border-blue-600 outline-none font-sans-clean';
+  const input = 'w-full bg-transparent border-0 border-b border-line px-0 py-3.5 text-[15px] placeholder:text-mute focus:border-ink focus:ring-0 outline-none transition-colors';
 
   return (
     <div
@@ -80,13 +80,14 @@ export default function ResumeGate({ open, onClose }: Props) {
       aria-modal="true"
       aria-labelledby="resume-gate-title"
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-[60] bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
     >
-      <div data-lenis-prevent className="w-full max-w-md bg-white rounded-[2rem] border border-slate-200 shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <div className="pcard w-full max-w-md">
+      <div data-lenis-prevent className="pcard-inner bg-[#F7F7F5] text-ink px-6 sm:px-9 pt-20 pb-9 max-h-[92vh] overflow-y-auto">
+        <div className="pcard-tab">Résumé · PDF</div>
         <div className="flex items-start justify-between gap-4 mb-5">
           <div>
-            <span className="font-mono text-[11px] font-bold text-blue-700 uppercase tracking-wider">// RÉSUMÉ · PDF</span>
-            <h3 id="resume-gate-title" className="text-2xl font-black text-slate-950 mt-1">
+            <h3 id="resume-gate-title" className="heading text-4xl">
               {status === 'done' ? 'Your download has started' : 'Download my résumé'}
             </h3>
           </div>
@@ -94,20 +95,20 @@ export default function ResumeGate({ open, onClose }: Props) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-sm shrink-0"
+            className="absolute left-5 top-5 w-11 h-11 rounded-full bg-ink text-white grid place-items-center text-sm hover:scale-105 transition-transform"
           >
             ✕
           </button>
         </div>
 
         {status === 'done' ? (
-          <div className="space-y-4 font-sans-clean text-sm text-slate-600">
+          <div className="space-y-4 text-[15px] text-ink/75">
             <p>
               Thanks, {name.split(' ')[0] || 'there'}! I'll know you stopped by and may follow up at {email}.
             </p>
             <p>
               Download didn't start?{' '}
-              <a href={PROFILE.resumeHref} download className="text-blue-700 font-bold underline">
+              <a href={PROFILE.resumeHref} download className="text-ink font-semibold underline underline-offset-4">
                 Get the PDF here
               </a>
               .
@@ -115,14 +116,14 @@ export default function ResumeGate({ open, onClose }: Props) {
             <a
               href="#contact"
               onClick={onClose}
-              className="block w-full py-3 rounded-xl bg-slate-950 hover:bg-blue-600 text-white font-mono text-xs font-bold text-center transition-colors"
+              className="pill pill-dark w-full mt-2"
             >
-              Want to talk? Send me a message →
+              Send me a message
             </a>
           </div>
         ) : (
-          <form onSubmit={submit} className="space-y-3">
-            <p className="text-sm text-slate-600 font-sans-clean pb-1">Tell me who you are and the PDF downloads right away.</p>
+          <form onSubmit={submit} className="space-y-1">
+            <p className="text-[15px] text-ink/70 pb-3">Tell me who you are and the PDF downloads right away.</p>
             <input
               ref={firstField}
               type="text"
@@ -172,13 +173,14 @@ export default function ResumeGate({ open, onClose }: Props) {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full py-4 rounded-xl bg-blue-600 hover:bg-slate-900 disabled:opacity-70 text-white font-black text-xs uppercase tracking-wider transition-colors shadow-lg shadow-blue-600/25"
+              className="pill pill-dark w-full !mt-8 disabled:opacity-60"
             >
-              {status === 'sending' ? 'Preparing…' : 'Download Résumé (PDF) ↓'}
+              {status === 'sending' ? 'Preparing…' : 'Download PDF'}
             </button>
-            <p className="text-[11px] text-slate-400 font-sans-clean text-center">Your details are only shared with {PROFILE.name}.</p>
+            <p className="!mt-4 text-[12px] text-mute text-center">Your details are only shared with {PROFILE.name}.</p>
           </form>
         )}
+      </div>
       </div>
     </div>
   );

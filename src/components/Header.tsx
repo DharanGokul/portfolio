@@ -1,115 +1,90 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/content';
-import Monogram from './Monogram';
 
-type Props = { activeSection: string; onOpenStudio: () => void; onRequestResume: () => void };
+type Props = { activeSection: string; onRequestResume: () => void };
 
-export default function Header({ activeSection, onOpenStudio, onRequestResume }: Props) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const close = () => setMobileOpen(false);
+export default function Header({ activeSection, onRequestResume }: Props) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-8 pointer-events-none">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-        <a
-          href="#hero"
-          className="pointer-events-auto flex items-center gap-3 bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg px-3.5 py-2 rounded-full min-w-0"
-        >
-          <Monogram className="w-9 h-9 rounded-full ring-2 ring-blue-600" textClass="text-xs" />
-          <div className="pr-2 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-black text-xs leading-none text-slate-950 whitespace-nowrap">{PROFILE.name}</span>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 font-mono text-[9px] font-bold text-emerald-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping" />
-                AVAILABLE NOW
-              </span>
-            </div>
-            <div className="hidden sm:block font-mono text-[10px] text-slate-600 mt-0.5 truncate">{PROFILE.shortLocation} · UI/UX + Front-End Dev</div>
-          </div>
+    <header className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${scrolled || open ? 'bg-paper/90 backdrop-blur-md' : ''}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <a href="#hero" className="leading-tight text-ink" aria-label={`${PROFILE.name} — home`}>
+          <span className="block font-mark font-semibold text-[15px] tracking-tight">{PROFILE.wordmark}</span>
+          <span className="block text-[13px] text-mute">All Rights Reserved</span>
         </a>
 
-        <nav className="hidden xl:flex pointer-events-auto items-center gap-1 p-1.5 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-lg text-xs font-bold text-slate-700">
+        <nav className="hidden xl:flex items-center gap-7" aria-label="Sections">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`nav-pill-link whitespace-nowrap px-3.5 py-2 rounded-full hover:bg-blue-50 hover:text-blue-700 ${activeSection === item.id ? 'active' : ''}`}
+              aria-current={activeSection === item.id ? 'true' : undefined}
+              className={`label !text-[11.5px] transition-opacity ${activeSection === item.id ? 'opacity-100 underline underline-offset-[6px]' : 'opacity-55 hover:opacity-100'}`}
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="pointer-events-auto flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenStudio}
-            title="Change 3D theme colours"
-            className="px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200 text-slate-800 hover:border-blue-600 shadow-sm flex items-center gap-1.5 font-mono text-[11px] font-bold transition-all"
-          >
-            <svg className="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6" />
-            </svg>
-            <span className="hidden sm:inline">Theme</span>
-          </button>
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onRequestResume}
-            className="hidden sm:inline-flex px-4 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200 text-slate-900 font-mono text-xs font-bold hover:border-blue-600 shadow-sm transition-all"
+            className="hidden sm:inline-flex label !text-[11.5px] px-4 py-2.5 rounded-full border border-ink/15 hover:border-ink transition-colors"
           >
-            CV ↓
+            Résumé ↓
           </button>
-          <a
-            href="#contact"
-            className="hidden sm:flex px-5 py-2 rounded-full bg-blue-600 text-white font-bold text-xs hover:bg-slate-950 transition-colors shadow-md shadow-blue-600/25 items-center gap-1.5"
-          >
-            <span>Hire Me</span>
-            <span>→</span>
+          <a href="#contact" className="pill pill-dark !py-3 !px-5 !text-[11px] hidden sm:inline-flex">
+            Hire me
           </a>
           <button
             type="button"
-            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((o) => !o)}
-            className="xl:hidden w-9 h-9 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200 text-slate-900 flex items-center justify-center shadow-sm font-bold text-sm"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="xl:hidden pill pill-dark !py-3 !px-5 !text-[11px]"
           >
-            {mobileOpen ? '✕' : '☰'}
+            {open ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div
-          data-lenis-prevent
-          className="xl:hidden pointer-events-auto flex mt-2 max-w-7xl mx-auto max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl p-4 flex-col gap-1.5 text-xs font-bold text-slate-800"
-        >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={close}
-              className="px-4 py-3 rounded-2xl hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between"
-            >
-              <span>{item.mobile}</span>
-              <span>→</span>
-            </a>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              close();
-              onRequestResume();
-            }}
-            className="px-4 py-3 rounded-2xl hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between text-left"
-          >
-            <span>Download CV (PDF)</span>
-            <span>↓</span>
-          </button>
-          <a href="#contact" onClick={close} className="px-4 py-3 rounded-2xl bg-blue-600 text-white flex items-center justify-between">
-            <span>07. Hire Me / Contact</span>
-            <span>→</span>
-          </a>
-        </div>
+      {open && (
+        <nav data-lenis-prevent className="xl:hidden border-t border-line bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto" aria-label="Sections">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 grid gap-1">
+            {NAV_ITEMS.map((item, i) => (
+              <a key={item.id} href={`#${item.id}`} onClick={close} className="flex items-baseline justify-between py-3 border-b border-dashed border-line">
+                <span className="heading text-3xl">{item.label}</span>
+                <span className="label text-mute">{String(i + 1).padStart(2, '0')}</span>
+              </a>
+            ))}
+            <div className="flex flex-wrap gap-2 pt-5">
+              <button
+                type="button"
+                onClick={() => {
+                  close();
+                  onRequestResume();
+                }}
+                className="pill pill-light pill-outline"
+              >
+                Résumé
+              </button>
+              <a href="#contact" onClick={close} className="pill pill-dark">
+                Hire me
+              </a>
+            </div>
+          </div>
+        </nav>
       )}
     </header>
   );

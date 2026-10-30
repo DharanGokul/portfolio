@@ -1,39 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/content';
 
-type Props = { ready: boolean; onDone: () => void };
-
-export default function Loader({ ready, onDone }: Props) {
-  const barRef = useRef<HTMLDivElement>(null);
-  const counterRef = useRef<HTMLDivElement>(null);
-  const readyRef = useRef(ready);
+// Minimal opening card: wordmark + counter. Finishes once fonts are ready (min ~1.1s).
+export default function Loader({ onDone }: { onDone: () => void }) {
+  const counterRef = useRef<HTMLSpanElement>(null);
   const onDoneRef = useRef(onDone);
-  readyRef.current = ready;
   onDoneRef.current = onDone;
   const [leaving, setLeaving] = useState(false);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
+    let ready = false;
     let value = 0;
     let last = performance.now();
     let frame = 0;
     const timers: number[] = [];
+    const minTime = window.setTimeout(() => {
+      (document.fonts?.ready ?? Promise.resolve()).then(() => (ready = true));
+    }, 900);
+    timers.push(minTime);
 
-    const update = () => {
-      const now = performance.now();
+    const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-
-      if (!readyRef.current) value += (92 - value) * 1.7 * dt;
-      else {
-        value += (100 - value) * 6 * dt;
-        if (value >= 99.4) value = 100;
-      }
-
-      if (barRef.current) barRef.current.style.width = `${value}%`;
-      if (counterRef.current) counterRef.current.textContent = `${String(Math.floor(value)).padStart(3, '0')}%`;
-
-      if (value >= 99.9 && readyRef.current) {
+      value += ((ready ? 100 : 90) - value) * (ready ? 7 : 2.2) * dt;
+      if (counterRef.current) counterRef.current.textContent = String(Math.floor(value)).padStart(3, '0');
+      if (ready && value > 99.5) {
+        if (counterRef.current) counterRef.current.textContent = '100';
         timers.push(
           window.setTimeout(() => {
             setLeaving(true);
@@ -41,16 +34,15 @@ export default function Loader({ ready, onDone }: Props) {
               window.setTimeout(() => {
                 setGone(true);
                 onDoneRef.current();
-              }, 520),
+              }, 600),
             );
-          }, 140),
+          }, 150),
         );
         return;
       }
-      frame = requestAnimationFrame(update);
+      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(update);
-
+    frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       timers.forEach(clearTimeout);
@@ -58,17 +50,14 @@ export default function Loader({ ready, onDone }: Props) {
   }, []);
 
   if (gone) return null;
-
   return (
-    <div className={`loader ${leaving ? 'leaving' : ''}`}>
-      <div className="font-mono text-[11px] uppercase tracking-[0.26em] text-blue-700 font-bold text-center px-4">
-        CALIBRATING PORTFOLIO · {PROFILE.name.toUpperCase()}
-      </div>
-      <div className="w-64 h-1.5 bg-slate-200 rounded-full overflow-hidden relative shadow-inner">
-        <div ref={barRef} className="h-full bg-gradient-to-r from-blue-700 to-indigo-600 w-0" />
-      </div>
-      <div ref={counterRef} className="font-mono text-xs font-bold text-slate-900">
-        000%
+    <div className={`loader ${leaving ? 'leaving' : ''}`} aria-hidden="true">
+      <div className="wordmark text-4xl sm:text-6xl text-ink">{PROFILE.wordmark}</div>
+      <div className="flex items-center gap-6 label text-mute">
+        <span>Loading</span>
+        <span ref={counterRef} className="tabular-nums text-ink">
+          000
+        </span>
       </div>
     </div>
   );

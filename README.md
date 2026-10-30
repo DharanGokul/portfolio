@@ -1,39 +1,34 @@
-# Dharan Gokul R — Interactive Gravity Portfolio
+# dharangokul.design — Portfolio of Dharan Gokul R
 
-Portfolio of **Dharan Gokul R** — UI/UX Designer · Product Designer · Front-End Developer (Coimbatore, India).
+Senior Product Designer · AI & SaaS UX · Design Engineer (Coimbatore, India).
+
+## Design system
+Monochrome editorial: paper `#F4F4F2`, ink `#0A0A0A`, dashed Swiss grid lines, lowercase **Outfit** wordmark,
+**Inter Tight** headings, **Inter** body, **Space Grotesk** uppercase grid labels and **Archivo Expanded** pill buttons.
+Signature pieces: the grid poster hero, "phone-card" frames with a notch tab (`PhoneCard`), the "noun" definition,
+a profile card, dot carousels with a SWIPE pill, and B&W photography.
 
 ## Tech Stack
-- **React 18 + TypeScript**, bundled with **Vite 5**
-- **Three.js** — physics-driven sphere field that clusters in the hero, drops with gravity, forms a heart in the AI Lab and flies past the camera near the end of the page; spheres react to the cursor
-- **Lenis** inertial smooth scrolling + a custom scroll-linked "cinematic" layer
-- **Tailwind CSS** with Raleway, Space Grotesk, Inter and JetBrains Mono
+- **React 18 + TypeScript**, bundled with **Vite 5**, styled with **Tailwind CSS**
+- **Three.js** — monochrome chrome / black / pearl / glass sphere cluster inside a card (`ChromeSpheres`), pointer-reactive, paused off-screen
+- **Lenis** inertial smooth scrolling + a scroll-linked "cinematic" layer (depth reveals, hero parallax, letterbox + vignette)
 
 ## Structure
 ```
 src/
-  App.tsx               page state: scroll progress, scroll-spy, modal, drawer, contact message
+  App.tsx                       page state: scroll-spy, case modal, résumé gate, contact message
+  data/content.ts               ALL copy (profile, poster notes, projects, impact, process, services, career…)
   hooks/useCinematicScroll.ts   smooth scroll, depth reveals, hero parallax, letterbox/vignette
-  data/content.ts       ALL portfolio copy (profile, projects, experience, skills, services…)
-  data/tones.ts         colour class maps used by the content
-  components/           GravityScene (Three.js), CinemaOverlay, Loader, Header, StudioDrawer, CaseModal, Monogram…
-  sections/             Hero, WhatIDid, Projects, AiLab, Services, Experience, Contact
-  lib/sendForm.ts       delivers contact + résumé-gate submissions
+  lib/sendForm.ts               delivers contact + résumé-gate submissions
+  components/                   PhoneCard, Carousel, ChromeSpheres, Header, Loader, CaseModal, ResumeGate, Icons…
+  sections/                     Hero, About, Approach, Work, Impact, Process, Services, Experience, Contact, Footer
 public/
-  Dharan_Gokul_UIUX_Designer_Resume.pdf   served by the "CV ↓" buttons
+  Dharan_Gokul_UIUX_Designer_Resume.pdf   downloaded through the résumé form
+  images/dharan-portrait.webp, dharan-full.webp   B&W editorial crops of the studio photo
 ```
 
 To update text, edit `src/data/content.ts`; `**bold**` and `*italic*` markers are supported.
-
-## Features
-- Pre-roll loader, floating pill header with scroll-spy, mobile menu, smooth anchor scrolling
-- Cinematic scrolling: smooth inertia, sections rise into focus with depth and recede as they leave, hero dolly-out parallax,
-  letterbox bars + vignette that open with scroll speed, camera roll / lens breathing in the 3D scene, and a scene HUD
-  (all disabled for visitors who prefer reduced motion)
-- "DG" monogram identity (no profile photos)
-- Theme drawer with four 3D sphere palettes
-- 6 project case studies in a modal: Integra Balance AI, IAMS, ICS, Rigroutes, MADISON & ExhaleLending, Sportizee
-- AI UX Lab before/after toggle, services/kits/mentorship tabs that prefill the contact form
-- Contact form and a résumé download gate (name, email, company, reason) — both emailed to Dharan; returning visitors download directly
+The wordmark lives in `PROFILE.wordmark`.
 
 ## Forms setup (one time)
 Forms are delivered by [FormSubmit](https://formsubmit.co) to the email in `src/data/content.ts` — no account needed.

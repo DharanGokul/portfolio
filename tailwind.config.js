@@ -4,10 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Raleway', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-        'sans-clean': ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Inter Tight"', 'Inter', 'sans-serif'],
+        mark: ['Outfit', 'sans-serif'],
+        label: ['"Space Grotesk"', 'sans-serif'],
+        wide: ['Archivo', 'sans-serif'],
+      },
+      colors: {
+        paper: '#F4F4F2',
+        ink: '#0A0A0A',
+        mute: '#6B6B6B',
+        line: '#D9D9D6',
       },
     },
   },
