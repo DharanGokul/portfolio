@@ -3,10 +3,12 @@
 Senior Product Designer · AI & SaaS UX · Design Engineer (Coimbatore, India).
 
 ## Design system
-Monochrome editorial: paper `#F4F4F2`, ink `#0A0A0A`, dashed Swiss grid lines, lowercase **Outfit** wordmark,
-**Inter Tight** headings, **Inter** body, **Space Grotesk** uppercase grid labels and **Archivo Expanded** pill buttons.
-Signature pieces: the grid poster hero, "phone-card" frames with a notch tab (`PhoneCard`), the "noun" definition,
-a profile card, dot carousels with a SWIPE pill, and B&W photography.
+Monochrome editorial: paper `#F4F4F2`, ink `#0A0A0A`, dashed Swiss grid lines.
+Type: **Josefin Sans** for the name / wordmark, **Comfortaa** for headings, **Poppins** for content and buttons,
+**Roboto** for small uppercase labels.
+Signature pieces: the grid poster hero, wave section edges (`WaveEdge`), "phone-card" frames with a notch tab
+(`PhoneCard`), the "noun" definition, a profile card, dot carousels with a SWIPE pill, code-drawn project
+interfaces (`ProjectVisual`) and B&W photography.
 
 ## Tech Stack
 - **React 18 + TypeScript**, bundled with **Vite 5**, styled with **Tailwind CSS**

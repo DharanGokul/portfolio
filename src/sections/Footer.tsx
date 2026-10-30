@@ -22,7 +22,7 @@ export default function Footer() {
             </a>
           </p>
         </div>
-        <p className="wordmark text-[calc((100vw-2rem)/8.7)] sm:text-[calc((100vw-4rem)/8.7)] xl:text-[8.6rem] text-ink mt-16 whitespace-nowrap" aria-hidden="true">
+        <p className="wordmark text-[calc((100vw-2rem)/9.4)] sm:text-[calc((100vw-4rem)/9.4)] xl:text-[8rem] text-ink mt-16 whitespace-nowrap" aria-hidden="true">
           {PROFILE.wordmark}
         </p>
         <div className="mt-6 flex flex-wrap justify-between gap-3 label text-mute">

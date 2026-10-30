@@ -1,6 +1,6 @@
 import { PROJECTS, type Project } from '../data/content';
 import PhoneCard from '../components/PhoneCard';
-import ProjectImage from '../components/ProjectImage';
+import ProjectVisual from '../components/ProjectVisual';
 
 export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
   return (
@@ -22,21 +22,22 @@ export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
                 aria-label={`Open case study: ${p.title}`}
               >
                 <PhoneCard tab={`${p.num} / ${String(PROJECTS.length).padStart(2, '0')}`} innerClassName="h-[470px] sm:h-[540px] flex flex-col">
-                  <div className="px-7 pt-20 pr-24">
-                    <p className="label !text-[10.5px] text-white/50">{p.category}</p>
-                    <h3 className="heading text-[2rem] sm:text-[2.3rem] mt-3">{p.title}</h3>
+                  <div className="px-7 pt-20">
+                    <p className="label !text-[10.5px] text-white/65">{p.category}</p>
+                    <h3 className={`heading mt-3 ${p.title.length > 20 ? 'text-[1.45rem] sm:text-[1.6rem]' : 'text-[1.85rem] sm:text-[2.1rem]'}`}>{p.title}</h3>
                   </div>
 
                   <div className="relative mx-7 mt-6 flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] bg-[#111]">
-                    <ProjectImage src={p.image} alt={p.title} className="mono-img group-hover:scale-[1.04] transition-transform duration-700" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <p className="absolute left-4 right-4 bottom-4 text-[13px] leading-snug text-white/85">{p.subtitle}</p>
+                    <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
+                      <ProjectVisual id={p.id} title={p.title} />
+                    </div>
                   </div>
+                  <p className="px-7 pt-4 text-[13.5px] leading-snug text-white/85">{p.subtitle}</p>
 
-                  <div className="px-7 py-6 flex items-center justify-between gap-3">
+                  <div className="px-7 pt-4 pb-6 flex items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
                       {p.chips.map((c) => (
-                        <span key={c} className="label !text-[10px] px-2.5 py-1 rounded-full border border-white/20 text-white/80">
+                        <span key={c} className="label !text-[10px] px-2.5 py-1 rounded-full border border-white/25 text-white/90">
                           {c}
                         </span>
                       ))}

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { PROJECTS, type Project } from '../data/content';
-import ProjectImage from './ProjectImage';
+import ProjectVisual from './ProjectVisual';
 
 type Props = { project: Project | null; onClose: () => void };
 
@@ -36,13 +36,13 @@ export default function CaseModal({ project, onClose }: Props) {
 
           <div className="px-6 sm:px-10 pt-20 sm:pt-24 pb-10">
             <p className="label text-mute">{project.tag}</p>
-            <h3 id="case-modal-title" className="heading text-4xl sm:text-6xl mt-4">
+            <h3 id="case-modal-title" className="heading text-3xl sm:text-5xl mt-4 [overflow-wrap:anywhere]">
               {project.fullTitle}
             </h3>
             <p className="mt-3 text-[15px] text-mute">{project.role}</p>
 
             <div className="relative mt-8 h-56 sm:h-72 rounded-2xl overflow-hidden bg-ink">
-              <ProjectImage src={project.image} alt={`${project.title} preview`} className="mono-img" />
+              <ProjectVisual id={project.id} title={project.title} />
             </div>
 
             <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-dashed border-line">

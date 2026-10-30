@@ -106,7 +106,6 @@ export type Project = {
   subtitle: string;
   summary: string;
   chips: string[];
-  image: string;
   // Case study modal
   tag: string;
   fullTitle: string;
@@ -118,8 +117,6 @@ export type Project = {
   stack: string[];
 };
 
-const img = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-
 export const PROJECTS: Project[] = [
   {
     id: 'integra',
@@ -130,7 +127,6 @@ export const PROJECTS: Project[] = [
     summary:
       'Designed the dashboard from scratch — visual language, Figma component library and interaction patterns — ran usability tests with accountants, and coded the HTML5 / Bootstrap 5 / JS front-end.',
     chips: ['−20% initial load', '−40% revision cycles'],
-    image: img('1551288049-bebda4e38f71', 1200),
     tag: 'Mar 2024 — Present · IGS AI Automation and AI India Pvt Ltd',
     fullTitle: 'Integra Balance AI',
     role: 'Product Designer (UI/UX & Front-End)',
@@ -151,7 +147,6 @@ export const PROJECTS: Project[] = [
     subtitle: 'Legacy application responsive rebuild',
     summary: 'Diagnosed 12+ responsiveness failures in a legacy application and rebuilt its UI from the ground up in Bootstrap 5.',
     chips: ['12+ failures fixed', 'Bootstrap 5'],
-    image: img('1460925895917-afdab827c52f', 1200),
     tag: 'IGS AI Automation and AI India Pvt Ltd',
     fullTitle: 'IAMS — Legacy UI Rebuild',
     role: 'Product Designer (UI/UX & Front-End)',
@@ -169,7 +164,6 @@ export const PROJECTS: Project[] = [
     subtitle: 'Capital-raising platform — full UI redesign',
     summary: 'Full UI redesign of the MADISON capital-raising platform; fixed 8+ critical responsiveness failures, reducing reported UI errors to zero post-launch.',
     chips: ['8+ critical fixes', '0 UI errors post-launch'],
-    image: img('1554224155-8d04cb21cd6c', 1200),
     tag: 'App Innovation Technologies · Selected project',
     fullTitle: 'MADISON',
     role: 'UI/UX & Web Designer, Front-End Developer',
@@ -187,7 +181,6 @@ export const PROJECTS: Project[] = [
     subtitle: '3 role-based workflows',
     summary: 'Designed 3 role-based flows (Admin, Staff, User) and built the entire front-end — zero post-launch layout bugs.',
     chips: ['Admin · Staff · User', '0 layout bugs'],
-    image: img('1558655146-d09347e92766', 1200),
     tag: 'App Innovation Technologies · Selected project',
     fullTitle: 'Interactive Control Systems (ICS)',
     role: 'UI/UX & Web Designer, Front-End Developer',
@@ -205,7 +198,6 @@ export const PROJECTS: Project[] = [
     subtitle: 'Marketing site + internal web app',
     summary: 'Designed both the marketing site and the internal web app for a rig logistics platform within a single project timeline.',
     chips: ['2 products', '1 timeline'],
-    image: img('1486406146926-c627a92ad1ab', 1200),
     tag: 'App Innovation Technologies · Selected project',
     fullTitle: 'Rigroutes Logistics Platform',
     role: 'UI/UX & Web Designer, Front-End Developer',
@@ -223,7 +215,6 @@ export const PROJECTS: Project[] = [
     subtitle: 'Mortgage site + WooCommerce store',
     summary: 'ExhaleLending: mortgage site with lead-capture forms, under 2.5s mobile load. Premiumsafetydocs: WooCommerce + Stripe store; first 50 transactions with zero support tickets.',
     chips: ['<2.5s mobile load', '50 orders · 0 tickets'],
-    image: img('1563013544-824ae1b704d3', 1200),
     tag: 'App Innovation Technologies · Selected projects',
     fullTitle: 'ExhaleLending & Premiumsafetydocs',
     role: 'UI/UX & Web Designer, Front-End Developer',
@@ -241,7 +232,6 @@ export const PROJECTS: Project[] = [
     subtitle: 'Sports turf booking platform',
     summary: 'UI/UX for a sports turf booking platform — user flows, wireframes and Figma prototypes for finding turfs, checking slots and booking.',
     chips: ['Find → Slot → Book', 'Figma prototype'],
-    image: img('1529900748604-07564a03e7a6', 1200),
     tag: 'Featured project · UI/UX case study',
     fullTitle: 'Sportizee — Turf Booking Platform',
     role: 'UI/UX Designer',

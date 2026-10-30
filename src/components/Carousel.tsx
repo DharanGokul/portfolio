@@ -7,7 +7,7 @@ type Props = { children: ReactNode; label: string; slideClassName?: string };
  * Touch and trackpads scroll it natively, a mouse can drag it, arrow keys step through it,
  * and the vertical wheel keeps scrolling the page.
  */
-export default function Carousel({ children, label, slideClassName = 'w-[86%] sm:w-[440px]' }: Props) {
+export default function Carousel({ children, label, slideClassName = 'w-[86vw] sm:w-[440px]' }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const [index, setIndex] = useState(0);
@@ -89,7 +89,7 @@ export default function Carousel({ children, label, slideClassName = 'w-[86%] sm
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={(e) => dragging && e.stopPropagation()}
-        className={`no-scrollbar flex gap-5 sm:gap-8 overflow-x-auto px-[7%] sm:px-[calc(50%-220px)] pb-6 pt-2 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper ${
+        className={`no-scrollbar flex gap-5 sm:gap-8 overflow-x-auto px-[7vw] sm:px-[calc(50%-220px)] pb-6 pt-2 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper ${
           dragging ? 'cursor-grabbing' : 'cursor-grab snap-x snap-mandatory'
         }`}
       >

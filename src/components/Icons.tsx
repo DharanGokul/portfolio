@@ -34,7 +34,7 @@ export const VerifiedIcon = ({ className = 'w-5 h-5' }: P) => (
 export const DGMark = ({ className = 'w-full h-full' }: P) => (
   <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
     <circle cx="50" cy="50" r="50" fill="#0A0A0A" />
-    <text x="50" y="62" textAnchor="middle" fontFamily="Outfit, sans-serif" fontWeight="700" fontSize="36" fill="#F4F4F2" letterSpacing="-1.5">
+    <text x="50" y="62" textAnchor="middle" fontFamily="Josefin Sans, Poppins, sans-serif" fontWeight="700" fontSize="36" fill="#F4F4F2" letterSpacing="-1.5">
       DG
     </text>
     <path d="M27 74 L73 28" stroke="#F4F4F2" strokeWidth="2.2" strokeLinecap="round" opacity="0.9" />

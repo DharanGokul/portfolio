@@ -17,32 +17,27 @@ const CODE = `export function ReviewRow({ txn, ai }) {
   );
 }`;
 
+// Each visual fills whatever space is left under the card's text, so the two never overlap.
 function Visual({ kind }: { kind: Principle['visual'] }) {
-  if (kind === 'spheres') {
-    return (
-      <div className="absolute inset-x-0 bottom-0 h-[58%]">
-        <ChromeSpheres count={30} />
-      </div>
-    );
-  }
+  if (kind === 'spheres') return <ChromeSpheres count={28} />;
   if (kind === 'desk') {
     return (
       <img
         src={PROFILE.photo}
         alt={`${PROFILE.name} smiling, in a white shirt`}
         loading="lazy"
-        className="absolute inset-x-0 bottom-0 h-[40%] w-full object-cover object-[50%_8%] mix-blend-multiply"
+        className="absolute inset-0 w-full h-full object-cover object-[50%_6%] mix-blend-multiply"
       />
     );
   }
   return (
-    <div className="absolute inset-x-6 sm:inset-x-10 bottom-8 rounded-2xl border border-white/12 bg-white/[0.04] p-5 overflow-hidden">
+    <div className="absolute inset-x-6 sm:inset-x-9 top-2 bottom-6 rounded-2xl border border-white/12 bg-white/[0.04] p-5 overflow-hidden">
       <div className="flex gap-1.5 mb-4" aria-hidden="true">
         <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
         <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
         <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
       </div>
-      <pre className="text-[11.5px] leading-[1.55] text-white/75 font-mono whitespace-pre overflow-hidden">{CODE}</pre>
+      <pre className="text-[11px] leading-[1.55] text-white/75 font-mono whitespace-pre overflow-hidden">{CODE}</pre>
     </div>
   );
 }
@@ -61,16 +56,18 @@ export default function Approach() {
 
       <Carousel label="Design principles">
         {PRINCIPLES.map((p) => (
-          <PhoneCard key={p.title} tone={p.theme} innerClassName="h-[560px] sm:h-[600px]">
-            <div className="relative z-10 px-6 sm:px-10 pt-24 sm:pt-28">
-              <h3 className="heading text-[2.6rem] sm:text-5xl">{p.title}</h3>
-              <div className={`mt-6 space-y-4 text-[15px] leading-snug ${p.theme === 'dark' ? 'text-white/85' : 'text-ink/80'}`}>
+          <PhoneCard key={p.title} tone={p.theme} innerClassName="h-[600px] sm:h-[640px] flex flex-col">
+            <div className="relative z-10 shrink-0 px-6 sm:px-9 pt-20 sm:pt-24 pb-4">
+              <h3 className="heading text-[clamp(1.4rem,7vw,1.65rem)] sm:text-[2.3rem]">{p.title}</h3>
+              <div className={`mt-5 space-y-3 text-[14px] leading-relaxed ${p.theme === 'dark' ? 'text-white/85' : 'text-ink/80'}`}>
                 {p.paragraphs.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
               </div>
             </div>
-            <Visual kind={p.visual} />
+            <div className="relative flex-1 min-h-[150px]">
+              <Visual kind={p.visual} />
+            </div>
           </PhoneCard>
         ))}
       </Carousel>

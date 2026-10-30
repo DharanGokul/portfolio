@@ -48,7 +48,7 @@ export default function Hero() {
               <span>{POSTER.est}</span>
               <span>{POSTER.sign}</span>
             </div>
-            <h1 className="wordmark text-ink text-[calc((100vw-2rem)/8.7)] md:text-[calc((75vw-1rem)/8.7)] whitespace-nowrap">
+            <h1 className="wordmark text-ink text-[calc((100vw-2rem)/9.4)] md:text-[calc((75vw-1rem)/9.4)] whitespace-nowrap">
               <span className="sr-only">{PROFILE.name} — </span>
               {PROFILE.wordmark}
             </h1>

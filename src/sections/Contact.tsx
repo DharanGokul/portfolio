@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CONTACT, PROFILE } from '../data/content';
 import Rich from '../components/Rich';
 import { sendForm } from '../lib/sendForm';
+import WaveEdge from '../components/WaveEdge';
 
 type Props = {
   message: string;
@@ -51,8 +52,9 @@ export default function Contact({ message, onMessageChange }: Props) {
     'w-full bg-transparent border-0 border-b border-white/25 px-0 py-3.5 text-[15px] text-white placeholder:text-white/40 focus:border-white focus:ring-0 outline-none transition-colors';
 
   return (
-    <section id="contact" className="grain-dark text-white py-24 sm:py-32 px-4 sm:px-8">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14" data-cine>
+    <section id="contact" className="relative grain-dark text-white pt-36 sm:pt-48 pb-24 sm:pb-32 px-4 sm:px-8">
+      <WaveEdge position="top" />
+      <div className="relative z-[2] max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14" data-cine>
         <div className="lg:col-span-6">
           <p className="label text-white/50">(07) Contact</p>
           <h2 className="heading text-5xl sm:text-7xl mt-6">{CONTACT.title}</h2>

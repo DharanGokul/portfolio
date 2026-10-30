@@ -16,11 +16,10 @@ export default function Header({ activeSection, onRequestResume }: Props) {
   }, []);
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${scrolled || open ? 'bg-paper/90 backdrop-blur-md' : ''}`}>
+    <header className={`fixed top-0 inset-x-0 z-40 bg-paper transition-shadow duration-300 ${scrolled || open ? 'shadow-[0_1px_0_#D9D9D6]' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
         <a href="#hero" className="leading-tight text-ink" aria-label={`${PROFILE.name} — home`}>
-          <span className="block font-mark font-semibold text-[15px] tracking-tight">{PROFILE.wordmark}</span>
-          <span className="block text-[13px] text-mute">All Rights Reserved</span>
+          <span className="block font-mark font-semibold text-[17px] tracking-tight">{PROFILE.wordmark}</span>
         </a>
 
         <nav className="hidden xl:flex items-center gap-7" aria-label="Sections">
@@ -29,7 +28,7 @@ export default function Header({ activeSection, onRequestResume }: Props) {
               key={item.id}
               href={`#${item.id}`}
               aria-current={activeSection === item.id ? 'true' : undefined}
-              className={`label !text-[11.5px] transition-opacity ${activeSection === item.id ? 'opacity-100 underline underline-offset-[6px]' : 'opacity-55 hover:opacity-100'}`}
+              className={`label !text-[11.5px] transition-opacity ${activeSection === item.id ? 'opacity-100 underline underline-offset-[6px]' : 'opacity-70 hover:opacity-100'}`}
             >
               {item.label}
             </a>

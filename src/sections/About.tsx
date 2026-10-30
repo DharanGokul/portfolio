@@ -1,31 +1,26 @@
 import { DEFINITION, PROFILE, PROFILE_CARD } from '../data/content';
 import Rich from '../components/Rich';
 import { DGMark, GlobeIcon, LinkedInIcon, MailIcon, VerifiedIcon } from '../components/Icons';
+import WaveEdge from '../components/WaveEdge';
 
 export default function About() {
   return (
     <>
-      {/* "noun" definition — slide with the angled rock band */}
+      {/* "noun" definition — dark grain band with a wave edge */}
       <section id="about" className="relative bg-paper overflow-hidden">
-        <div
-          className="grain-dark h-[30vh] min-h-[200px] max-h-[340px] relative"
-          style={{ clipPath: 'polygon(0 0, 100% 0, 100% 52%, 77% 100%, 50% 70%, 0 50%)' }}
-          aria-hidden="true"
-        />
-        {/* Cursor at the apex of the cut */}
-        <svg className="absolute left-[77%] top-[min(30vh,340px)] w-5 h-6 -translate-x-[2px] translate-y-1" viewBox="0 0 20 24" aria-hidden="true">
-          <path d="M1 1v19l5-5 3.5 7.5 3-1.4L9 14h7L1 1Z" fill="#0A0A0A" stroke="#fff" strokeWidth="1.2" />
-        </svg>
+        <div className="grain-dark h-[30vh] min-h-[200px] max-h-[340px] relative" aria-hidden="true">
+          <WaveEdge position="bottom" />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-24 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-7 lg:pb-24" data-cine>
-            <h2 className="wordmark text-[calc((100vw-2rem)/8.7)] sm:text-[calc((100vw-4rem)/8.7)] lg:text-[calc((min(100vw,80rem)-4rem)*0.55/8.7)] whitespace-nowrap">{PROFILE.wordmark}</h2>
+            <h2 className="wordmark text-[calc((100vw-2rem)/9.4)] sm:text-[calc((100vw-4rem)/9.4)] lg:text-[calc((min(100vw,80rem)-4rem)*0.55/9.4)] whitespace-nowrap">{PROFILE.wordmark}</h2>
             <p className="mt-4 text-xl sm:text-2xl italic text-mute font-light">{DEFINITION.phonetic}</p>
             <p className="mt-8 text-xl sm:text-2xl leading-snug max-w-xl">
               <Rich text={DEFINITION.line} />
             </p>
           </div>
-          <div className="lg:col-span-5 flex justify-center lg:justify-end" data-cine>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end bg-paper" data-cine>
             <img
               src={PROFILE.photoFull}
               alt={`${PROFILE.name}, standing in a white shirt`}
@@ -63,7 +58,7 @@ export default function About() {
               <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full ring-[6px] ring-[#FAFAF9] shrink-0">
                 <DGMark />
               </div>
-              <a href="#contact" className="pill pill-dark !normal-case !font-sans !font-semibold !tracking-normal !text-base !px-10" style={{ fontStretch: '100%' }}>
+              <a href="#contact" className="pill pill-dark !normal-case !font-sans !font-semibold !tracking-normal !text-base !px-10">
                 Let’s talk
               </a>
             </div>

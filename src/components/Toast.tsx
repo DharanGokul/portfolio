@@ -9,7 +9,7 @@ export default function Toast({ message, visible }: Props) {
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
       }`}
     >
-      <div className="pill pill-dark !normal-case !font-sans !font-medium !tracking-normal !text-[13px] shadow-2xl" style={{ fontStretch: '100%' }}>
+      <div className="pill pill-dark !normal-case !font-sans !font-medium !tracking-normal !text-[13px] shadow-2xl">
         {message}
       </div>
     </div>

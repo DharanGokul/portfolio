@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Inter Tight"', 'Inter', 'sans-serif'],
-        mark: ['Outfit', 'sans-serif'],
-        label: ['"Space Grotesk"', 'sans-serif'],
-        wide: ['Archivo', 'sans-serif'],
+        // Name / wordmark: Josefin Sans · headings: Comfortaa · content: Poppins · small labels: Roboto
+        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        display: ['Comfortaa', 'Poppins', 'sans-serif'],
+        mark: ['"Josefin Sans"', 'Poppins', 'sans-serif'],
+        label: ['Roboto', 'Poppins', 'sans-serif'],
       },
       colors: {
         paper: '#F4F4F2',
