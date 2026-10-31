@@ -60,7 +60,7 @@ export default function ResumeRequest({ open, onClose }: Props) {
     `Hi Dharan,\n\nCould you send me your résumé?\n\nName: ${name}\nCompany: ${company}\nReason: ${reason}\n\n${note}`,
   )}`;
 
-  const input = 'w-full bg-transparent border-0 border-b border-line px-0 py-3.5 text-[15px] placeholder:text-mute focus:border-ink focus:ring-0 outline-none transition-colors';
+  const input = 'w-full bg-transparent border-0 border-b border-[#D9D9D6] px-0 py-3.5 text-[15px] placeholder:text-[#6B6B6B] focus:border-[#0A0A0A] focus:ring-0 outline-none transition-colors';
 
   return (
     <div
@@ -71,13 +71,13 @@ export default function ResumeRequest({ open, onClose }: Props) {
       className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
     >
       <div className="pcard w-full max-w-md">
-        <div data-lenis-prevent className="pcard-inner bg-[#F7F7F5] text-ink px-6 sm:px-9 pt-20 pb-9 max-h-[92vh] overflow-y-auto">
+        <div data-lenis-prevent className="pcard-inner has-tab bg-[#F7F7F5] text-[#0A0A0A] px-6 sm:px-9 pt-20 pb-9 max-h-[92vh] overflow-y-auto">
           <div className="pcard-tab">Résumé</div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute left-5 top-5 w-11 h-11 rounded-full bg-ink text-white grid place-items-center text-sm hover:scale-105 transition-transform"
+            className="absolute left-5 top-5 w-11 h-11 rounded-full bg-[#0A0A0A] text-white grid place-items-center text-sm hover:scale-105 transition-transform"
           >
             ✕
           </button>
@@ -87,8 +87,8 @@ export default function ResumeRequest({ open, onClose }: Props) {
               <h3 id="resume-request-title" className="heading text-4xl">
                 Request sent.
               </h3>
-              <p className="mt-5 text-[15px] leading-relaxed text-ink/75">
-                Thanks{name ? `, ${name.split(' ')[0]}` : ''}. I’ll email my résumé to <strong className="text-ink">{email}</strong> personally — usually within a day.
+              <p className="mt-5 text-[15px] leading-relaxed text-[#0A0A0A]/75">
+                Thanks{name ? `, ${name.split(' ')[0]}` : ''}. I’ll email my résumé to <strong className="text-[#0A0A0A]">{email}</strong> personally — usually within a day.
               </p>
               <button type="button" onClick={onClose} className="pill pill-dark w-full mt-8">
                 Back to the portfolio
@@ -99,7 +99,7 @@ export default function ResumeRequest({ open, onClose }: Props) {
               <h3 id="resume-request-title" className="heading text-4xl">
                 Request my résumé
               </h3>
-              <p className="text-[15px] text-ink/70 pt-3 pb-3">Tell me who you are and I’ll email it to you personally.</p>
+              <p className="text-[15px] text-[#0A0A0A]/70 pt-3 pb-3">Tell me who you are and I’ll email it to you personally.</p>
               <input ref={firstField} type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" aria-label="Full name" autoComplete="name" className={input} />
               <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Work email" aria-label="Work email" autoComplete="email" className={input} />
               <input type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company (optional)" aria-label="Company" autoComplete="organization" className={input} />
@@ -115,7 +115,7 @@ export default function ResumeRequest({ open, onClose }: Props) {
                 {status === 'sending' ? 'Sending…' : 'Send request'}
               </button>
               {status === 'error' && (
-                <p className="!mt-4 text-[13.5px] text-ink/75">
+                <p className="!mt-4 text-[13.5px] text-[#0A0A0A]/75">
                   Couldn’t send right now —{' '}
                   <a href={mailto} className="underline underline-offset-4 font-semibold">
                     email your request instead
@@ -123,7 +123,7 @@ export default function ResumeRequest({ open, onClose }: Props) {
                   .
                 </p>
               )}
-              <p className="!mt-4 text-[12px] text-mute text-center">Your details are only shared with {PROFILE.name}.</p>
+              <p className="!mt-4 text-[12px] text-[#6B6B6B] text-center">Your details are only shared with {PROFILE.name}.</p>
             </form>
           )}
         </div>

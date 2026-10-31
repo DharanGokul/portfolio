@@ -2,6 +2,7 @@ import { PRINCIPLES, PROFILE, type Principle } from '../data/content';
 import PhoneCard from '../components/PhoneCard';
 import Carousel from '../components/Carousel';
 import ChromeSpheres from '../components/ChromeSpheres';
+import SplitWords from '../components/SplitWords';
 
 const CODE = `export function ReviewRow({ txn, ai }) {
   return (
@@ -44,22 +45,18 @@ function Visual({ kind }: { kind: Principle['visual'] }) {
 
 export default function Approach() {
   return (
-    <section id="approach" className="bg-paper py-24 sm:py-32">
+    <section id="approach" className="bg-[#F4F4F2] py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-12 gap-6 items-end" data-cine>
-        <p className="label md:col-span-3 text-mute">(01) Approach</p>
-        <h2 className="heading text-5xl sm:text-7xl md:col-span-9">
-          How I work,
-          <br />
-          in three cards.
-        </h2>
+        <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">(01) Approach</p>
+        <SplitWords text={'How I work,\nin three cards.'} className="heading text-5xl sm:text-7xl md:col-span-9" />
       </div>
 
       <Carousel label="Design principles">
         {PRINCIPLES.map((p) => (
-          <PhoneCard key={p.title} tone={p.theme} innerClassName="h-[600px] sm:h-[640px] flex flex-col">
+          <PhoneCard key={p.title} tone={p.theme} className="transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:scale-[1.015]" innerClassName="h-[600px] sm:h-[640px] flex flex-col">
             <div className="relative z-10 shrink-0 px-6 sm:px-9 pt-20 sm:pt-24 pb-4">
               <h3 className="heading text-[clamp(1.4rem,7vw,1.65rem)] sm:text-[2.3rem]">{p.title}</h3>
-              <div className={`mt-5 space-y-3 text-[14px] leading-relaxed ${p.theme === 'dark' ? 'text-white/85' : 'text-ink/80'}`}>
+              <div className={`mt-5 space-y-3 text-[14px] leading-relaxed ${p.theme === 'dark' ? 'text-white/85' : 'text-[#0A0A0A]/80'}`}>
                 {p.paragraphs.map((t) => (
                   <p key={t}>{t}</p>
                 ))}

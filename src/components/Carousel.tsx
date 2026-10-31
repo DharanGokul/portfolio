@@ -89,7 +89,7 @@ export default function Carousel({ children, label, slideClassName = 'w-[86vw] s
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={(e) => dragging && e.stopPropagation()}
-        className={`no-scrollbar flex gap-5 sm:gap-8 overflow-x-auto px-[7vw] sm:px-[calc(50%-220px)] pb-6 pt-2 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper ${
+        className={`no-scrollbar flex gap-5 sm:gap-8 overflow-x-auto px-[7vw] sm:px-[calc(50%-220px)] pb-6 pt-2 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F4F4F2] ${
           dragging ? 'cursor-grabbing' : 'cursor-grab snap-x snap-mandatory'
         }`}
       >
@@ -100,7 +100,7 @@ export default function Carousel({ children, label, slideClassName = 'w-[86vw] s
         ))}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div className="flex items-center gap-2.5 text-ink">
+        <div className="flex items-center gap-2.5 text-[#0A0A0A]">
           {slides.map((_, i) => (
             <button key={i} type="button" className="dot" aria-current={i === index} aria-label={`Go to slide ${i + 1}`} onClick={() => go(i)} />
           ))}

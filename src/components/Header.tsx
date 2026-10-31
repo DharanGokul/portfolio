@@ -16,10 +16,10 @@ export default function Header({ activeSection, onRequestResume }: Props) {
   }, []);
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-40 bg-paper transition-shadow duration-300 ${scrolled || open ? 'shadow-[0_1px_0_#D9D9D6]' : ''}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-300 ${scrolled || open ? 'shadow-[0_6px_24px_-12px_rgba(0,0,0,0.18)]' : 'shadow-[0_2px_12px_-8px_rgba(0,0,0,0.12)]'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        <a href="#hero" className="leading-tight text-ink" aria-label={`${PROFILE.name} — home`}>
-          <span className="block font-mark font-semibold text-[17px] tracking-tight">{PROFILE.wordmark}</span>
+        <a href="#hero" className="leading-tight text-[#0A0A0A]" aria-label={`${PROFILE.name} — home`}>
+          <span className="block font-['Josefin_Sans',Poppins,sans-serif] font-semibold text-[17px] tracking-tight">{PROFILE.wordmark}</span>
         </a>
 
         <nav className="hidden xl:flex items-center gap-7" aria-label="Sections">
@@ -39,9 +39,9 @@ export default function Header({ activeSection, onRequestResume }: Props) {
           <button
             type="button"
             onClick={onRequestResume}
-            className="hidden sm:inline-flex label !text-[11.5px] px-4 py-2.5 rounded-full border border-ink/15 hover:border-ink transition-colors"
+            className="hidden sm:inline-flex text-[14px] font-medium px-5 py-2.5 rounded-full border border-[#0A0A0A]/15 hover:border-[#0A0A0A] transition-all duration-300 hover:scale-[1.04]"
           >
-            Request résumé
+            Resume
           </button>
           <a href="#contact" className="pill pill-dark !py-3 !px-5 !text-[11px] hidden sm:inline-flex">
             Hire me
@@ -59,12 +59,12 @@ export default function Header({ activeSection, onRequestResume }: Props) {
       </div>
 
       {open && (
-        <nav data-lenis-prevent className="xl:hidden border-t border-line bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto" aria-label="Sections">
+        <nav data-lenis-prevent className="xl:hidden border-t border-[#D9D9D6] bg-white max-h-[calc(100vh-4rem)] max-h-[calc(100dvh-4rem)] overflow-y-auto" aria-label="Sections">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 grid gap-1">
             {NAV_ITEMS.map((item, i) => (
-              <a key={item.id} href={`#${item.id}`} onClick={close} className="flex items-baseline justify-between py-3 border-b border-dashed border-line">
+              <a key={item.id} href={`#${item.id}`} onClick={close} className="flex items-baseline justify-between py-3 border-b border-dashed border-[#D9D9D6]">
                 <span className="heading text-3xl">{item.label}</span>
-                <span className="label text-mute">{String(i + 1).padStart(2, '0')}</span>
+                <span className="label text-[#6B6B6B]">{String(i + 1).padStart(2, '0')}</span>
               </a>
             ))}
             <div className="flex flex-wrap gap-2 pt-5">
@@ -76,7 +76,7 @@ export default function Header({ activeSection, onRequestResume }: Props) {
                 }}
                 className="pill pill-light pill-outline"
               >
-                Request résumé
+                Resume
               </button>
               <a href="#contact" onClick={close} className="pill pill-dark">
                 Hire me

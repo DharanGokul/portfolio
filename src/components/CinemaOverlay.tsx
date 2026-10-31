@@ -19,7 +19,7 @@ export default function CinemaOverlay({ activeSection }: { activeSection: string
         <div className="cine-bar cine-bar-bottom" />
       </div>
 
-      <div className="hidden lg:flex fixed left-8 bottom-6 z-30 items-center gap-3 px-4 py-2.5 rounded-full bg-ink text-white label !text-[10.5px] pointer-events-none">
+      <div className="hidden lg:flex fixed left-8 bottom-6 z-30 items-center gap-3 px-4 py-2.5 rounded-full bg-[#0A0A0A] text-white label !text-[10.5px] pointer-events-none">
         <span>
           {pad(index + 1)} / {pad(TRACKED_SECTIONS.length)}
         </span>

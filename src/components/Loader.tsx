@@ -52,10 +52,10 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   if (gone) return null;
   return (
     <div className={`loader ${leaving ? 'leaving' : ''}`} aria-hidden="true">
-      <div className="wordmark text-4xl sm:text-6xl text-ink">{PROFILE.wordmark}</div>
-      <div className="flex items-center gap-6 label text-mute">
+      <div className="wordmark text-4xl sm:text-6xl text-[#0A0A0A]">{PROFILE.wordmark}</div>
+      <div className="flex items-center gap-6 label text-[#6B6B6B]">
         <span>Loading</span>
-        <span ref={counterRef} className="tabular-nums text-ink">
+        <span ref={counterRef} className="tabular-nums text-[#0A0A0A]">
           000
         </span>
       </div>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TRACKED_SECTIONS, type Project } from './data/content';
 import { useCinematicScroll } from './hooks/useCinematicScroll';
+import { useGsapScene } from './hooks/useGsapScene';
 import CinemaOverlay from './components/CinemaOverlay';
 import Loader from './components/Loader';
 import Header from './components/Header';
@@ -30,6 +31,7 @@ export default function App() {
   const toastTimer = useRef<number>();
 
   const { lenisRef } = useCinematicScroll(started, project !== null || resumeOpen);
+  useGsapScene(started);
 
   const showToast = useCallback((text: string) => {
     setToast({ text, visible: true });

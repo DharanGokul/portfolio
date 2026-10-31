@@ -3,6 +3,7 @@ import { CONTACT, PROFILE } from '../data/content';
 import Rich from '../components/Rich';
 import { sendForm } from '../lib/sendForm';
 import WaveEdge from '../components/WaveEdge';
+import SplitWords from '../components/SplitWords';
 
 type Props = {
   message: string;
@@ -57,7 +58,7 @@ export default function Contact({ message, onMessageChange }: Props) {
       <div className="relative z-[2] max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14" data-cine>
         <div className="lg:col-span-6">
           <p className="label text-white/50">(07) Contact</p>
-          <h2 className="heading text-5xl sm:text-7xl mt-6">{CONTACT.title}</h2>
+          <SplitWords text={CONTACT.title} className="heading text-5xl sm:text-7xl mt-6" />
           <p className="mt-6 text-[15.5px] text-white/70 leading-relaxed max-w-md">
             <Rich text={CONTACT.body} />
           </p>
@@ -94,7 +95,7 @@ export default function Contact({ message, onMessageChange }: Props) {
                   key={q.label}
                   type="button"
                   onClick={() => onMessageChange(q.text)}
-                  className="label !text-[10.5px] px-3.5 py-2 rounded-full border border-white/20 text-white/75 hover:bg-white hover:text-ink transition-colors"
+                  className="label !text-[10.5px] px-3.5 py-2 rounded-full border border-white/20 text-white/75 hover:bg-white hover:text-[#0A0A0A] transition-colors"
                 >
                   {q.label}
                 </button>

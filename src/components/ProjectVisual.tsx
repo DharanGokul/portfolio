@@ -20,7 +20,7 @@ function Window({ children, className = '' }: { children: ReactNode; className?:
   );
 }
 
-const Label = ({ children }: { children: ReactNode }) => <span className="font-label uppercase text-[8.5px] tracking-wider text-white/45">{children}</span>;
+const Label = ({ children }: { children: ReactNode }) => <span className="font-['Roboto',Poppins,sans-serif] uppercase text-[8.5px] tracking-wider text-white/45">{children}</span>;
 
 function Integra() {
   const rows = ['62%', '48%', '70%', '55%'];
@@ -35,7 +35,7 @@ function Integra() {
         <div className="flex-1 p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <Label>Review queue</Label>
-            <span className="rounded-full bg-white text-ink text-[8.5px] font-semibold px-2 py-0.5">Approve all</span>
+            <span className="rounded-full bg-white text-[#0A0A0A] text-[8.5px] font-semibold px-2 py-0.5">Approve all</span>
           </div>
           {rows.map((w, i) => (
             <div key={i} className="flex items-center gap-2 rounded-lg bg-white/[0.04] border border-white/8 px-2.5 py-2">
@@ -44,7 +44,7 @@ function Integra() {
                 <Bar w="30%" className="bg-white/12" />
               </div>
               <span className="rounded-full border border-white/20 text-[8px] text-white/70 px-1.5 py-0.5">AI</span>
-              <span className={`w-4 h-4 rounded-full grid place-items-center text-[8px] ${i === 2 ? 'border border-white/30 text-white/60' : 'bg-white text-ink'}`}>{i === 2 ? '✎' : '✓'}</span>
+              <span className={`w-4 h-4 rounded-full grid place-items-center text-[8px] ${i === 2 ? 'border border-white/30 text-white/60' : 'bg-white text-[#0A0A0A]'}`}>{i === 2 ? '✎' : '✓'}</span>
             </div>
           ))}
         </div>

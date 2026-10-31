@@ -10,17 +10,17 @@ const ROWS = [13, 22, 33, 42.5, 47, 55.5, 60, 70, 79, 88];
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-[100svh] min-h-[720px] overflow-hidden bg-paper">
+    <section id="hero" className="relative hero-h overflow-hidden bg-[#F4F4F2]">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {COLS.map((c) => (
           <div
             key={c}
-            className={`absolute top-0 bottom-0 border-l border-dashed border-line ${c % 2 ? 'hidden md:block' : ''}`}
+            className={`absolute top-0 bottom-0 border-l border-dashed border-[#D9D9D6] ${c % 2 ? 'hidden md:block' : ''}`}
             style={{ left: `${c * 12.5}%` }}
           />
         ))}
         {ROWS.map((r) => (
-          <div key={r} className="absolute left-0 right-0 border-t border-dashed border-line" style={{ top: `${r}%` }} />
+          <div key={r} className="absolute left-0 right-0 border-t border-dashed border-[#D9D9D6]" style={{ top: `${r}%` }} />
         ))}
       </div>
 
@@ -48,9 +48,17 @@ export default function Hero() {
               <span>{POSTER.est}</span>
               <span>{POSTER.sign}</span>
             </div>
-            <h1 className="wordmark text-ink text-[calc((100vw-2rem)/9.4)] md:text-[calc((75vw-1rem)/9.4)] whitespace-nowrap">
-              <span className="sr-only">{PROFILE.name} — </span>
-              {PROFILE.wordmark}
+            <h1 className="wordmark text-[#0A0A0A] text-[calc((100vw-2rem)/9.4)] md:text-[calc((75vw-1rem)/9.4)] whitespace-nowrap">
+              <span className="sr-only">
+                {PROFILE.name} — {PROFILE.wordmark}
+              </span>
+              <span aria-hidden="true" className="inline-block overflow-hidden pb-[0.18em] -mb-[0.18em]">
+                {PROFILE.wordmark.split('').map((c, i) => (
+                  <span key={i} className="hero-char inline-block">
+                    {c}
+                  </span>
+                ))}
+              </span>
             </h1>
             <div className="grid grid-cols-3 label pt-4 md:pt-5">
               {POSTER.under.map((u, i) => (

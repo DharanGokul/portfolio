@@ -14,6 +14,7 @@
   body {
     background-color: #f4f4f2;
     color: #0a0a0a;
+    font-family: Poppins, system-ui, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: 'ss01', 'cv11';
@@ -83,7 +84,7 @@
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, color 0.2s;
   }
   .pill:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.05);
   }
   .pill:active {
     transform: translateY(0) scale(0.98);
@@ -114,7 +115,7 @@
     overflow: hidden;
     border-radius: 2.1rem;
   }
-  .pcard-inner:has(> .pcard-tab) {
+  .pcard-inner.has-tab {
     border-top-right-radius: 0;
   }
   .pcard-tab {
@@ -222,7 +223,15 @@
 
 /* ---------- Cinematic scroll ---------- */
 main {
+  overflow-x: hidden; /* Safari < 16 */
   overflow-x: clip;
+}
+
+/* Full-screen hero with a floor, falling back for browsers without svh */
+.hero-h {
+  min-height: 720px;
+  min-height: max(720px, 100vh);
+  min-height: max(720px, 100svh);
 }
 main > section {
   perspective: 1600px;
@@ -242,6 +251,10 @@ body:not(.cine-started) [data-intro] {
   opacity: 0;
   translate: 0 36px;
   filter: blur(10px);
+}
+/* Hero letters stay hidden until GSAP builds the wordmark */
+body:not(.cine-started) .hero-char {
+  opacity: 0;
 }
 
 /* Letterbox bars + vignette, opened by scroll speed (--bars 0..1) */
