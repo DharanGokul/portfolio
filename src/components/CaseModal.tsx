@@ -26,7 +26,7 @@ export default function CaseModal({ project, onClose }: Props) {
       aria-modal="true"
       aria-labelledby="case-modal-title"
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
     >
       <div className="pcard w-full max-w-3xl">
         <div data-lenis-prevent className="pcard-inner has-tab bg-[#F7F7F5] text-[#0A0A0A] max-h-[88vh] overflow-y-auto">
