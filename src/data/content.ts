@@ -115,6 +115,8 @@ export type Project = {
   solution: string;
   outcome: string;
   stack: string[];
+  // Live product links shown in the case study
+  links?: { label: string; href: string }[];
 };
 
 export const PROJECTS: Project[] = [
@@ -138,6 +140,7 @@ export const PROJECTS: Project[] = [
     outcome:
       'Uncovered and resolved 3 critical workflow bottlenecks before release, cut designer-to-developer revision cycles by ~40%, reduced initial page load by ~20%, and launched with zero reported layout or accessibility bugs.',
     stack: ['User Research', 'Usability Testing', 'Figma Design System', 'HTML5 / CSS3', 'Bootstrap 5', 'JavaScript', 'WCAG'],
+    links: [{ label: 'Integra Balance AI', href: 'https://app.integrabalance.ai' }],
   },
   {
     id: 'iams',
@@ -155,6 +158,7 @@ export const PROJECTS: Project[] = [
     solution: 'Audited every breakpoint, then rebuilt the interface on a clean Bootstrap 5 grid and component set instead of patching the legacy CSS.',
     outcome: 'All 12+ responsiveness failures fixed, with a maintainable Bootstrap 5 codebase in place of the legacy layout.',
     stack: ['UX Audit', 'Bootstrap 5', 'Responsive Layout', 'Cross-Browser QA'],
+    links: [{ label: 'IAMS', href: 'https://ams-igs-accounting.com/login.jsp' }],
   },
   {
     id: 'madison',
@@ -172,6 +176,7 @@ export const PROJECTS: Project[] = [
     solution: 'Redesigned the full MADISON UI and fixed every failing breakpoint.',
     outcome: 'Reported UI errors dropped to zero post-launch.',
     stack: ['UI Redesign', 'Responsive Fixes', 'Cross-Browser QA'],
+    links: [{ label: 'MADISON', href: 'https://madisonave.tech/' }],
   },
   {
     id: 'ics',
@@ -206,6 +211,7 @@ export const PROJECTS: Project[] = [
     solution: 'Built one shared Figma design language across the marketing funnel and the internal app so both products could be designed and reviewed in parallel.',
     outcome: 'Delivered both the marketing site and the internal web app within the same project timeline.',
     stack: ['Web App UI', 'Marketing Website', 'Figma Components', 'Responsive Design'],
+    links: [{ label: 'Rigroutes', href: 'https://rigroutes.com/' }],
   },
   {
     id: 'exhale',
@@ -223,6 +229,7 @@ export const PROJECTS: Project[] = [
     solution: 'Built ExhaleLending with lead-capture forms and tuned assets and scripts against Lighthouse. Designed and built the Premiumsafetydocs WooCommerce + Stripe checkout.',
     outcome: 'ExhaleLending loads in under 2.5s on mobile; Premiumsafetydocs processed its first 50 transactions with zero support tickets.',
     stack: ['WordPress', 'WooCommerce', 'Stripe', 'Lead Capture', 'Lighthouse'],
+    links: [{ label: 'ExhaleLending', href: 'https://exhalelending.com/' }, { label: 'Premiumsafetydocs', href: 'https://premiumsafetydocs.com/' }],
   },
   {
     id: 'sportizee',

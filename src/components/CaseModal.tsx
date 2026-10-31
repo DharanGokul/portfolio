@@ -64,9 +64,23 @@ export default function CaseModal({ project, onClose }: Props) {
 
             <div className="mt-10 pt-8 border-t border-dashed border-[#D9D9D6] flex flex-wrap items-center justify-between gap-5">
               <p className="text-[13.5px] text-[#6B6B6B] max-w-md">{project.stack.join(' · ')}</p>
-              <a href="#contact" onClick={onClose} className="pill pill-dark">
-                Work with me
-              </a>
+              <div className="flex flex-wrap gap-2">
+                {project.links?.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pill pill-light pill-outline !normal-case !tracking-normal !text-[14px]"
+                    aria-label={`Visit ${l.label} (opens in a new tab)`}
+                  >
+                    {project.links!.length > 1 ? `Visit ${l.label}` : 'Visit live site'} ↗
+                  </a>
+                ))}
+                <a href="#contact" onClick={onClose} className="pill pill-dark">
+                  Work with me
+                </a>
+              </div>
             </div>
           </div>
 

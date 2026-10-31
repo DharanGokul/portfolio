@@ -28,7 +28,15 @@ export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
                   innerClassName="h-[470px] sm:h-[540px] flex flex-col"
                 >
                   <div className="px-7 pt-20">
-                    <p className="label !text-[10.5px] text-white/65">{p.category}</p>
+                    <p className="label !text-[10.5px] text-white/65 flex items-center gap-2">
+                      {p.category}
+                      {p.links && (
+                        <span className="inline-flex items-center gap-1 text-white/90">
+                          <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+                          Live
+                        </span>
+                      )}
+                    </p>
                     <h3 className={`heading mt-3 ${p.title.length > 20 ? 'text-[1.45rem] sm:text-[1.6rem]' : 'text-[1.85rem] sm:text-[2.1rem]'}`}>{p.title}</h3>
                   </div>
 
