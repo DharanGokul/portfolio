@@ -265,6 +265,7 @@ export const PROJECTS: Project[] = [
     solution: 'Redesigned the full MADISON UI and fixed every failing breakpoint.',
     outcome: 'Reported UI errors dropped to zero post-launch.',
     stack: ['UI Redesign', 'Responsive Fixes', 'Cross-Browser QA'],
+    image: { src: '/images/madison-analytics.webp', alt: 'MADISON website: “Real-Time Analytics” section with a phone showing active users, page views and a map of user activity by location' },
     links: [{ label: 'MADISON', href: 'https://madisonave.tech/' }],
   },
   {
