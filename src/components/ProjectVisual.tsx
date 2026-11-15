@@ -209,6 +209,37 @@ function Sportizee() {
   );
 }
 
+function GlobalAces() {
+  return (
+    <Window className="absolute inset-4 sm:inset-5">
+      <div className="p-3 flex flex-col gap-3 h-full" aria-hidden="true">
+        <div className="flex items-center justify-between">
+          <Label>Global Aces</Label>
+          <div className="flex gap-2">
+            {['14px', '18px', '12px', '16px'].map((w, i) => (
+              <Bar key={i} w={w} className="bg-white/20" />
+            ))}
+          </div>
+        </div>
+        <div className="rounded-lg bg-white/[0.06] p-3 space-y-2">
+          <Bar w="55%" className="bg-white/60" />
+          <Bar w="38%" className="bg-white/25" />
+          <span className="block mt-2 rounded-full bg-white h-4 w-16" />
+        </div>
+        <div className="grid grid-cols-3 gap-2 flex-1">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="rounded-lg border border-white/10 p-2 space-y-1.5">
+              <span className="block w-4 h-4 rounded-md bg-white/20" />
+              <Bar w="70%" className="bg-white/30" />
+              <Bar w="50%" className="bg-white/15" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Window>
+  );
+}
+
 const VISUALS: Record<string, () => JSX.Element> = {
   integra: Integra,
   iams: Iams,
@@ -216,6 +247,7 @@ const VISUALS: Record<string, () => JSX.Element> = {
   ics: Ics,
   rigroutes: Rigroutes,
   exhale: Exhale,
+  globalaces: GlobalAces,
   sportizee: Sportizee,
 };
 
