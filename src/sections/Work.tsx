@@ -10,7 +10,7 @@ export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-12 gap-6 items-end" data-cine>
           <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">(02) Selected work</p>
           <SplitWords text="My Design" className="heading text-5xl sm:text-7xl md:col-span-6" />
-          <p className="md:col-span-3 text-[15px] text-[#6B6B6B] leading-snug">Eight of the 15+ products I’ve shipped end to end. Open any card for the full story.</p>
+          <p className="md:col-span-3 text-[15px] text-[#6B6B6B] leading-snug">Eight of the 15+ products I’ve shipped end to end — across accounting, fintech, mortgage lending, oil & gas and aviation. Open any card for the full story.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
