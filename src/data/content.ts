@@ -320,6 +320,7 @@ export const PROJECTS: Project[] = [
     solution: 'Built ExhaleLending with lead-capture forms and tuned assets and scripts against Lighthouse. Designed and built the Premiumsafetydocs WooCommerce + Stripe checkout.',
     outcome: 'ExhaleLending loads in under 2.5s on mobile; Premiumsafetydocs processed its first 50 transactions with zero support tickets.',
     stack: ['WordPress', 'WooCommerce', 'Stripe', 'Lead Capture', 'Lighthouse'],
+    image: { src: '/images/exhalelending-home.webp', position: '90% center', alt: 'ExhaleLending homepage: hero headline “Fostering Wealth and Dreams Through Homeownership” above Purchase, Refinance and Consultation service cards' },
     links: [{ label: 'ExhaleLending', href: 'https://exhalelending.com/' }, { label: 'Premiumsafetydocs', href: 'https://premiumsafetydocs.com/' }],
   },
   {

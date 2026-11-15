@@ -29,7 +29,7 @@ export default function CaseModal({ project, onClose }: Props) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
     >
-      <div className="pcard w-full max-w-3xl">
+      <div className="pcard relative w-full max-w-3xl">
         <div data-lenis-prevent className="pcard-inner has-tab bg-[#F7F7F5] text-[#0A0A0A] max-h-[88vh] overflow-y-auto">
           <div className="pcard-tab">
             {project.num} / {String(PROJECTS.length).padStart(2, '0')}
@@ -37,7 +37,10 @@ export default function CaseModal({ project, onClose }: Props) {
 
           <div className="px-6 sm:px-10 pt-20 sm:pt-24 pb-10">
             <p className="label text-[#6B6B6B]">{project.tag}</p>
-            <h3 id="case-modal-title" className="heading text-3xl sm:text-5xl mt-4 [overflow-wrap:anywhere]">
+            <h3
+              id="case-modal-title"
+              className={`heading ${Math.max(...project.fullTitle.split(/\s+/).map((w) => w.length)) > 12 ? 'text-[1.6rem]' : 'text-3xl'} sm:text-5xl mt-4 [overflow-wrap:anywhere]`}
+            >
               {project.fullTitle}
             </h3>
             <p className="mt-3 text-[15px] text-[#6B6B6B]">{project.role}</p>
@@ -132,15 +135,16 @@ export default function CaseModal({ project, onClose }: Props) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close case study"
-            className="absolute left-5 top-5 z-10 w-11 h-11 rounded-full bg-[#0A0A0A] text-white grid place-items-center text-sm hover:scale-105 transition-transform"
-          >
-            ✕
-          </button>
         </div>
+        {/* Outside the scrolling area so it stays in place while the case study scrolls */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close case study"
+          className="absolute left-[2.25rem] top-[2.25rem] z-20 w-11 h-11 rounded-full bg-[#0A0A0A] text-white grid place-items-center text-sm shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] ring-2 ring-[#F7F7F5] hover:scale-105 transition-transform"
+        >
+          ✕
+        </button>
       </div>
     </div>
   );
