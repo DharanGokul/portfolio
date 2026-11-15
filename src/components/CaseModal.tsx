@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { PROJECTS, type Project } from '../data/content';
 import ProjectVisual from './ProjectVisual';
+import Rich from './Rich';
 
 type Props = { project: Project | null; onClose: () => void };
 
@@ -61,6 +62,53 @@ export default function CaseModal({ project, onClose }: Props) {
                 </div>
               ))}
             </div>
+
+            {project.updates && (
+              <section className="mt-12 pt-10 border-t border-dashed border-[#D9D9D6]" aria-labelledby="case-updates-title">
+                <p id="case-updates-title" className="label text-[#6B6B6B]">{project.updates.label}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-[#0A0A0A]/85">
+                  <Rich text={project.updates.intro} />
+                </p>
+
+                <ol className="mt-8 space-y-4">
+                  {project.updates.items.map((u, i) => (
+                    <li key={u.title} className="rounded-2xl border border-dashed border-[#D9D9D6] bg-white p-5 sm:p-6">
+                      <p className="label text-[#6B6B6B]">{String(i + 1).padStart(2, '0')}</p>
+                      <h4 className="mt-2 text-[17px] font-semibold tracking-tight">{u.title}</h4>
+                      <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-[14px] leading-relaxed">
+                        <div>
+                          <dt className="label text-[#6B6B6B]">Before</dt>
+                          <dd className="mt-1 text-[#0A0A0A]/60">{u.before}</dd>
+                        </div>
+                        <div>
+                          <dt className="label text-[#6B6B6B]">After</dt>
+                          <dd className="mt-1 text-[#0A0A0A]/85">{u.after}</dd>
+                        </div>
+                        <div>
+                          <dt className="label text-[#6B6B6B]">Impact</dt>
+                          <dd className="mt-1 font-medium text-[#0A0A0A]">{u.impact}</dd>
+                        </div>
+                      </dl>
+                    </li>
+                  ))}
+                </ol>
+
+                {project.updates.principles && (
+                  <div className="mt-10 grid grid-cols-1 sm:grid-cols-4 gap-2 sm:gap-6">
+                    <p className="label text-[#6B6B6B] pt-1">Rules applied everywhere</p>
+                    <ul className="sm:col-span-3 space-y-2 text-[14.5px] leading-relaxed text-[#0A0A0A]/85 list-disc pl-5">
+                      {project.updates.principles.map((p) => (
+                        <li key={p}>
+                          <Rich text={p} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {project.updates.note && <p className="mt-8 text-[12.5px] text-[#6B6B6B]">{project.updates.note}</p>}
+              </section>
+            )}
 
             <div className="mt-10 pt-8 border-t border-dashed border-[#D9D9D6] flex flex-wrap items-center justify-between gap-5">
               <p className="text-[13.5px] text-[#6B6B6B] max-w-md">{project.stack.join(' · ')}</p>

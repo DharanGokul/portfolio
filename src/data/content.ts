@@ -117,6 +117,14 @@ export type Project = {
   stack: string[];
   // Live product links shown in the case study
   links?: { label: string; href: string }[];
+  // Optional before → after feature updates shown in the case study
+  updates?: {
+    label: string;
+    intro: string;
+    items: { title: string; before: string; after: string; impact: string }[];
+    principles?: string[];
+    note?: string;
+  };
 };
 
 export const PROJECTS: Project[] = [
@@ -132,7 +140,7 @@ export const PROJECTS: Project[] = [
     tag: 'Mar 2024 — Present · IGS AI Automation and AI India Pvt Ltd',
     fullTitle: 'Integra Balance AI',
     role: 'Product Designer (UI/UX & Front-End)',
-    metrics: ['~20% faster initial load', '~40% fewer revision cycles', '3 critical bottlenecks fixed pre-launch', '4 browsers verified'],
+    metrics: ['~20% faster initial load', '~40% fewer revision cycles', '3 critical bottlenecks fixed pre-launch', '4 browsers verified', '8 modules → 1 work queue (2.0)', '17+ doc statuses → 5 stages + 4 flags'],
     problem:
       'Accounting firms needed to review AI-driven transaction categorisation, bank reconciliation and document data extraction — dense, high-stakes data that automated results alone could not make trustworthy.',
     solution:
@@ -141,6 +149,84 @@ export const PROJECTS: Project[] = [
       'Uncovered and resolved 3 critical workflow bottlenecks before release, cut designer-to-developer revision cycles by ~40%, reduced initial page load by ~20%, and launched with zero reported layout or accessibility bugs.',
     stack: ['User Research', 'Usability Testing', 'Figma Design System', 'HTML5 / CSS3', 'Bootstrap 5', 'JavaScript', 'WCAG'],
     links: [{ label: 'Integra Balance AI', href: 'https://app.integrabalance.ai' }],
+    updates: {
+      label: 'Integra Balance AI 2.0 · Before → After',
+      intro:
+        'The biggest change in the 2.0 redesign: moving staff from **eight separate modules to one prioritised work queue**, plus platform-correct wording, honest automation copy and numbers you can click into.',
+      items: [
+        {
+          title: 'One work queue instead of eight modules',
+          before: 'Staff switched between Categorisation, Recon, Statements, Invoices, Bills, Credit notes, Checks, Chat and Tasks to find work.',
+          after: 'One “Up next” queue sorted by severity, with platform badges and keyboard review.',
+          impact: 'Fewer context switches — close status for 40 clients goes from ~200 module checks to 1 screen (estimate).',
+        },
+        {
+          title: 'Platform-correct status words',
+          before: 'QBD showed “Synced” / “Disconnected”; Xero clients showed “Not started” for reconciliation.',
+          after: 'QBD uses “Manual fetch” / “Fetch overdue”; “Not started” is never shown for Xero.',
+          impact: 'Removes false alarms and wrong reads for every role.',
+        },
+        {
+          title: 'Auto-approval rules disclose consequences',
+          before: 'Rules approved silently, with no visible source.',
+          after: '“Save as bank rule” sits above Submit and states that future matches post without review; an AI flag always shows On / Warning / Off.',
+          impact: 'Lower risk of unreviewed postings and a clearer audit trail.',
+        },
+        {
+          title: 'Simpler document statuses',
+          before: '17–25+ production statuses across Invoices, Bills, Credit notes and Checks.',
+          after: '5 stages (Reading, To check, To code, Posting, Posted) + 4 flags (Can’t read, Needs client, Post failed, Invalid). Approve stays disabled until the source is seen.',
+          impact: 'Staff know the next action at a glance; 6 message patterns replace 15 errors.',
+        },
+        {
+          title: 'Reconciliation reminders reach the right person',
+          before: 'Every client got statement emails on a “3 days after last recon” rule.',
+          after: 'Statement provider set per bank account; due = period end + bank lag; escalation at +3 / +7 / +10 days; white-label clients get “Notify” emails in the firm’s brand.',
+          impact: 'Fewer wrong or early reminders.',
+        },
+        {
+          title: 'Tasks, Instructions & Questions in one Notebook drawer',
+          before: 'Separate pages — staff lost context while categorising.',
+          after: 'A push drawer beside the Work page; Daily / Monthly / Quarterly / Annual tasks weighted so compliance work ranks higher.',
+          impact: 'Instructions stay visible while working; deadlines are less likely to slip.',
+        },
+        {
+          title: 'Client portal shows everything pending in one place',
+          before: 'Five item types in separate sections that disappeared when empty.',
+          after: '“Needs your attention” grouped by type, age-coloured, with a reply confirmation and an “All caught up” state.',
+          impact: 'Fewer missed client answers.',
+        },
+        {
+          title: 'Documents can be reclassified safely',
+          before: 'Wrong-type files in “Others” had to be downloaded, deleted and re-uploaded.',
+          after: 'Single and bulk move, a review-and-revert list, and a duplicate check (hash + fields) before OCR.',
+          impact: 'Less rework and fewer duplicate bills.',
+        },
+        {
+          title: 'Every number is trustworthy and clickable',
+          before: 'Display-only counts, “N/A” cells and contradicting KPI cards; Firm Admin and Staff saw the same view.',
+          after: 'Every count has an age and a drill-down to the clients behind it, with a role-aware default dashboard.',
+          impact: 'Managers act on the dashboard instead of re-checking it.',
+        },
+        {
+          title: 'Bank statements, chat & notifications',
+          before: 'Folder navigation (5 clicks) filed by upload date; sender-based chat; one generic, amber notification style.',
+          after: 'Account × month coverage grid with a 5-step guided upload; Internal / External chat tabs; actor + action notification rows and a calm violet info banner.',
+          impact: 'Missing months are visible, it’s clear who is blocking, and messaging is calmer.',
+        },
+      ],
+      principles: [
+        '**Platform changes words, not layout** — QBO/Xero sync continuously; QBD needs a manual fetch.',
+        '**Colour = severity** — red / amber / green for risk; done items fade to grey.',
+        '**Dollars before counts** — variance (“wrong”) outranks item counts (“behind”).',
+        '**Every number has an age and a drill-down.**',
+        '**No source, no sign-off** — Approve stays disabled until the document is seen.',
+        '**Honest automation copy** — say when something posts without review.',
+        '**Brand-safe badges** — plain platform names, no QuickBooks green or Xero blue.',
+        '**Accessibility** — greys and status colours audited against WCAG AA 4.5:1.',
+      ],
+      note: 'Design changes delivered as prototypes, canvases and specs; impact figures are expected, not yet measured.',
+    },
   },
   {
     id: 'iams',
