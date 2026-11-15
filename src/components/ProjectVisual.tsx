@@ -251,7 +251,7 @@ const VISUALS: Record<string, () => JSX.Element> = {
   sportizee: Sportizee,
 };
 
-type Props = { id: string; title: string; image?: { src: string; alt: string } };
+type Props = { id: string; title: string; image?: { src: string; alt: string; position?: string } };
 
 export default function ProjectVisual({ id, title, image }: Props) {
   if (image) {
@@ -261,7 +261,8 @@ export default function ProjectVisual({ id, title, image }: Props) {
         alt={image.alt}
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-left"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ objectPosition: image.position ?? 'center' }}
       />
     );
   }

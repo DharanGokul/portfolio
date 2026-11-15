@@ -116,7 +116,7 @@ export type Project = {
   outcome: string;
   stack: string[];
   // Optional real screenshot shown on the card and in the case study (instead of the drawn visual)
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; position?: string };
   // Live product links shown in the case study
   links?: { label: string; href: string }[];
   // Optional before → after feature updates shown in the case study
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
     outcome:
       'Uncovered and resolved 3 critical workflow bottlenecks before release, cut designer-to-developer revision cycles by ~40%, reduced initial page load by ~20%, and launched with zero reported layout or accessibility bugs.',
     stack: ['User Research', 'Usability Testing', 'Figma Design System', 'HTML5 / CSS3', 'Bootstrap 5', 'JavaScript', 'WCAG'],
-    image: { src: '/images/integra-login.webp', alt: 'Integra Balance AI login screen: purple brand panel with the headline “Put your client’s bookkeeping on Autopilot” beside the sign-in form' },
+    image: { src: '/images/integra-login.webp', position: 'left center', alt: 'Integra Balance AI login screen: purple brand panel with the headline “Put your client’s bookkeeping on Autopilot” beside the sign-in form' },
     links: [{ label: 'Integra Balance AI', href: 'https://app.integrabalance.ai' }],
     updates: {
       label: 'Integra Balance AI 2.0 · Before → After',
@@ -300,6 +300,7 @@ export const PROJECTS: Project[] = [
     solution: 'Built one shared Figma design language across the marketing funnel and the internal app so both products could be designed and reviewed in parallel.',
     outcome: 'Delivered both the marketing site and the internal web app within the same project timeline.',
     stack: ['Web App UI', 'Marketing Website', 'Figma Components', 'Responsive Design'],
+    image: { src: '/images/rigroutes-home.webp', alt: 'Rigroutes homepage: oil rig at sunrise behind the headline “Built for Oilfield Route Safety”' },
     links: [{ label: 'Rigroutes', href: 'https://rigroutes.com/' }],
   },
   {
@@ -323,19 +324,20 @@ export const PROJECTS: Project[] = [
   {
     id: 'globalaces',
     num: '07',
-    category: 'Website · WordPress',
+    category: 'Aviation · WordPress',
     title: 'Global Aces',
-    subtitle: 'Company website — design + WordPress build',
-    summary: 'Designed the Global Aces company website and built it on WordPress, from page layouts and visual design to a responsive, editable site.',
+    subtitle: 'Aircraft TC & STC validation company website',
+    summary: 'Designed and built the Global Aces website on WordPress — a clear, credible home for a company that validates aircraft Type Certificates (TC) and Supplemental Type Certificates (STC).',
     chips: ['Website design', 'WordPress build'],
     tag: 'Selected project · Website design',
-    fullTitle: 'Global Aces — Company Website',
+    fullTitle: 'Global Aces — Aviation Certification Website',
     role: 'UI/UX & Web Designer, WordPress Developer',
-    metrics: ['Website designed end to end', 'Built on WordPress', 'Responsive across devices'],
-    problem: 'Global Aces needed a professional company website that presents its business clearly and that the team can keep up to date without a developer.',
-    solution: 'Designed the site’s page layouts and visual style, then built it on WordPress so every page is responsive and content can be edited from the CMS.',
-    outcome: 'A live, responsive Global Aces website on WordPress that the team manages themselves.',
+    metrics: ['Website designed end to end', 'Built on WordPress', 'Who we are · What we do · News · Contact'],
+    problem: 'Global Aces, which positions itself as the global leader in aircraft TC and STC validations, needed a website that explains a highly technical service simply and earns trust with aviation clients.',
+    solution: 'Designed a full-bleed aviation hero (“Ready to Take-off?”) with two clear paths — Who we are and What we do — and a simple navigation across Home, Who we are, What we do, News and Contact, then built it on WordPress so the team can publish news and update pages themselves.',
+    outcome: 'A live WordPress site that presents Global Aces’ certification services clearly, with content the team manages without a developer.',
     stack: ['Web Design', 'WordPress', 'Responsive Design', 'CMS Setup'],
+    image: { src: '/images/global-aces-home.webp', alt: 'Global Aces homepage: aircraft on a runway at sunset under the headline “The global leader of aircraft TC and STC validations”' },
     links: [{ label: 'Global Aces', href: 'https://global-aces.com/' }],
   },
   {
