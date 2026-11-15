@@ -115,6 +115,8 @@ export type Project = {
   solution: string;
   outcome: string;
   stack: string[];
+  // Optional real screenshot shown on the card and in the case study (instead of the drawn visual)
+  image?: { src: string; alt: string };
   // Live product links shown in the case study
   links?: { label: string; href: string }[];
   // Optional before → after feature updates shown in the case study
@@ -148,6 +150,7 @@ export const PROJECTS: Project[] = [
     outcome:
       'Uncovered and resolved 3 critical workflow bottlenecks before release, cut designer-to-developer revision cycles by ~40%, reduced initial page load by ~20%, and launched with zero reported layout or accessibility bugs.',
     stack: ['User Research', 'Usability Testing', 'Figma Design System', 'HTML5 / CSS3', 'Bootstrap 5', 'JavaScript', 'WCAG'],
+    image: { src: '/images/integra-login.webp', alt: 'Integra Balance AI login screen: purple brand panel with the headline “Put your client’s bookkeeping on Autopilot” beside the sign-in form' },
     links: [{ label: 'Integra Balance AI', href: 'https://app.integrabalance.ai' }],
     updates: {
       label: 'Integra Balance AI 2.0 · Before → After',

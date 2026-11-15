@@ -251,7 +251,20 @@ const VISUALS: Record<string, () => JSX.Element> = {
   sportizee: Sportizee,
 };
 
-export default function ProjectVisual({ id, title }: { id: string; title: string }) {
+type Props = { id: string; title: string; image?: { src: string; alt: string } };
+
+export default function ProjectVisual({ id, title, image }: Props) {
+  if (image) {
+    return (
+      <img
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-left"
+      />
+    );
+  }
   const V = VISUALS[id];
   return (
     <div role="img" aria-label={`${title} interface preview`} className="absolute inset-0 bg-[radial-gradient(120%_90%_at_80%_0%,#2a2a2a_0%,#0d0d0d_60%)]">

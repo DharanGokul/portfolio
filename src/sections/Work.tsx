@@ -42,7 +42,7 @@ export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
 
                   <div className="relative mx-7 mt-6 flex-1 min-h-0 rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] bg-[#111]">
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
-                      <ProjectVisual id={p.id} title={p.title} />
+                      <ProjectVisual id={p.id} title={p.title} image={p.image} />
                     </div>
                   </div>
                   <p className="px-7 pt-4 text-[13.5px] leading-snug text-white/85">{p.subtitle}</p>

@@ -43,7 +43,7 @@ export default function CaseModal({ project, onClose }: Props) {
             <p className="mt-3 text-[15px] text-[#6B6B6B]">{project.role}</p>
 
             <div className="relative mt-8 h-56 sm:h-72 rounded-2xl overflow-hidden bg-[#0A0A0A]">
-              <ProjectVisual id={project.id} title={project.title} />
+              <ProjectVisual id={project.id} title={project.title} image={project.image} />
             </div>
 
             <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-dashed border-[#D9D9D6]">
