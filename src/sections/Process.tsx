@@ -1,4 +1,4 @@
-import { PROCESS } from '../data/content';
+import { PROCESS, sectionNo } from '../data/content';
 import PhoneCard from '../components/PhoneCard';
 import SplitWords from '../components/SplitWords';
 
@@ -8,13 +8,13 @@ export default function Process() {
     <section id="process" className="bg-[#F4F4F2] py-24 sm:py-32 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5" data-cine>
-          <p className="label text-[#6B6B6B]">(04) Process</p>
+          <p className="label text-[#6B6B6B]">{sectionNo('process')} Process</p>
           <SplitWords text={'Simple\nWorkflow'} className="heading text-5xl sm:text-7xl mt-6" />
           <p className="mt-6 text-[15px] text-[#6B6B6B] leading-relaxed max-w-sm">
             The same four steps whether it’s a two-week sprint or a full product — so you always know what happens next.
           </p>
           <a href="#contact" className="pill pill-dark mt-8">
-            Start a project
+            Hire me
           </a>
         </div>
 

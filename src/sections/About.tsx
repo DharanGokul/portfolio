@@ -25,14 +25,14 @@ export default function About() {
                 data-parallax="14"
                 className="absolute inset-x-0 -top-[8%] w-full h-[116%] object-cover object-[50%_16%] mix-blend-multiply"
               />
-              <div className="absolute right-6 bottom-4 flex items-center gap-3">
-                <a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition-transform hover:scale-110">
+              <div className="absolute right-3 bottom-1 flex items-center">
+                <a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 transition-transform hover:scale-110">
                   <LinkedInIcon />
                 </a>
-                <a href={PROFILE.websiteHref} target="_blank" rel="noopener noreferrer" aria-label="Website" className="transition-transform hover:scale-110">
+                <a href={PROFILE.websiteHref} target="_blank" rel="noopener noreferrer" aria-label="Website" className="p-3 transition-transform hover:scale-110">
                   <GlobeIcon />
                 </a>
-                <a href={`mailto:${PROFILE.email}`} aria-label="Email" className="transition-transform hover:scale-110">
+                <a href={`mailto:${PROFILE.email}`} aria-label="Email" className="p-3 transition-transform hover:scale-110">
                   <MailIcon />
                 </a>
               </div>

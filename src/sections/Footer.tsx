@@ -12,12 +12,12 @@ export default function Footer() {
           </p>
           <p>{NAV_ITEMS.slice(0, 4).map((n) => n.label).join('\n')}</p>
           <p>{NAV_ITEMS.slice(4).map((n) => n.label).join('\n')}</p>
-          <p className="md:text-right">
-            <a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
+          {/* Each link gets a full 44px-tall tap target; the text stays the same size */}
+          <p className="md:text-right flex flex-col items-start md:items-end -mt-[14.5px]">
+            <a href={PROFILE.linkedinHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] min-w-[44px] hover:underline">
               LinkedIn
             </a>
-            {'\n'}
-            <a href={`mailto:${PROFILE.email}`} className="hover:underline">
+            <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center min-h-[44px] min-w-[44px] hover:underline">
               Email
             </a>
           </p>

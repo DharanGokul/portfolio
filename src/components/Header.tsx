@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/content';
 
-type Props = { activeSection: string; onRequestResume: () => void };
+// Every résumé button is a plain link to the PDF: one click downloads it.
+const resumeLink = { href: PROFILE.resume, download: PROFILE.resumeFile, target: '_blank', rel: 'noopener' } as const;
 
-export default function Header({ activeSection, onRequestResume }: Props) {
+export default function Header({ activeSection }: { activeSection: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
@@ -17,9 +18,9 @@ export default function Header({ activeSection, onRequestResume }: Props) {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-300 ${scrolled || open ? 'shadow-[0_6px_24px_-12px_rgba(0,0,0,0.18)]' : 'shadow-[0_2px_12px_-8px_rgba(0,0,0,0.12)]'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        <a href="#hero" className="leading-tight text-[#0A0A0A]" aria-label={`${PROFILE.name} — home`}>
-          <span className="block font-['Josefin_Sans',Poppins,sans-serif] font-semibold text-[17px] tracking-tight">{PROFILE.wordmark}</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
+        <a href="#hero" className="min-w-0 leading-tight text-[#0A0A0A] py-3" aria-label={`${PROFILE.name} — home`}>
+          <span className="block truncate font-['Josefin_Sans',Poppins,sans-serif] font-semibold text-[15px] sm:text-[17px] tracking-tight">{PROFILE.wordmark}</span>
         </a>
 
         <nav className="hidden xl:flex items-center gap-7" aria-label="Sections">
@@ -35,14 +36,17 @@ export default function Header({ activeSection, onRequestResume }: Props) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onRequestResume}
-            className="hidden sm:inline-flex text-[14px] font-medium px-5 py-2.5 rounded-full border border-[#0A0A0A]/15 hover:border-[#0A0A0A] transition-all duration-300 hover:scale-[1.04]"
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Compact résumé button for phones */}
+          <a {...resumeLink} className="sm:hidden pill pill-light pill-outline h-11 !py-0 !px-3.5 !text-[11px] !tracking-[0.04em] border-[#0A0A0A]/20">
+            Resume ↓
+          </a>
+          <a
+            {...resumeLink}
+            className="hidden sm:inline-flex items-center text-[14px] font-medium px-5 py-2.5 rounded-full border border-[#0A0A0A]/15 hover:border-[#0A0A0A] transition-all duration-300 hover:scale-[1.04]"
           >
-            Resume
-          </button>
+            Resume ↓
+          </a>
           <a href="#contact" className="pill pill-dark !py-3 !px-5 !text-[11px] hidden sm:inline-flex">
             Hire me
           </a>
@@ -51,7 +55,7 @@ export default function Header({ activeSection, onRequestResume }: Props) {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="xl:hidden pill pill-dark !py-3 !px-5 !text-[11px]"
+            className="xl:hidden pill pill-dark h-11 !py-0 !px-4 sm:!px-5 !text-[11px]"
           >
             {open ? 'Close' : 'Menu'}
           </button>
@@ -68,16 +72,9 @@ export default function Header({ activeSection, onRequestResume }: Props) {
               </a>
             ))}
             <div className="flex flex-wrap gap-2 pt-5">
-              <button
-                type="button"
-                onClick={() => {
-                  close();
-                  onRequestResume();
-                }}
-                className="pill pill-light pill-outline"
-              >
-                Resume
-              </button>
+              <a {...resumeLink} onClick={close} className="pill pill-light pill-outline">
+                Download résumé ↓
+              </a>
               <a href="#contact" onClick={close} className="pill pill-dark">
                 Hire me
               </a>

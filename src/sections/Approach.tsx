@@ -1,4 +1,4 @@
-import { PRINCIPLES, PROFILE, type Principle } from '../data/content';
+import { PRINCIPLES, PROFILE, type Principle, sectionNo } from '../data/content';
 import PhoneCard from '../components/PhoneCard';
 import Carousel from '../components/Carousel';
 import ChromeSpheres from '../components/ChromeSpheres';
@@ -47,7 +47,7 @@ export default function Approach() {
   return (
     <section id="approach" className="bg-[#F4F4F2] py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-12 gap-6 items-end" data-cine>
-        <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">(01) Approach</p>
+        <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">{sectionNo('approach')} Approach</p>
         <SplitWords text={'How I work,\nin three cards.'} className="heading text-5xl sm:text-7xl md:col-span-9" />
       </div>
 

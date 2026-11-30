@@ -100,7 +100,7 @@ export default function Carousel({ children, label, slideClassName = 'w-[86vw] s
         ))}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div className="flex items-center gap-2.5 text-[#0A0A0A]">
+        <div className="flex items-center -ml-[17.5px] text-[#0A0A0A]">
           {slides.map((_, i) => (
             <button key={i} type="button" className="dot" aria-current={i === index} aria-label={`Go to slide ${i + 1}`} onClick={() => go(i)} />
           ))}

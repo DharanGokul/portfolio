@@ -18,11 +18,11 @@ interfaces (`ProjectVisual`) and B&W photography.
 ## Structure
 ```
 src/
-  App.tsx                       page state: scroll-spy, case modal, résumé request, contact message
+  App.tsx                       page state: scroll-spy, case modal, contact message
   data/content.ts               ALL copy (profile, poster notes, projects, impact, process, services, career…)
   hooks/useCinematicScroll.ts   smooth scroll, depth reveals, hero parallax, letterbox/vignette
-  lib/sendForm.ts               emails contact + résumé-request submissions
-  components/                   PhoneCard, Carousel, ChromeSpheres, Header, Loader, CaseModal, ResumeRequest, Icons…
+  lib/sendForm.ts               posts the contact form to Netlify Forms
+  components/                   PhoneCard, Carousel, ChromeSpheres, Header, Loader, CaseModal, Icons…
   sections/                     Hero, About, Approach, Work, Impact, Process, Services, Experience, Contact, Footer
 public/
   images/dharan-portrait.webp, dharan-full.webp   B&W editorial crops of the studio photo
@@ -31,15 +31,20 @@ public/
 To update text, edit `src/data/content.ts`; `**bold**` and `*italic*` markers are supported.
 The wordmark lives in `PROFILE.wordmark`.
 
-## Forms
-Every form is emailed — nothing is downloadable. The résumé (which contains a phone number) is **not** on the site:
-visitors request it, the request lands in the inbox, and Dharan replies with the PDF personally.
+## Résumé
+`public/Dharan_Gokul_R_Resume.pdf` is linked from every Resume button (header, mobile menu, hero, Career) as a direct
+download. To update it, replace that file with a new PDF of the same name.
 
-### Setup (one time)
-Forms are delivered by [FormSubmit](https://formsubmit.co) to the email in `src/data/content.ts` — no account needed.
-The **first** submission from the live site sends an activation email to that inbox: click **Activate Form**, and every later
-contact message and résumé request arrives as an email. To use Formspree instead, create a form there and add
-`VITE_FORM_ENDPOINT=https://formspree.io/f/<your-form-id>` to a `.env` file (and to your host's environment variables).
+## Contact form (Netlify Forms)
+The contact form is a Netlify Form named `contact` (fields: name, email, topic, message, honeypot `bot-field`).
+React posts it URL-encoded to `/`; a hidden static copy in `index.html` lets Netlify detect it at build time.
+Keep the two in sync if you add fields. One-time setup in the Netlify dashboard:
+**Project configuration → Forms → Enable form detection**, redeploy, then add an email notification under
+**Forms → Form notifications** so messages land in your inbox.
+
+## Services section
+Hidden while job-hunting: set `SHOW_SERVICES = true` in `src/data/content.ts` to bring back the section and its nav item
+(section numbers update automatically).
 
 ## Quick Start
 ```bash

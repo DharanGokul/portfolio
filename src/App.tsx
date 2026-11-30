@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { TRACKED_SECTIONS, type Project } from './data/content';
+import { SHOW_SERVICES, TRACKED_SECTIONS, type Project } from './data/content';
 import { useCinematicScroll } from './hooks/useCinematicScroll';
 import { useGsapScene } from './hooks/useGsapScene';
 import CinemaOverlay from './components/CinemaOverlay';
@@ -7,7 +7,6 @@ import Loader from './components/Loader';
 import Header from './components/Header';
 import CaseModal from './components/CaseModal';
 import Toast from './components/Toast';
-import ResumeRequest from './components/ResumeRequest';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Approach from './sections/Approach';
@@ -25,12 +24,11 @@ export default function App() {
   const [started, setStarted] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [project, setProject] = useState<Project | null>(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [toast, setToast] = useState({ text: '', visible: false });
   const toastTimer = useRef<number>();
 
-  const { lenisRef } = useCinematicScroll(started, project !== null || resumeOpen);
+  const { lenisRef } = useCinematicScroll(started, project !== null);
   useGsapScene(started);
 
   const showToast = useCallback((text: string) => {
@@ -90,10 +88,6 @@ export default function App() {
   };
 
   const closeModal = useCallback(() => setProject(null), []);
-  const closeResume = useCallback(() => setResumeOpen(false), []);
-
-  // The résumé is only ever sent by email: every button opens the request form.
-  const requestResume = () => setResumeOpen(true);
 
   return (
     <>
@@ -102,9 +96,8 @@ export default function App() {
       <Loader onDone={() => setStarted(true)} />
 
       <CaseModal project={project} onClose={closeModal} />
-      <ResumeRequest open={resumeOpen} onClose={closeResume} />
 
-      <Header activeSection={activeSection} onRequestResume={requestResume} />
+      <Header activeSection={activeSection} />
 
       <main>
         <Hero />
@@ -113,8 +106,8 @@ export default function App() {
         <Work onOpen={setProject} />
         <Impact />
         <Process />
-        <Services onBook={book} />
-        <Experience onRequestResume={requestResume} />
+        {SHOW_SERVICES && <Services onBook={book} />}
+        <Experience />
         <Contact message={message} onMessageChange={setMessage} />
       </main>
       <Footer />

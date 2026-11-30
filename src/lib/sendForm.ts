@@ -1,29 +1,20 @@
-import { PROFILE } from '../data/content';
-
 /*
- * Delivers form submissions to the inbox.
- * Default: FormSubmit (no account needed) — the very first submission sends a one-time
- * activation email to PROFILE.email; click it and every later message is delivered.
- * To use Formspree or another JSON form backend instead, set VITE_FORM_ENDPOINT
- * (e.g. https://formspree.io/f/yourFormId) in a .env file.
+ * Submits a Netlify Form from the SPA.
+ * Netlify only accepts forms it found at build time, so index.html carries a static hidden copy of
+ * every form (same name and field names). Here we POST URL-encoded data to "/" with `form-name`,
+ * as described in Netlify's "Forms in JavaScript-rendered apps" docs.
+ * Submissions appear in the Netlify dashboard (Forms) and can be emailed via a form notification.
  */
-const ENDPOINT: string = import.meta.env.VITE_FORM_ENDPOINT || `https://formsubmit.co/ajax/${PROFILE.email}`;
-
 export type SendResult = { ok: boolean; reason?: string };
 
-export async function sendForm(fields: Record<string, string>): Promise<SendResult> {
+export async function sendNetlifyForm(formName: string, fields: Record<string, string>): Promise<SendResult> {
   try {
-    const res = await fetch(ENDPOINT, {
+    const res = await fetch('/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ _template: 'table', _captcha: 'false', ...fields }),
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ 'form-name': formName, ...fields }).toString(),
     });
-    const data = await res.json().catch(() => ({}));
-    // FormSubmit answers 200 with success:"false" (e.g. before activation); Formspree uses HTTP errors.
-    if (!res.ok || data.success === 'false' || data.success === false) {
-      return { ok: false, reason: data.message || data.error || `Request failed (${res.status})` };
-    }
-    return { ok: true };
+    return res.ok ? { ok: true } : { ok: false, reason: `Request failed (${res.status})` };
   } catch {
     return { ok: false, reason: 'Network error' };
   }

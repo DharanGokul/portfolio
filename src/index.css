@@ -149,18 +149,57 @@
     bottom: calc(var(--tab-r) * -1);
   }
 
-  /* Carousel dots */
+  /* Carousel dots: a 44×44 tap target with the 9px dot drawn in its centre */
   .dot {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin: -17px 0;
+    flex-shrink: 0;
+  }
+  .dot::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
     width: 9px;
     height: 9px;
+    margin: -4.5px 0 0 -4.5px;
     border-radius: 9999px;
     background: currentColor;
     opacity: 0.35;
     transition: opacity 0.3s, transform 0.3s;
   }
-  .dot[aria-current='true'] {
+  .dot[aria-current='true']::before {
     opacity: 1;
     transform: scale(1.15);
+  }
+
+  /* Invisible hit area that grows a small link/icon to at least 44×44 without changing how it looks */
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Hero role statement: takes the size the wordmark used to have */
+  .hero-headline {
+    font-size: calc((100vw - 2rem) / 7.4);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  @media (min-width: 768px) {
+    .hero-headline {
+      font-size: min(calc((75vw - 1rem) / 9.4), 13.5vh, 9.5rem);
+    }
   }
 
   /* Grainy rock-like dark texture, no photo required */

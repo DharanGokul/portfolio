@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { STORE } from '../data/content';
+import { STORE, sectionNo } from '../data/content';
 import Rich from '../components/Rich';
 import SplitWords from '../components/SplitWords';
 
@@ -11,7 +11,7 @@ export default function Services({ onBook }: { onBook: (prefill: string) => void
     <section id="services" className="bg-[#F4F4F2] py-24 sm:py-32 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-12 gap-6 items-end" data-cine>
-          <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">(05) {STORE.label}</p>
+          <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">{sectionNo('services')} {STORE.label}</p>
           <SplitWords text={STORE.title} className="heading text-5xl sm:text-7xl md:col-span-9 max-w-4xl" />
         </div>
 

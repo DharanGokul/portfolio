@@ -13,9 +13,22 @@ export const PROFILE = {
   linkedinHref: 'https://linkedin.com/in/dharangokul',
   website: 'dharangokuldesigner.netlify.app',
   websiteHref: 'https://dharangokuldesigner.netlify.app',
+  // Direct download, served from /public
+  resume: '/Dharan_Gokul_R_Resume.pdf',
+  resumeFile: 'Dharan_Gokul_R_Resume.pdf',
 };
 
-export const NAV_ITEMS = [
+// Job-search mode: the Services / pricing section stays in the code but is hidden. Set to true to bring it back.
+export const SHOW_SERVICES = false;
+
+export const HERO = {
+  headline: 'Designs that ship as code.',
+  subline: 'Senior Product Designer for AI & SaaS. I take products from user research to Figma to production React/HTML, with no handoff drift.',
+  chips: ['5+ yrs', '15+ products shipped', '~40% fewer revision cycles'],
+  availability: 'Coimbatore, India · Open to Bengaluru, Chennai & remote · Available in 15 days',
+};
+
+const ALL_NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'approach', label: 'Approach' },
   { id: 'work', label: 'Work' },
@@ -25,18 +38,26 @@ export const NAV_ITEMS = [
   { id: 'experience', label: 'Career' },
 ];
 
+export const NAV_ITEMS = ALL_NAV_ITEMS.filter((n) => SHOW_SERVICES || n.id !== 'services');
+
 export const TRACKED_SECTIONS = ['hero', ...NAV_ITEMS.map((n) => n.id), 'contact'];
+
+// "(NN) Label" eyebrow for a section, numbered from its place in the nav so hidden sections never leave a gap.
+export const sectionNo = (id: string) => {
+  const shown = NAV_ITEMS.findIndex((n) => n.id === id);
+  const i = id === 'contact' ? NAV_ITEMS.length : shown >= 0 ? shown : ALL_NAV_ITEMS.findIndex((n) => n.id === id);
+  return `(${String(i).padStart(2, '0')})`;
+};
 
 // Hero poster: small uppercase notes placed on a Swiss grid around the wordmark.
 export const POSTER = {
   est: 'EST. 2021',
   sign: 'WITH CARE',
   under: ['PRODUCT', 'AI & SAAS UX', 'DESIGN ENGINEER'],
-  handle: [PROFILE.wordmark.toUpperCase(), 'LINKEDIN.COM/IN/DHARANGOKUL'],
   notes: {
     topLeft: 'SENIOR PRODUCT\nDESIGNER.\nAI & SAAS UX,\nFIGMA SYSTEMS AND\nPRODUCTION FRONT-END.',
     topRight: 'AT THE INTERSECTION\nOF PEOPLE, AI\nAND CODE.\nI DESIGN WORKFLOWS\nUSERS CAN TRUST.',
-    corner: 'COIMBATORE, INDIA.\nAVAILABLE NOW.',
+    corner: 'COIMBATORE, INDIA.\nAVAILABLE IN 15 DAYS.',
     bottomLeft: 'EVERY PROJECT\nIS A COLLABORATION.\nI DIVE INTO HOW YOUR\nUSERS WORK, TURNING\nIDEAS INTO INTERFACES\nTHAT SHIP, SCALE\nAND MEAN SOMETHING.',
     bottomRight: 'PRODUCTS THAT\nSHIP, NOT JUST\nMOCKUPS.',
   },
@@ -49,8 +70,9 @@ export const DEFINITION = {
 
 export const PROFILE_CARD = {
   bio: [
-    '**Dharan Gokul R** is a Product Designer with 5+ years designing and shipping AI-powered SaaS, fintech and enterprise products.',
-    'Sole designer on an AI & automation bookkeeping platform, I own the full cycle — user research, Figma prototyping and production front-end code. A design engineer who uses **Claude AI to prototype in code** and iterate faster, I design **human-AI workflows users can review, correct and trust**. Shipped 15+ products and cut revision cycles by ~40%.',
+    'For the last 2.5 years I’ve been the only designer at an AI bookkeeping platform for accounting firms. That means I own all of it: talking to accountants, mapping how they actually work, building the design system, and writing the front-end myself.',
+    'Most of my work sits where automation meets people. The AI sorts transactions, matches bank records and reads documents; I design the moments where a person checks that work, fixes it and moves on, quickly and without second-guessing.',
+    'Before this, I spent 2.5 years at a digital agency leading design on 15+ client products and mentoring two junior designers. I use Claude to prototype in code, so ideas get tested in the browser, not just in Figma.',
   ],
   facts: ['Senior Product Designer', 'Design Engineer', 'Google UX Certified'],
 };
@@ -150,7 +172,6 @@ export const PROJECTS: Project[] = [
     outcome:
       'Uncovered and resolved 3 critical workflow bottlenecks before release, cut designer-to-developer revision cycles by ~40%, reduced initial page load by ~20%, and launched with zero reported layout or accessibility bugs.',
     stack: ['User Research', 'Usability Testing', 'Figma Design System', 'HTML5 / CSS3', 'Bootstrap 5', 'JavaScript', 'WCAG'],
-    image: { src: '/images/integra-login.webp', position: 'left center', alt: 'Integra Balance AI login screen: purple brand panel with the headline “Put your client’s bookkeeping on Autopilot” beside the sign-in form' },
     links: [{ label: 'Integra Balance AI', href: 'https://app.integrabalance.ai' }],
     updates: {
       label: 'Integra Balance AI 2.0 · Before → After',

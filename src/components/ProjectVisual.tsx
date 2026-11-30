@@ -22,34 +22,45 @@ function Window({ children, className = '' }: { children: ReactNode; className?:
 
 const Label = ({ children }: { children: ReactNode }) => <span className="font-['Roboto',Poppins,sans-serif] uppercase text-[8.5px] tracking-wider text-white/45">{children}</span>;
 
+// Neutral, abstract wireframe (no real product UI is shown, for confidentiality):
+// a list of records being checked on the left, one record open for review on the right.
 function Integra() {
-  const rows = ['62%', '48%', '70%', '55%'];
+  const rows = ['64%', '46%', '72%', '54%', '60%'];
   return (
-    <Window className="absolute inset-4 sm:inset-5">
-      <div className="flex h-full">
-        <div className="w-10 border-r border-white/8 p-2 space-y-2" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className={`block h-5 rounded-md ${i === 1 ? 'bg-white/25' : 'bg-white/8'}`} />
-          ))}
-        </div>
-        <div className="flex-1 p-3 space-y-2.5">
-          <div className="flex items-center justify-between">
-            <Label>Review queue</Label>
-            <span className="rounded-full bg-white text-[#0A0A0A] text-[8.5px] font-semibold px-2 py-0.5">Approve all</span>
+    <div className="absolute inset-4 sm:inset-5 flex items-end justify-center gap-3" aria-hidden="true">
+      <Window className="flex-[3] self-stretch">
+        <div className="flex h-full">
+          <div className="w-8 border-r border-white/8 p-2 space-y-2">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={`block h-4 rounded-md ${i === 1 ? 'bg-white/25' : 'bg-white/8'}`} />
+            ))}
           </div>
-          {rows.map((w, i) => (
-            <div key={i} className="flex items-center gap-2 rounded-lg bg-white/[0.04] border border-white/8 px-2.5 py-2">
-              <div className="flex-1 space-y-1">
-                <Bar w={w} className="bg-white/35" />
-                <Bar w="30%" className="bg-white/12" />
+          <div className="flex-1 p-2.5 space-y-2">
+            <Bar w="40%" className="bg-white/30" />
+            {rows.map((w, i) => (
+              <div key={i} className={`flex items-center gap-2 rounded-md px-2 py-1.5 ${i === 1 ? 'bg-white/[0.08] border border-white/20' : 'bg-white/[0.03] border border-white/8'}`}>
+                <div className="flex-1 space-y-1">
+                  <Bar w={w} className="bg-white/30" />
+                  <Bar w="28%" className="bg-white/10" />
+                </div>
+                <span className={`w-3 h-3 rounded-full ${i < 1 ? 'bg-white/80' : i === 1 ? 'border border-white/60' : 'border border-white/20'}`} />
               </div>
-              <span className="rounded-full border border-white/20 text-[8px] text-white/70 px-1.5 py-0.5">AI</span>
-              <span className={`w-4 h-4 rounded-full grid place-items-center text-[8px] ${i === 2 ? 'border border-white/30 text-white/60' : 'bg-white text-[#0A0A0A]'}`}>{i === 2 ? '✎' : '✓'}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </Window>
+      </Window>
+      <Window className="flex-[1.7] h-[82%]">
+        <div className="p-2.5 space-y-2">
+          <span className="block h-12 rounded-md bg-white/10" />
+          <Bar w="70%" className="bg-white/30" />
+          <Bar w="50%" className="bg-white/12" />
+          <div className="grid grid-cols-2 gap-1.5 pt-1">
+            <span className="block h-4 rounded-full border border-white/25" />
+            <span className="block h-4 rounded-full bg-white/80" />
+          </div>
+        </div>
+      </Window>
+    </div>
   );
 }
 

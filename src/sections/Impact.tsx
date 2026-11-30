@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AI_LAB, IMPACT } from '../data/content';
+import { AI_LAB, IMPACT, sectionNo } from '../data/content';
 import Rich from '../components/Rich';
 import CountUp from '../components/CountUp';
 import SplitWords from '../components/SplitWords';
@@ -11,7 +11,7 @@ export default function Impact() {
     <section id="impact" className="bg-[#F4F4F2] py-24 sm:py-32 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-12 gap-6 items-end" data-cine>
-          <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">(03) Impact</p>
+          <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">{sectionNo('impact')} Impact</p>
           <SplitWords text="Numbers, not mockups." className="heading text-5xl sm:text-7xl md:col-span-9" />
         </div>
 

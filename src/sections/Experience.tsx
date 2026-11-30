@@ -1,18 +1,18 @@
-import { EDUCATION, EXPERIENCE, SKILLS } from '../data/content';
+import { EDUCATION, EXPERIENCE, PROFILE, SKILLS, sectionNo } from '../data/content';
 import Rich from '../components/Rich';
 import SplitWords from '../components/SplitWords';
 
-export default function Experience({ onRequestResume }: { onRequestResume: () => void }) {
+export default function Experience() {
   return (
     <section id="experience" className="bg-[#F4F4F2] py-24 sm:py-32 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 sm:mb-16 grid grid-cols-1 md:grid-cols-12 gap-6 items-end" data-cine>
-          <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">(06) Career</p>
+          <p data-reveal className="label md:col-span-3 text-[#6B6B6B]">{sectionNo('experience')} Career</p>
           <SplitWords text="5+ years, two teams." className="heading text-5xl sm:text-7xl md:col-span-6" />
           <div className="md:col-span-3 md:text-right">
-            <button type="button" onClick={onRequestResume} className="pill pill-dark">
-              Resume
-            </button>
+            <a href={PROFILE.resume} download={PROFILE.resumeFile} target="_blank" rel="noopener" className="pill pill-dark">
+              Download résumé ↓
+            </a>
           </div>
         </div>
 
